@@ -1,0 +1,2160 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - electric"
+  version: 1.0.0
+  description: 充电与包月充电接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: electric
+    description: 充电与包月充电接口
+paths:
+  "/bk/brokerage/listForCustomerRechargeRecord":
+    servers:
+      - url: https://pay.bilibili.com
+    get:
+      tags:
+        - electric
+      summary: 查询我收到的充电列表
+      description: |-
+        来源文档: `docs/electric/charge_list.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: electric_get_pay_bk_brokerage_listForCustomerRechargeRecord
+      "x-bili-doc": docs/electric/charge_list.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: currentPage
+          in: query
+          required: true
+          description: "页数；必要性: 必要"
+          schema:
+            type: integer
+        - name: pageSize
+          in: query
+          required: true
+          description: "分页大小；必要性: 必要；取值范围\\[1,50\\]"
+          schema:
+            type: integer
+        - name: customerId
+          in: query
+          required: true
+          description: "(?)；必要性: 必要；目前为固定值：10026"
+          schema:
+            type: integer
+        - name: beginTime
+          in: query
+          required: false
+          description: "开始日期；必要性: 非必要；yyyy-MM-dd"
+          schema:
+            type: string
+        - name: endTime
+          in: query
+          required: false
+          description: "结束日期；必要性: 非必要；yyyy-MM-dd"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 800501007：user not login; 800501008：内部错误; 800501011：请求参数有误
+                  errno:
+                    type: integer
+                  msg:
+                    type: string
+                  showMsg:
+                    type: string
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      page:
+                        type: object
+                        description: 分页信息
+                        properties:
+                          currentPage:
+                            type: integer
+                            description: 当前页数
+                          pageSize:
+                            type: integer
+                            description: 当前分页大小
+                          totalCount:
+                            type: integer
+                            description: 记录总数
+                          totalPage:
+                            type: integer
+                            description: 总页数
+                      result:
+                        type: array
+                        description: 充电信息本体
+                        items:
+                          type: object
+                          properties:
+                            mid:
+                              type: integer
+                              description: 充电人mid
+                            name:
+                              type: string
+                              description: 充电人昵称
+                            avatar:
+                              type: string
+                              description: 充电人头像
+                            originalThirdCoin:
+                              type: integer
+                              description: 原始B币数
+                            brokerage:
+                              type: integer
+                              description: 实际收到的贝壳数
+                            remark:
+                              type: string
+                              description: 充电渠道；Web/安卓/iOS
+                            ctime:
+                              type: string
+                              description: "充电时间；yyyy-MM-dd HH:mm:ss"
+                      config:
+                        type: array
+                        description: "(?)"
+                        items:
+                          type: object
+                          properties:
+                            mid:
+                              type: string
+                              nullable: true
+                              description: 总是为null
+                            name:
+                              type: string
+                              nullable: true
+                              description: 总是为null
+                            avatar:
+                              type: string
+                              nullable: true
+                              description: 总是为null
+                            originalThirdCoin:
+                              type: string
+                              nullable: true
+                              description: 总是为null
+                            brokerage:
+                              type: string
+                              nullable: true
+                              description: 总是为null
+                            remark:
+                              type: string
+                              nullable: true
+                              description: 总是为null
+                            ctime:
+                              type: string
+                              nullable: true
+                              description: 总是为null
+                  success:
+                    type: boolean
+              example:
+                code: 0
+                data:
+                  config:
+                    - avatar: null
+                      brokerage: null
+                      ctime: null
+                      mid: null
+                      name: null
+                      originalThirdCoin: null
+                      remark: null
+                  page:
+                    currentPage: 1
+                    pageSize: 2
+                    totalCount: 311
+                    totalPage: 156
+                  result:
+                    - avatar: http://i2.hdslb.com/bfs/face/f42b7f47c80648d2ee1231f2435b527c60302289.jpg
+                      brokerage: 1.34
+                      ctime: "2022-04-12 17:34:47"
+                      mid: 2233
+                      name: "2233"
+                      originalThirdCoin: 2
+                      remark: Web
+                    - avatar: http://i0.hdslb.com/bfs/face/member/noface.jpg
+                      brokerage: 0.68
+                      ctime: "2022-04-10 03:41:10"
+                      mid: 2233
+                      name: "2233"
+                      originalThirdCoin: 2
+                      remark: iOS
+                errno: 0
+                msg: SUCCESS
+                showMsg: 交易成功
+                success: true
+  "/x/h5/elec/rank/recent":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - electric
+      summary: 查询历史充电数据
+      description: |-
+        来源文档: `docs/electric/charge_list.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: electric_get_member_x_h5_elec_rank_recent
+      "x-bili-doc": docs/electric/charge_list.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: pn
+          in: query
+          required: false
+          description: "页数；必要性: 非必要"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "分页大小；必要性: 非必要；取值范围\\[1,20\\]"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        description: 充电信息本体
+                        items:
+                          type: object
+                          properties:
+                            aid:
+                              type: integer
+                              description: "0"
+                            bvid:
+                              type: string
+                              description: 空
+                            elec_num:
+                              type: integer
+                              description: 充电电池数
+                            title:
+                              type: string
+                              description: 空
+                            uname:
+                              type: string
+                              description: 空
+                            avatar:
+                              type: string
+                              description: 空
+                            ctime:
+                              type: string
+                              description: "充电时间；yyyy-MM-dd HH:mm:ss"
+                      pager:
+                        type: object
+                        description: 分页信息
+                        properties:
+                          current:
+                            type: integer
+                            description: 当前页数
+                          size:
+                            type: integer
+                            description: 当前分页大小
+                          total:
+                            type: integer
+                            description: 记录总数
+              example:
+                code: 0
+                data:
+                  list:
+                    - aid: 0
+                      avatar: ""
+                      bvid: ""
+                      ctime: "2020-04-02 03:12:22"
+                      elec_num: 50
+                      title: ""
+                      uname: ""
+                    - aid: 0
+                      avatar: ""
+                      bvid: ""
+                      ctime: "2020-04-02 03:12:00"
+                      elec_num: 20
+                      title: ""
+                      uname: ""
+                  pager:
+                    current: 1
+                    size: 20
+                    total: 38
+                message: "0"
+                ttl: 1
+  "/x/ugcpay-rank/elec/month/up":
+    get:
+      tags:
+        - electric
+      summary: 获取空间充电公示列表
+      description: "来源文档: `docs/electric/charge_list.md`"
+      operationId: electric_get_x_ugcpay_rank_elec_month_up
+      "x-bili-doc": docs/electric/charge_list.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: up_mid
+          in: query
+          required: true
+          description: "目标用户mid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; 88214：up主未开通充电"
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "0"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      count:
+                        type: integer
+                        description: 本月充电人数
+                      list:
+                        type: array
+                        description: 本月充电用户列表
+                        items:
+                          type: object
+                          properties:
+                            uname:
+                              type: string
+                              description: 充电用户昵称
+                            avatar:
+                              type: string
+                              description: 充电用户头像url
+                            mid:
+                              type: integer
+                              description: 充电对象mid
+                            pay_mid:
+                              type: integer
+                              description: 充电用户mid
+                            rank:
+                              type: integer
+                              description: 充电用户排名；取决于充电的多少
+                            trend_type:
+                              type: integer
+                              description: 0；作用尚不明确
+                            vip_info:
+                              type: object
+                              description: 充电用户会员信息
+                              properties:
+                                vipDueMsec:
+                                  type: integer
+                                  description: 大会员过期时间；恒为0
+                                vipStatus:
+                                  type: integer
+                                  description: 大会员状态；包月充电时恒为0; 自定义充电：; 0：无; 1：有
+                                vipType:
+                                  type: integer
+                                  description: 大会员类型；包月充电时恒为0; 自定义充电：; 0：无; 1：月大会员; 2：年度及以上大会员
+                            message:
+                              type: string
+                              description: 充电留言；无为空
+                            msg_hidden:
+                              type: integer
+                              description: 0；作用尚不明确
+                            message_hidden:
+                              type: integer
+                      total_count:
+                        type: integer
+                        description: 总计充电次数
+                      total:
+                        type: integer
+                        description: 总计充电次数；同total_count
+                      special_day:
+                        type: integer
+                        description: 0；作用尚不明确
+              example:
+                code: 0
+                data:
+                  count: 8521
+                  list:
+                    - avatar: https://i1.hdslb.com/bfs/face/6589df5fdac0f80593f6a86e4d88dc08e25df3d2.jpg
+                      message: ""
+                      message_hidden: 0
+                      mid: 53456
+                      pay_mid: 1555775947
+                      rank: 1
+                      trend_type: 0
+                      uname: 云梦澡堂
+                      vip_info:
+                        vipDueMsec: 0
+                        vipStatus: 0
+                        vipType: 0
+                    - avatar: https://i1.hdslb.com/bfs/face/a3bfbe6186889bb50dcd87c1156d07a70227a25b.jpg
+                      message: ""
+                      message_hidden: 0
+                      mid: 53456
+                      pay_mid: 508630801
+                      rank: 2
+                      trend_type: 0
+                      uname: 在下小天子
+                      vip_info:
+                        vipDueMsec: 0
+                        vipStatus: 0
+                        vipType: 0
+                  special_day: 0
+                  total: 41919
+                  total_count: 41919
+                message: ""
+                ttl: 0
+  "/x/ugcpay/trade/elec/message":
+    post:
+      tags:
+        - electric
+      summary: 发送充电留言
+      description: |-
+        来源文档: `docs/electric/charge_msg.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: electric_post_x_ugcpay_trade_elec_message
+      "x-bili-doc": docs/electric/charge_msg.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                order_id:
+                  type: string
+                  description: "留言token；必要性: 必要"
+                message:
+                  type: string
+                  description: "留言内容；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - order_id
+                - message
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功 ; -101：账号未登录; -111：csrf校验失败; -400：请求错误; 88203：不能重复留言"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/ugcpay/trade/elec/pay/order/status":
+    get:
+      tags:
+        - electric
+      summary: 检查扫码支付结果
+      description: |-
+        来源文档: `docs/electric/WeChat&Alipay.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: electric_get_x_ugcpay_trade_elec_pay_order_status
+      "x-bili-doc": "docs/electric/WeChat&Alipay.md"
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: qr_token
+          in: query
+          required: true
+          description: "扫码秘钥；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      qr_token:
+                        type: string
+                        description: 扫码秘钥
+                      order_no:
+                        type: string
+                        description: 留言token；未成功则无此项; 用于添加充电留言
+                      mid:
+                        type: integer
+                        description: 当前用户mid
+                      status:
+                        type: integer
+                        description: 状态值；若秘钥错误则无此项; 1：已支付; 2：未扫描; 3：未确认
+              example:
+                code: 0
+                data:
+                  mid: 293793435
+                  qr_token: c7cbdc47fc424cd18f2146db653597b8
+                  status: 2
+                message: "0"
+                ttl: 1
+  "/x/ugcpay/trade/elec/pay/quick":
+    post:
+      tags:
+        - electric
+      summary: 老版本B币充电
+      description: |-
+        来源文档: `docs/electric/Bcoin.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: electric_post_x_ugcpay_trade_elec_pay_quick
+      "x-bili-doc": docs/electric/Bcoin.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                elec_num:
+                  type: integer
+                  description: "充电电池数量；必要性: 必要；必须在2-9999之间"
+                up_mid:
+                  type: integer
+                  description: "充电对象用户mid；必要性: 必要"
+                otype:
+                  type: string
+                  description: "充电来源；必要性: 必要；up：空间充电; archive：视频充电"
+                oid:
+                  type: integer
+                  description: "充电来源代码；必要性: 必要；空间充电：充电对象用户mid; 视频充电：稿件avid"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - elec_num
+                - up_mid
+                - otype
+                - oid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功（并不代表充电成功） ; -101：账号未登录; -111：csrf校验失败; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      mid:
+                        type: integer
+                        description: 本用户mid
+                      up_mid:
+                        type: integer
+                        description: 目标用户mid
+                      order_no:
+                        type: string
+                        description: 留言token；用于添加充电留言
+                      elec_num:
+                        type: integer
+                        description: 充电电池数
+                      exp:
+                        type: integer
+                        description: 获得经验数
+                      status:
+                        type: integer
+                        description: "返回结果；4：成功; -2：低于20电池下限; -4：B币不足"
+                      msg:
+                        type: string
+                        description: 错误信息；默认为空
+              example:
+                code: 0
+                data:
+                  elec_num: 20
+                  exp: 2
+                  mid: 293793435
+                  msg: ""
+                  order_no: BPRG5CEC3VUPOOANA540
+                  status: 4
+                  up_mid: 293793435
+                message: "0"
+                ttl: 1
+  "/x/ugcpay/web/v2/trade/elec/pay/qr_code/create":
+    post:
+      tags:
+        - electric
+      summary: 申请充电二维码及扫码秘钥
+      description: |-
+        来源文档: `docs/electric/WeChat&Alipay.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: electric_post_x_ugcpay_web_v2_trade_elec_pay_qr_code_create
+      "x-bili-doc": "docs/electric/WeChat&Alipay.md"
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                bp_num:
+                  type: integer
+                  description: "充电B币数量；必要性: 必要；必须在2-9999之间"
+                is_bp_remains_prior:
+                  type: boolean
+                  description: "是否优先扣除B币；必要性: 必要；true：是; false：否; 在B币不足时剩余的部分利用支付平台支付"
+                up_mid:
+                  type: integer
+                  description: "充电对象用户mid；必要性: 必要"
+                otype:
+                  type: string
+                  description: "充电来源；必要性: 必要；up：空间充电; archive：视频充电"
+                oid:
+                  type: integer
+                  description: "充电来源代码；必要性: 必要；空间充电：充电对象用户mid; 视频充电：稿件avid"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - bp_num
+                - is_bp_remains_prior
+                - up_mid
+                - otype
+                - oid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误; -500：服务器错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      qr_code_url:
+                        type: string
+                        description: 支付二维码生成内容；存在转义
+                      qr_token:
+                        type: string
+                        description: 扫码秘钥
+                      exp:
+                        type: integer
+                        description: 获得经验数
+              example:
+                code: 0
+                data:
+                  exp: 1
+                  qr_code_url: "https://api.bilibili.com/x/ugcpay/trade/elec/pay/qr_code/gateway?mid=293793435&token=c1cb1d95d2194ba58df6bb0f24ae1aaa"
+                  qr_token: c1cb1d95d2194ba58df6bb0f24ae1aaa
+                message: "0"
+                ttl: 1
+  "/x/ugcpay/web/v2/trade/elec/pay/quick":
+    post:
+      tags:
+        - electric
+      summary: 新版本B币充电
+      description: |-
+        来源文档: `docs/electric/Bcoin.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: electric_post_x_ugcpay_web_v2_trade_elec_pay_quick
+      "x-bili-doc": docs/electric/Bcoin.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                bp_num:
+                  type: integer
+                  description: "贝壳数量；必要性: 必要；必须在2-9999之间"
+                is_bp_remains_prior:
+                  type: boolean
+                  description: "是否优先扣除B币余额；必要性: 必要；[true,false]，B币充电请选择true"
+                up_mid:
+                  type: integer
+                  description: "充电对象用户mid；必要性: 必要"
+                otype:
+                  type: string
+                  description: "充电来源；必要性: 必要；up：空间充电; archive：视频充电"
+                oid:
+                  type: integer
+                  description: "充电来源代码；必要性: 必要；空间充电：充电对象用户mid; 视频充电：稿件avid"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - bp_num
+                - is_bp_remains_prior
+                - up_mid
+                - otype
+                - oid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功（并不代表充电成功） ; -101：账号未登录; -111：csrf校验失败; -400：请求错误; -500：服务器错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      mid:
+                        type: integer
+                        description: 本用户mid
+                      up_mid:
+                        type: integer
+                        description: 目标用户mid
+                      order_no:
+                        type: string
+                        description: 留言token；用于添加充电留言
+                      bp_num:
+                        type: string
+                        description: 充电贝壳数
+                      exp:
+                        type: integer
+                        description: 获得经验数
+                      status:
+                        type: integer
+                        description: "返回结果；4：成功; -2：低于20电池下限; -4：B币不足"
+                      msg:
+                        type: string
+                        description: 错误信息；默认为空
+              example:
+                code: 0
+                data:
+                  bp_num: 2
+                  exp: "2"
+                  mid: 293793435
+                  msg: ""
+                  order_no: BPRG5CEC3VUPOOANA540
+                  status: 4
+                  up_mid: 293793435
+                message: "0"
+                ttl: 1
+  "/x/upower/charge/follow/info":
+    get:
+      tags:
+        - electric
+      summary: 与UP主的包月充电关系
+      description: |-
+        来源文档: `docs/electric/monthly.md`
+
+        认证方式：Cookie(SESSDATA)或APP
+      operationId: electric_get_x_upower_charge_follow_info
+      "x-bili-doc": docs/electric/monthly.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: up_mid
+          in: query
+          required: true
+          description: "目标用户mid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      days:
+                        type: integer
+                        description: 已保持多少天包月充电状态
+                      up_card:
+                        type: object
+                        description: UP主信息
+                        properties:
+                          mid:
+                            type: integer
+                            description: UP主mid
+                          nickname:
+                            type: string
+                            description: UP主昵称
+                          official_title:
+                            type: string
+                            description: UP主认证信息
+                          avatar:
+                            type: string
+                            description: UP主头像url
+                      user_card:
+                        type: object
+                        description: 自己的信息
+                        properties:
+                          avatar:
+                            type: string
+                            description: 用户头像url
+                          nickname:
+                            type: string
+                            description: 用户昵称
+                      remain_days:
+                        type: integer
+                        description: "剩余天数；未处于包月充电状态为-1"
+                      remain_less_1day:
+                        type: integer
+                        description: 剩余的天数是否小于1天；0：否; 1：是; 未处于包月充电状态为0
+                      upower_rank:
+                        type: object
+                        description: 充电详情
+                        properties:
+                          total:
+                            type: integer
+                            description: 充电用户总数
+                          total_desc:
+                            type: string
+                            description: 充电总数文字说明；示例：“1+”
+                          list:
+                            type: array
+                            description: 充电用户列表；最多展示6个
+                            items:
+                              type: integer
+                      upower_icon:
+                        type: string
+                        description: 充电图标url；仅在处于包月充电状态时有内容
+                      upower_right_count:
+                        type: object
+                        description: 当前自己享有该UP主的充电权益数
+                      only_contain_medal:
+                        type: boolean
+                        description: 享有的权益仅为粉丝勋章
+                      privilege_type:
+                        type: integer
+                        description: "当前给该UP主包月充电的档位代码；见[充电档位代码与定价](#充电档位代码privilege_type与定价)，若未处于包月充电状态为0"
+                      challenge_info:
+                        type: object
+                        description: "充电挑战信息；**详细信息有待补充**"
+                        properties:
+                          challenge_id:
+                            type: string
+                          challenge_type:
+                            type: integer
+                          description:
+                            type: string
+                          dyn_content:
+                            type: string
+                          end_time:
+                            type: string
+                          end_time_unix:
+                            type: integer
+                          progress:
+                            type: integer
+                          pub_dyn:
+                            type: integer
+                          remaining_days:
+                            type: integer
+                          state:
+                            type: integer
+                          targets:
+                            type: array
+                            items:
+                              type: object
+              example:
+                code: 0
+                data:
+                  challenge_info:
+                    challenge_id: ""
+                    challenge_type: 0
+                    description: ""
+                    dyn_content: ""
+                    end_time: ""
+                    end_time_unix: 0
+                    progress: 0
+                    pub_dyn: 0
+                    remaining_days: 0
+                    state: 0
+                    targets: []
+                  days: 17
+                  only_contain_medal: false
+                  privilege_type: 10
+                  remain_days: 15
+                  remain_less_1day: 0
+                  up_card:
+                    avatar: https://i0.hdslb.com/bfs/face/aebb2639a0d47f2ce1fec0631f412eaf53d4a0be.jpg
+                    mid: 293793435
+                    nickname: 社会易姐QwQ
+                    official_title: ""
+                  upower_icon: https://i0.hdslb.com/bfs/garb/item/33e2e72d9a0c855f036b4cb55448f44af67a0635.png
+                  upower_rank:
+                    list:
+                      - avatar: https://i2.hdslb.com/bfs/face/540ed71e2fb2ddd8967c21b392026c34fc15673e.jpg
+                        mid: 425503913
+                        nickname: 晨叶梦春
+                        rank: 1
+                    total: 1
+                    total_desc: 1+
+                  upower_right_count: 2
+                  user_card:
+                    avatar: https://i2.hdslb.com/bfs/face/540ed71e2fb2ddd8967c21b392026c34fc15673e.jpg
+                    nickname: 晨叶梦春
+                message: "0"
+                ttl: 1
+  "/x/upower/item/detail":
+    get:
+      tags:
+        - electric
+      summary: UP主包月充电详情
+      description: "来源文档: `docs/electric/monthly.md`"
+      operationId: electric_get_x_upower_item_detail
+      "x-bili-doc": docs/electric/monthly.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: up_mid
+          in: query
+          required: true
+          description: "目标用户mid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      upower_rank:
+                        type: object
+                        description: 充电详情
+                        properties:
+                          total:
+                            type: integer
+                            description: 充电用户总数
+                          total_desc:
+                            type: string
+                            description: 充电总数文字说明；示例：“1+”
+                          list:
+                            type: array
+                            description: 充电用户列表；最多展示30个
+                            items:
+                              type: object
+                              properties:
+                                rank:
+                                  type: integer
+                                  description: 充电用户索引
+                                mid:
+                                  type: integer
+                                  description: 充电用户mid
+                                nickname:
+                                  type: string
+                                  description: 充电用户昵称
+                                avatar:
+                                  type: string
+                                  description: 充电用户头像url
+                      item:
+                        type: object
+                        description: 充电欢迎语信息
+                        properties:
+                          intro_video_aid:
+                            type: string
+                            description: 充电介绍视频AV号
+                          welcomes:
+                            type: string
+                            description: 充电介绍语
+                      user_card:
+                        type: object
+                        description: UP主信息
+                        properties:
+                          avatar:
+                            type: string
+                            description: UP主头像url
+                          nickname:
+                            type: string
+                            description: UP主昵称
+                      upower_level:
+                        type: integer
+                        description: UP主开通的充电等级；1：非高档充电; 2：高档充电
+                      elec_reply_state:
+                        type: integer
+                        description: 是否可对UP主进行专属问答
+                      voucher_state:
+                        type: object
+                        description: "包月充电券信息；**详细信息有待补充**"
+                        properties:
+                          activity:
+                            type: string
+                          common_time:
+                            type: integer
+                          high_level_time:
+                            type: integer
+                          specify_level:
+                            type: integer
+                          specify_up:
+                            type: integer
+                          user_voucher_state:
+                            type: integer
+                          validate_level:
+                            type: integer
+                          validate_price:
+                            type: integer
+                          vip_action:
+                            type: integer
+                          voucher_name:
+                            type: string
+                          voucher_order_id:
+                            type: string
+                      upower_right_count:
+                        type: object
+                        description: 不同充电档位下的充电权益数
+                        properties:
+                          "{充电档位代码}":
+                            type: integer
+                            description: 该档位下的充电权益数
+                          "10":
+                            type: integer
+                      only_contain_medal:
+                        type: boolean
+                        description: 享有的权益仅为粉丝勋章
+                      privilege_type:
+                        type: integer
+                        description: "当前给该UP主包月充电的档位；见[充电档位代码与定价](#充电档位代码privilege_type与定价)，若从未给该UP主包月充电过则为0"
+              example:
+                code: 0
+                data:
+                  elec_reply_state: 1
+                  item:
+                    intro_video_aid: ""
+                    welcomes: "哈喽b站的小伙伴们，我的充电计划升级啦！ 感兴趣就多多支持我吧~(゜-゜)つロ"
+                  only_contain_medal: false
+                  privilege_type: 0
+                  upower_level: 1
+                  upower_rank:
+                    list:
+                      - avatar: https://i1.hdslb.com/bfs/face/dc721da215f4651e0472d566b146ee8fdf198dbe.jpg
+                        mid: 1476475459
+                        nickname: 一只屑椒
+                        rank: 1
+                      - avatar: https://i0.hdslb.com/bfs/face/dd7547b13020e7f47549ad7908fd3fc58efadefc.jpg
+                        mid: 275365317
+                        nickname: "-陪我去看海吧i"
+                        rank: 2
+                      - avatar: https://i2.hdslb.com/bfs/face/46b1fdc94c7851ec0c47817adeec13e3225da559.jpg
+                        mid: 401909111
+                        nickname: Vege5able
+                        rank: 3
+                    total: 5082
+                    total_desc: 5000+
+                  upower_right_count:
+                    "10": 3
+                  user_card:
+                    avatar: https://i1.hdslb.com/bfs/face/5ddddba98f0265265662a8f7d5383e528a98412b.jpg
+                    nickname: 永雏塔菲
+                  voucher_state:
+                    activity: ""
+                    common_time: 0
+                    high_level_time: 0
+                    specify_level: 0
+                    specify_up: 0
+                    user_voucher_state: 2
+                    validate_level: 0
+                    validate_price: 0
+                    vip_action: 0
+                    voucher_name: 包月充电券（6元档）
+                    voucher_order_id: 95843e812210c455d1ea6e4714bf105a00
+                message: "0"
+                ttl: 1
+  "/x/upower/up/member/rank/v2":
+    get:
+      tags:
+        - electric
+      summary: 包月充电用户排名
+      description: |-
+        来源文档: `docs/electric/monthly.md`
+
+        认证方式：Cookie(SESSDATA)或APP
+      operationId: electric_get_x_upower_up_member_rank_v2
+      "x-bili-doc": docs/electric/monthly.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: up_mid
+          in: query
+          required: true
+          description: "目标用户mid；必要性: 必要"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: true
+          description: "每页项数；必要性: 必要；最大为101"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要"
+          schema:
+            type: integer
+        - name: privilege_type
+          in: query
+          required: false
+          description: "充电档位代码；必要性: 非必要；见[充电档位代码与定价](#充电档位代码privilege_type与定价)，默认为可以显示排名的档位中**最高定价**的档位"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      up_info:
+                        type: object
+                        description: UP主信息
+                        properties:
+                          mid:
+                            type: integer
+                            description: UP主mid
+                          nickname:
+                            type: string
+                            description: UP主昵称
+                          avatar:
+                            type: string
+                            description: UP主头像url
+                          type:
+                            type: integer
+                            description: "UP主认证类型；-1：无; 0：UP主认证; 1：机构认证"
+                          title:
+                            type: string
+                            description: UP主认证文字
+                          upower_state:
+                            type: integer
+                            description: UP主充电功能开启状态；0：未开通充电功能; 1：已开通自定义充电; 2：已开通包月、自定义充电; 3：已开通包月高档、自定义充电
+                      rank_info:
+                        type: array
+                        description: 当前档位的充电用户排名
+                        items:
+                          type: object
+                          properties:
+                            mid:
+                              type: integer
+                              description: 充电用户mid
+                            nickname:
+                              type: string
+                              description: 充电用户昵称
+                            avatar:
+                              type: string
+                              description: 充电用户头像url
+                            rank:
+                              type: integer
+                              description: 充电用户排名
+                            day:
+                              type: integer
+                              description: 包月充电天数
+                            expire_at:
+                              type: integer
+                              description: 包月充电过期时间；恒为0
+                            remain_days:
+                              type: integer
+                              description: 剩余天数；恒为0
+                      user_info:
+                        type: object
+                        description: 自己在该档位下与UP主的充电关系
+                        properties:
+                          mid:
+                            type: integer
+                            description: 用户mid
+                          nickname:
+                            type: string
+                            description: 用户昵称
+                          avatar:
+                            type: string
+                            description: 用户头像url
+                          rank:
+                            type: integer
+                            description: "包月充电排名；不在该充电档位用户列表里为-1"
+                          day:
+                            type: integer
+                            description: 包月充电天数
+                          expire_at:
+                            type: integer
+                            description: 包月充电过期时间；秒级时间戳，若从未给UP主在该档位下包月充电过为0
+                          remain_days:
+                            type: integer
+                            description: 剩余天数；若该档位充电状态已失效为0
+                      member_total:
+                        type: integer
+                        description: 当前档位的充电用户总数
+                      privilege_type:
+                        type: integer
+                        description: "当前充电档位代码；见[充电档位代码与定价](#充电档位代码privilege_type与定价)"
+                      is_charge:
+                        type: boolean
+                        description: 自己是否给该UP主包月充电过；无论档位
+                      tabs:
+                        type: array
+                        description: 可显示排名的充电档位代码列表
+                        items:
+                          type: integer
+                      level_info:
+                        type: array
+                        description: 可显示排名的充电档位信息
+                        items:
+                          type: object
+                          properties:
+                            privilege_type:
+                              type: integer
+                              description: "当前充电档位代码；见[充电档位代码与定价](#充电档位代码privilege_type与定价)"
+                            name:
+                              type: string
+                              description: 档位名称
+                            price:
+                              type: integer
+                              description: 档位价格；单位为百分之一元人民币
+                            member_total:
+                              type: integer
+                              description: 当前档位的用户总数
+              example:
+                code: 0
+                data:
+                  is_charge: false
+                  level_info:
+                    - member_total: 1082
+                      name: 审稿
+                      price: 12800
+                      privilege_type: 50
+                    - member_total: 46158
+                      name: 石粒
+                      price: 600
+                      privilege_type: 10
+                  member_total: 46881
+                  privilege_type: 50
+                  rank_info:
+                    - avatar: https://i1.hdslb.com/bfs/face/ad4d2ce0705fd766a0ade315f5a6a5984ce479f4.jpg
+                      day: 682
+                      expire_at: 0
+                      mid: 187012867
+                      nickname: 是我灬不配
+                      rank: 1
+                      remain_days: 0
+                    - avatar: https://i2.hdslb.com/bfs/face/0eef725964105f39b1f000a59f232d9094017544.jpg
+                      day: 620
+                      expire_at: 0
+                      mid: 20135495
+                      nickname: 和平时一样鸽
+                      rank: 2
+                      remain_days: 0
+                    - avatar: https://i1.hdslb.com/bfs/face/e1753e1e43d7a7df5333c5a2f4d3ec1d0334ebe6.jpg
+                      day: 527
+                      expire_at: 0
+                      mid: 490065730
+                      nickname: "乔治Y-GYhaha"
+                      rank: 3
+                      remain_days: 0
+                  tabs:
+                    - 50
+                    - 10
+                  up_info:
+                    avatar: https://i0.hdslb.com/bfs/face/7efb679569b2faeff38fa08f6f992fa1ada5e948.webp
+                    mid: 686127
+                    nickname: 籽岷
+                    title: 2024百大UP主、知名游戏UP主
+                    type: 0
+                    upower_state: 3
+                  user_info:
+                    avatar: https://i2.hdslb.com/bfs/face/540ed71e2fb2ddd8967c21b392026c34fc15673e.jpg
+                    day: 0
+                    expire_at: 0
+                    mid: 425503913
+                    nickname: 晨叶梦春
+                    rank: -1
+                    remain_days: 0
+                message: "0"
+                ttl: 1
+  "/x/web-interface/elec/show":
+    get:
+      tags:
+        - electric
+      summary: 获取视频充电鸣谢名单
+      description: "来源文档: `docs/electric/charge_list.md`"
+      operationId: electric_get_x_web_interface_elec_show
+      "x-bili-doc": docs/electric/charge_list.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: mid
+          in: query
+          required: true
+          description: "目标用户mid；必要性: 必要"
+          schema:
+            type: integer
+        - name: aid
+          in: query
+          required: false
+          description: "目标稿件avid；必要性: 必要（可选）；avid与bvid任选一个"
+          schema:
+            type: integer
+        - name: bvid
+          in: query
+          required: false
+          description: "目标稿件bvid；必要性: 必要（可选）；avid与bvid任选一个"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -404：无视频; 62001：不需要展示充电信息"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      show_info:
+                        type: object
+                        description: 展示选项
+                        properties:
+                          show:
+                            type: boolean
+                            description: 是否展示视频充电鸣谢名单
+                          state:
+                            type: integer
+                            description: "充电功能开启状态；-1：未开通充电功能; 1：已开通自定义充电; 2：已开通包月、自定义充电; 3：已开通包月高档、自定义充电"
+                          title:
+                            type: string
+                            description: 充电按钮显示文字；空字符串或 充电 或 充电中
+                          jump_url:
+                            type: string
+                            description: 跳转url
+                          icon:
+                            type: string
+                            description: 充电图标
+                          high_level:
+                            type: object
+                            description: 充电专属视频信息
+                            properties:
+                              privilege_type:
+                                type: integer
+                                description: "解锁视频所需最低定价档位的代码；见[充电档位代码与定价](../electric/monthly.md#充电档位代码privilege_type与定价)"
+                              title:
+                                type: string
+                                description: "提示标题；该视频为「{充电档位名称}」专属视频"
+                              sub_title:
+                                type: string
+                                description: "提示子标题；开通「{充电档位定价}元档包月充电」即可观看"
+                              show_button:
+                                type: boolean
+                                description: 是否显示按钮
+                              button_text:
+                                type: string
+                                description: 按钮文本；去开通
+                              jump_url:
+                                type: object
+                                description: 跳转url信息；详细信息有待补充
+                                properties:
+                                  up_link:
+                                    type: string
+                                    description: UP主包月充电购买页面url
+                                  paywall_link:
+                                    type: string
+                                    description: 视频试看后的提示页面url
+                                  previewbar_link:
+                                    type: string
+                                    description: 视频预览页面url
+                              intro:
+                                type: string
+                                description: 充电介绍语
+                              open:
+                                type: boolean
+                                description: （？）
+                              new:
+                                type: boolean
+                                description: （？）
+                              question_text:
+                                type: string
+                                description: （？）
+                              qa_detail_link:
+                                type: string
+                                description: （？）
+                          with_qa_id:
+                            type: integer
+                            description: 充电问答id
+                      av_count:
+                        type: integer
+                        description: 目标视频充电人数
+                      count:
+                        type: integer
+                        description: 本月充电人数
+                      total_count:
+                        type: integer
+                        description: 总计充电人数
+                      special_day:
+                        type: integer
+                        description: 0；作用尚不明确
+                      display_num:
+                        type: integer
+                        description: 0；作用尚不明确
+                      cnt_priv_type:
+                        type: integer
+                        description: 0；作用尚不明确
+                      list:
+                        type: array
+                        description: 本月充电用户列表
+                        items:
+                          type: object
+                          properties:
+                            mid:
+                              type: integer
+                              description: 充电对象mid
+                            pay_mid:
+                              type: integer
+                              description: 充电用户mid
+                            rank:
+                              type: integer
+                              description: 充电用户排名；取决于充电的多少
+                            uname:
+                              type: string
+                              description: 充电用户昵称
+                            avatar:
+                              type: string
+                              description: 充电用户头像url
+                            message:
+                              type: string
+                              description: 充电留言；无为空
+                            msg_deleted:
+                              type: integer
+                              description: 0；作用尚不明确
+                            vip_info:
+                              type: array
+                              description: 充电用户会员信息
+                              items:
+                                type: integer
+                            trend_type:
+                              type: integer
+                              description: 0；作用尚不明确
+              example:
+                code: 0
+                data:
+                  av_count: 0
+                  cnt_priv_type: 0
+                  count: 0
+                  display_num: 0
+                  list:
+                    - avatar: https://i1.hdslb.com/bfs/face/6589df5fdac0f80593f6a86e4d88dc08e25df3d2.jpg
+                      message: ""
+                      mid: 53456
+                      msg_deleted: 0
+                      pay_mid: 1555775947
+                      rank: 1
+                      trend_type: 0
+                      uname: 云梦澡堂
+                      vip_info:
+                        vipDueMsec: 0
+                        vipStatus: 0
+                        vipType: 0
+                    - avatar: https://i1.hdslb.com/bfs/face/a3bfbe6186889bb50dcd87c1156d07a70227a25b.jpg
+                      message: ""
+                      mid: 53456
+                      msg_deleted: 0
+                      pay_mid: 508630801
+                      rank: 2
+                      trend_type: 0
+                      uname: 在下小天子
+                      vip_info:
+                        vipDueMsec: 0
+                        vipStatus: 0
+                        vipType: 0
+                  show_info:
+                    high_level:
+                      button_text: ""
+                      intro: ""
+                      jump_url:
+                        paywall_link: ""
+                        previewbar_link: ""
+                        up_link: ""
+                      new: false
+                      open: false
+                      privilege_type: 0
+                      show_button: false
+                      sub_title: ""
+                      title: ""
+                    icon: https://i0.hdslb.com/bfs/garb/item/33e2e72d9a0c855f036b4cb55448f44af67a0635.png
+                    jump_url: "https://www.bilibili.com/h5/upower/index?mid=53456&navhide=1&prePage=video&oid=967773538"
+                    show: true
+                    state: 2
+                    title: 充电
+                  special_day: 0
+                  total_count: 41919
+                message: "0"
+                ttl: 1
+  "/x/web/elec/remark/detail":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - electric
+      summary: 查询充电留言详情
+      description: |-
+        来源文档: `docs/electric/charge_msg.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: electric_get_member_x_web_elec_remark_detail
+      "x-bili-doc": docs/electric/charge_msg.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: "留言id；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；成功时为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      aid:
+                        type: integer
+                      bvid:
+                        type: string
+                      id:
+                        type: integer
+                        description: 留言id
+                      mid:
+                        type: integer
+                        description: 留言者mid（充电用户）
+                      reply_mid:
+                        type: integer
+                        description: UP主mid
+                      elec_num:
+                        type: integer
+                        description: "0"
+                      state:
+                        type: integer
+                        description: UP是否已经回复这条留言；0：未回复; 1：已回复
+                      msg:
+                        type: string
+                        description: 留言内容
+                      aname:
+                        type: string
+                        description: 空
+                      uname:
+                        type: string
+                        description: 留言者用户名
+                      avator:
+                        type: string
+                        description: 留言者头像
+                      reply_name:
+                        type: string
+                        description: UP主用户名
+                      reply_avator:
+                        type: string
+                        description: UP主头像
+                      reply_msg:
+                        type: string
+                        description: 回复内容
+                      ctime:
+                        type: integer
+                        description: 留言时间；毫秒级时间戳
+                      reply_time:
+                        type: integer
+                        description: 回复时间；毫秒级时间戳
+              example:
+                code: 0
+                data:
+                  aid: 0
+                  aname: ""
+                  avator: http://i1.hdslb.com/bfs/face/5c22af0261b8b3f9a54b6e0038e35430e9ed9cfd.jpg
+                  bvid: ""
+                  ctime: 1646726966000
+                  elec_num: 0
+                  id: 6507563
+                  mid: 19978396
+                  msg: 感谢搬运
+                  reply_avator: http://i2.hdslb.com/bfs/face/1804b716084908d4992bdd35827d0c2d7222fe97.jpg
+                  reply_mid: 2062760
+                  reply_msg: (￣3￣)
+                  reply_name: 一把近战都不给六花
+                  reply_time: 1646811946000
+                  state: 1
+                  uname: HANSOOOOOL
+                message: "0"
+                ttl: 1
+  "/x/web/elec/remark/list":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - electric
+      summary: 查询我收到的充电留言
+      description: |-
+        来源文档: `docs/electric/charge_msg.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: electric_get_member_x_web_elec_remark_list
+      "x-bili-doc": docs/electric/charge_msg.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: begin
+          in: query
+          required: false
+          description: "起始日期；必要性: 非必要；默认2016-01-01"
+          schema:
+            type: string
+        - name: end
+          in: query
+          required: false
+          description: "结束日期；必要性: 非必要；默认2050-01-01"
+          schema:
+            type: string
+        - name: pn
+          in: query
+          required: false
+          description: "页数；必要性: 非必要"
+          schema:
+            type: string
+        - name: ps
+          in: query
+          required: false
+          description: "分页大小；必要性: 非必要；取值范围\\[1,12\\]"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  msg:
+                    type: string
+                    description: 错误信息；成功时为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        description: 信息本体
+                        items:
+                          type: object
+                          properties:
+                            aid:
+                              type: integer
+                            bvid:
+                              type: string
+                            id:
+                              type: integer
+                              description: 留言记录id
+                            mid:
+                              type: integer
+                              description: "0"
+                            reply_mid:
+                              type: integer
+                              description: "0"
+                            elec_num:
+                              type: integer
+                              description: "0"
+                            state:
+                              type: integer
+                              description: UP是否已经回复这条留言；0：未回复; 1：已回复
+                            msg:
+                              type: string
+                              description: 留言信息
+                            aname:
+                              type: string
+                              description: 空
+                            uname:
+                              type: string
+                              description: 空
+                            avator:
+                              type: string
+                              description: 空
+                            reply_name:
+                              type: string
+                              description: 空
+                            reply_avator:
+                              type: string
+                              description: 空
+                            reply_msg:
+                              type: string
+                              description: 空
+                            ctime:
+                              type: integer
+                              description: 留言时间；毫秒级时间戳
+                            reply_time:
+                              type: integer
+                              description: "0"
+                      pager:
+                        type: object
+                        description: 分页信息
+                        properties:
+                          current:
+                            type: integer
+                            description: 当前页数
+                          size:
+                            type: integer
+                            description: 当前分页大小
+                          total:
+                            type: integer
+                            description: 记录总数
+                  message:
+                    type: string
+              example:
+                code: 0
+                data:
+                  list:
+                    - aid: 0
+                      aname: ""
+                      avator: ""
+                      bvid: ""
+                      ctime: 1650665119000
+                      elec_num: 0
+                      id: 6715018
+                      mid: 0
+                      msg: 加油
+                      reply_avator: ""
+                      reply_mid: 0
+                      reply_msg: ""
+                      reply_name: ""
+                      reply_time: 0
+                      state: 0
+                      uname: ""
+                  pager:
+                    current: 1
+                    size: 10
+                    total: 448
+                message: "0"
+                ttl: 1
+  "/x/web/elec/remark/reply":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - electric
+      summary: 回复充电留言
+      description: |-
+        来源文档: `docs/electric/charge_msg.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: electric_post_member_x_web_elec_remark_reply
+      "x-bili-doc": docs/electric/charge_msg.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                csrf:
+                  type: string
+                  description: "csrf；必要性: 必要"
+                id:
+                  type: integer
+                  description: "留言id；必要性: 必要"
+                msg:
+                  type: string
+                  description: "回复信息；必要性: 必要"
+              required:
+                - csrf
+                - id
+                - msg
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf 校验失败; -400：请求错误; 20004：充电服务异常"
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: integer
+                    description: 数据本体；1：成功; 2：失败
+              example:
+                code: 0
+                data: 1
+                message: "0"
+                ttl: 1
+  "/xlive/revenue/v1/guard/getChargeRecord":
+    servers:
+      - url: https://api.live.bilibili.com
+    get:
+      tags:
+        - electric
+      summary: 获取包月充电列表
+      description: |-
+        来源文档: `docs/electric/monthly.md`
+
+        认证方式：Cookie(SESSDATA)或APP
+      operationId: electric_get_api_xlive_revenue_v1_guard_getChargeRecord
+      "x-bili-doc": docs/electric/monthly.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: true
+          description: "页码；必要性: 必要"
+          schema:
+            type: integer
+        - name: type
+          in: query
+          required: true
+          description: "充电状态；必要性: 必要；1：使用中; 2：已过期"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误; 25100004：参数错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        nullable: true
+                        description: 包月充电UP主列表；最多10个
+                        items:
+                          type: integer
+                      page:
+                        type: integer
+                        description: 当前页数
+                      page_size:
+                        type: integer
+                        description: 当前分页大小；一般为10
+                      total_page:
+                        type: integer
+                        description: 总页数
+                      total_num:
+                        type: integer
+                        description: 用户总数
+                      is_more:
+                        type: integer
+                        description: 是否有更多用户；0：否; 1：是
+              example:
+                code: 0
+                data:
+                  is_more: 1
+                  list:
+                    - elec_reply_state: 1
+                      high_level_state: 1
+                      item:
+                        - expire_time: 1703519999
+                          icon: "https://s1.hdslb.com/bfs/templar/york-static/lightning_icon@2x.png"
+                          name: 为TA充电
+                          privilege_type: 10
+                          renew:
+                            goods_id: 174
+                            mobile_app: android
+                            next_execute_time: 1703174400
+                            pay_channel: 2
+                            period: 366
+                            ruid: 2233
+                            signed_price: 36000
+                            signed_time: 1671618921
+                            status: 1
+                            uid: 425503913
+                          renew_list:
+                            - goods_id: 174
+                              mobile_app: android
+                              next_execute_time: 1703174400
+                              pay_channel: 2
+                              period: 366
+                              ruid: 2233
+                              signed_price: 36000
+                              signed_time: 1671618921
+                              status: 1
+                              uid: 425503913
+                          start_time: 1671618921
+                      start: 1669183804
+                      up_uid: 2233
+                      user_face: https://i0.hdslb.com/bfs/face/noface.jpg
+                      user_name: "2233"
+                    - elec_reply_state: 1
+                      high_level_state: 1
+                      item:
+                        - expire_time: 1681401599
+                          icon: "https://s1.hdslb.com/bfs/templar/york-static/lightning_icon@2x.png"
+                          name: 为TA充电
+                          privilege_type: 10
+                          renew:
+                            goods_id: 173
+                            mobile_app: android
+                            next_execute_time: 1680364800
+                            pay_channel: 4
+                            period: 31
+                            ruid: 293793435
+                            signed_price: 5000
+                            signed_time: 1677760921
+                            status: 1
+                            uid: 425503913
+                          renew_list:
+                            - goods_id: 173
+                              mobile_app: android
+                              next_execute_time: 1680364800
+                              pay_channel: 4
+                              period: 31
+                              ruid: 293793435
+                              signed_price: 5000
+                              signed_time: 1677760921
+                              status: 1
+                              uid: 425503913
+                          start_time: 1677760921
+                      start: 1676033795
+                      up_uid: 293793435
+                      user_face: https://i0.hdslb.com/bfs/face/aebb2639a0d47f2ce1fec0631f412eaf53d4a0be.jpg
+                      user_name: 社会易姐QwQ
+                  page: 1
+                  page_size: 10
+                  total_num: 22
+                  total_page: 3
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

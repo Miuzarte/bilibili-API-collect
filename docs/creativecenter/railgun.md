@@ -159,9 +159,9 @@ curl -G 'https://api.bilibili.com/studio/up-rating/rating/summary' \
 
 </details>
 
-## 获取电磁力数值历史变化（双端）
+## （失效）获取电磁力数值历史变化（双端）
 
-> https://api.bilibili.com/studio/up-rating/rating/history 
+> ~~https://api.bilibili.com/studio/up-rating/rating/history~~（已失效，HTTP 404）
 
 *请求方式：GET*
 

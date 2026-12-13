@@ -1,0 +1,2767 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - manga"
+  version: 1.0.0
+  description: 哔哩哔哩漫画查询、签到、下载与积分商城接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: manga
+    description: 哔哩哔哩漫画查询、签到、下载与积分商城接口
+paths:
+  "/twirp/activity.v1.Activity/ClockIn":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 签到
+      description: |-
+        来源文档: `docs/manga/ClockIn.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_activity_v1_Activity_ClockIn
+      "x-bili-doc": docs/manga/ClockIn.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                platform:
+                  type: string
+                  description: "平台；必要性: 必要；android"
+                device:
+                  type: string
+                  description: "平台；必要性: 非必要；h5"
+                type:
+                  type: integer
+                  description: "必要性: 非必要；补签时使用"
+                date:
+                  type: string
+                  description: "补签日期；必要性: 必要；补签时使用"
+              required:
+                - platform
+                - date
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; invalid_argument：今日已签到
+                  msg:
+                    type: string
+                    description: 错误信息；成功：空; 已签到：clockin clockin is duplicate
+                  meta:
+                    type: object
+                    description: 错误信息；今日已签到时存在
+                  data:
+                    type: object
+              example:
+                code: 0
+                data: {}
+                msg: ""
+  "/twirp/activity.v1.Activity/GetClockInInfo":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 查询签到状态
+      description: |-
+        来源文档: `docs/manga/ClockIn.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_activity_v1_Activity_GetClockInInfo
+      "x-bili-doc": docs/manga/ClockIn.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  msg:
+                    type: string
+                    description: 错误信息；空
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      day_count:
+                        type: integer
+                        description: 连续签到天数
+                      status:
+                        type: integer
+                        description: 今日是否已签到；0：未签到; 1：已签到
+                      credit_icon:
+                        type: string
+                      sign_before_icon:
+                        type: string
+                      sign_today_icon:
+                        type: string
+                      breathe_icon:
+                        type: string
+                      new_credit_x_icon:
+                        type: string
+                      coupon_pic:
+                        type: string
+                      points:
+                        type: array
+                        description: 一次签到周期中每次签到可获得点数
+                        items:
+                          type: object
+                      point_infos:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            point:
+                              type: integer
+                              description: 签到可获取积分
+                            origin_point:
+                              type: integer
+                            is_activity:
+                              type: boolean
+                            title:
+                              type: string
+                              description: 签到奖励描述
+              example:
+                code: 0
+                data:
+                  breathe_icon: "http://i0.hdslb.com/bfs/static/manga/artifact/sign-resource/anime.breathe.svga"
+                  coupon_pic: "https://i0.hdslb.com/bfs/static/manga/artifact/sign-resource/v2/Yalqqoiz_w402_h162.png"
+                  credit_icon: "https://i0.hdslb.com/bfs/static/manga/artifact/sign-resource/v2/9da6QImiK_w192_h192.png"
+                  day_count: 58
+                  new_credit_x_icon: "https://i0.hdslb.com/bfs/static/manga/artifact/sign-resource/v2/QP5DsW2S_w192_h192.png"
+                  point_infos:
+                    - is_activity: false
+                      origin_point: 10
+                      point: 10
+                      title: 10积分
+                    - is_activity: false
+                      origin_point: 20
+                      point: 20
+                      title: 20积分
+                    - is_activity: false
+                      origin_point: 20
+                      point: 20
+                      title: 20积分
+                  points:
+                    - 10
+                    - 20
+                    - 20
+                  sign_before_icon: "https://i0.hdslb.com/bfs/static/manga/artifact/sign-resource/v2/BuA6z3lhN_w192_h192.png"
+                  sign_today_icon: "https://i0.hdslb.com/bfs/static/manga/artifact/sign-resource/v2/TWSLUHbbg_w192_h192.png"
+                  status: 1
+                msg: ""
+  "/twirp/activity.v1.Activity/GetPrizeList":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取兑换历史记录
+      description: |-
+        来源文档: `docs/manga/point_shop.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_activity_v1_Activity_GetPrizeList
+      "x-bili-doc": docs/manga/point_shop.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                act_id:
+                  type: integer
+                  description: "固定值：90018；必要性: 必要"
+              required:
+                - act_id
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      prizes:
+                        type: object
+                        description: 兑换记录
+                        properties:
+                          user_prize_id:
+                            type: string
+                            description: "兑换id?"
+                          prize_id:
+                            type: integer
+                            description: 兑换的物品id
+                          ctime:
+                            type: string
+                            description: 兑换时间
+                          addr:
+                            type: string
+                            nullable: true
+                            description: "(?)"
+                          deadline:
+                            type: string
+                            description: 过期时间
+                          type:
+                            type: integer
+                            description: 类型；1：限免券、福利券; 8：商城5魔晶
+                          name:
+                            type: string
+                            description: 物品名
+                      addr:
+                        type: object
+                        description: "(?)"
+                        properties:
+                          address:
+                            type: string
+                          id_card:
+                            type: string
+                          name:
+                            type: string
+                          phone:
+                            type: string
+              example:
+                code: 0
+                data:
+                  addr:
+                    address: ""
+                    id_card: ""
+                    name: ""
+                    phone: ""
+                  prizes:
+                    - addr: null
+                      ctime: "2022-03-21T12:22:53+08:00"
+                      deadline: "0001-01-01T00:00:00Z"
+                      name: 商城5魔晶
+                      prize_id: 1009
+                      type: 8
+                      user_prize_id: "55117444"
+                    - addr: null
+                      ctime: "2022-03-21T12:07:24+08:00"
+                      deadline: "0001-01-01T00:00:00Z"
+                      name: 白兔糖限免卡
+                      prize_id: 1536
+                      type: 1
+                      user_prize_id: "2594073385420523088"
+                    - addr: null
+                      ctime: "2021-12-24T12:01:08+08:00"
+                      deadline: "0001-01-01T00:00:00Z"
+                      name: 积分兑换
+                      prize_id: 195
+                      type: 1
+                      user_prize_id: "4899916394614914913"
+                msg: ""
+  "/twirp/activity.v1.Activity/ShareComic":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 分享漫画
+      description: |-
+        来源文档: `docs/manga/Activity.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_activity_v1_Activity_ShareComic
+      "x-bili-doc": docs/manga/Activity.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                platform:
+                  type: string
+                  description: "平台；必要性: 必要；android"
+              required:
+                - platform
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；见对应表格
+                  msg:
+                    type: string
+                    description: 错误信息
+                  meta:
+                    type: object
+                    description: "错误信息；invalid_argument 时存在，例如 {\"argument\":\"platform\"}"
+                  data:
+                    type: object
+                    description: code 为 0，msg 为空时存在
+                    properties:
+                      point:
+                        type: integer
+                        description: 获取积分
+              example:
+                code: 0
+                data:
+                  point: 5
+                msg: ""
+  "/twirp/card.v1.Card/GetLightCoupon":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 领取轻享卡奖励
+      description: |-
+        来源文档: `docs/manga/light_card.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_card_v1_Card_GetLightCoupon
+      "x-bili-doc": docs/manga/light_card.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: false
+          description: "必要性: 与SESSDATA二选其一"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                weekIndex:
+                  type: integer
+                  description: "√；必要性: 第几周；从1开始"
+                type:
+                  type: integer
+                  description: "√；必要性: 领取类型；1：领取漫读券; 2：领取限免卡"
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "响应码；0：成功; 3：今日已领取,请明日再来; 3：还未满足领取条件; 4：找不到数据~; 6：你点击太快了哦~"
+                  msg:
+                    type: string
+                  data:
+                    type: object
+              example:
+                code: 0
+                data: {}
+                msg: ""
+  "/twirp/card.v1.Card/GetUserLightCard":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取轻享卡信息
+      description: |-
+        来源文档: `docs/manga/light_card.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_card_v1_Card_GetUserLightCard
+      "x-bili-doc": docs/manga/light_card.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: 登录access_key；与SESSDATA二选其一
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 响应码；0：成功
+                  msg:
+                    type: string
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      state:
+                        type: integer
+                        description: 轻享卡开通状态；0：未开通; 1：已开通
+                      show_state:
+                        type: integer
+                      expire_date:
+                        type: string
+                        description: 轻享卡到期时间
+                      receive_amount:
+                        type: integer
+                        description: 已领取数量
+                      save_money:
+                        type: integer
+                        description: 已节省漫币
+                      index:
+                        type: integer
+                        description: 默认选择签到周期
+                      week:
+                        type: array
+                        description: 一个领取周期内的领取状态信息
+                        items:
+                          type: object
+                          properties:
+                            index:
+                              type: integer
+                              description: 第几领取周期；从1开始
+                            start_time:
+                              type: string
+                              description: 本周期领取开始时间；1：待领取; 2：已领取; 3：明日可领; 4：已失效; 5：可领取
+                            end_time:
+                              type: string
+                              description: 本周期领取结束时间；同上
+                            first:
+                              type: integer
+                              description: 本周期第1天的领取状态；同上
+                            second:
+                              type: integer
+                              description: 本周期第2天的领取状态；同上
+                            third:
+                              type: integer
+                              description: 本周期第3天的领取状态；同上
+                            fourth:
+                              type: integer
+                              description: 本周期第4天的领取状态；同上
+                            full_reward_state:
+                              type: integer
+                              description: 周期全勤奖领取状态；1：不可领取; 2:可领取; 3：已领取
+                      month_reward_state:
+                        type: integer
+                        description: 是否可选择全勤奖；0：不可领取; 1：可领取; 2：不可领取（灰色）
+                      month_reward:
+                        type: integer
+                      cur_month_end:
+                        type: string
+                        description: 全勤奖领取剩余时间
+                      server_time:
+                        type: string
+                        description: 当前服务器时间
+              example:
+                code: 0
+                data:
+                  cur_month_end: "2023-03-10T00:00:00+08:00"
+                  expire_date: "2023-03-09T23:59:59+08:00"
+                  index: 1
+                  month_reward: 0
+                  month_reward_state: 0
+                  receive_amount: 18
+                  save_money: 890
+                  server_time: "2023-02-10T10:59:43+08:00"
+                  show_state: 1
+                  state: 1
+                  week:
+                    - end_time: "2023-02-16T23:59:59+08:00"
+                      first: 5
+                      fourth: 1
+                      full_reward_state: 1
+                      index: 1
+                      second: 1
+                      start_time: "2023-02-10T00:00:00+08:00"
+                      third: 1
+                    - end_time: "2023-02-23T23:59:59+08:00"
+                      first: 1
+                      fourth: 1
+                      full_reward_state: 1
+                      index: 2
+                      second: 1
+                      start_time: "2023-02-17T00:00:00+08:00"
+                      third: 1
+                    - end_time: "2023-03-02T23:59:59+08:00"
+                      first: 1
+                      fourth: 1
+                      full_reward_state: 1
+                      index: 3
+                      second: 1
+                      start_time: "2023-02-24T00:00:00+08:00"
+                      third: 1
+                msg: ""
+  "/twirp/comic.v1.Comic/BuyEpisode":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 购买漫画章节
+      description: |-
+        来源文档: `docs/manga/Comic.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_comic_v1_Comic_BuyEpisode
+      "x-bili-doc": docs/manga/Comic.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录凭证；必要性: 必要；使用APP鉴权方式时必填"
+          schema:
+            type: string
+        - name: appkey
+          in: query
+          required: false
+          description: "cc8617fd6961e070；必要性: 非必要"
+          schema:
+            type: string
+        - name: mobi_app
+          in: query
+          required: false
+          description: "android_comic；必要性: 非必要"
+          schema:
+            type: string
+        - name: version
+          in: query
+          required: false
+          description: "4.13.0；必要性: 非必要"
+          schema:
+            type: string
+        - name: build
+          in: query
+          required: false
+          description: "36413002；必要性: 非必要"
+          schema:
+            type: string
+        - name: channel
+          in: query
+          required: false
+          description: "bilicomic；必要性: 非必要"
+          schema:
+            type: string
+        - name: platform
+          in: query
+          required: true
+          description: "android；必要性: 必要"
+          schema:
+            type: string
+        - name: device
+          in: query
+          required: false
+          description: "android；必要性: 非必要"
+          schema:
+            type: string
+        - name: buvid
+          in: query
+          required: false
+          description: "必要性: 非必要"
+          schema:
+            type: string
+        - name: machine
+          in: query
+          required: false
+          description: "samsung+SM-G9730；必要性: 非必要"
+          schema:
+            type: string
+        - name: is_teenager
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: no_recommend
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: ts
+          in: query
+          required: false
+          description: "秒级时间戳；必要性: 非必要"
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                epId:
+                  type: integer
+                  description: "章节id；必要性: 必要"
+                buyMethod:
+                  type: integer
+                  description: "购买方式；必要性: 必要；2：漫读券; 4：新人等免; 5：通用券"
+                couponId:
+                  type: integer
+                  description: "漫读券id；必要性: 必要"
+                comicId:
+                  type: integer
+                  description: "漫画id；必要性: 可选；buyMethod：4为必要"
+                autoPayGoldStatus:
+                  type: integer
+                  description: "2；必要性: 可选；buyMethod：2,5 为必要; buyMethod：4为不必要"
+                isPresale:
+                  type: integer
+                  description: "0；必要性: 可选；buyMethod：2,5 为必要; buyMethod：4为不必要"
+              required:
+                - epId
+                - buyMethod
+                - couponId
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 0：本话无需购买; 1：没有足够的卡券使用次数;
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: object
+                    properties:
+                      auto_use_item:
+                        type: string
+              example:
+                code: 0
+                data:
+                  auto_use_item: ""
+                msg: ""
+  "/twirp/comic.v1.Comic/ComicDetail":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取漫画详情
+      description: |-
+        来源文档: `docs/manga/Comic.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_comic_v1_Comic_ComicDetail
+      "x-bili-doc": docs/manga/Comic.md
+      "x-bili-sign": app
+      "x-bili-status": "app-auth-required"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: false
+          description: "APP登录凭证；必要性: 非必要；可不登录访问"
+          schema:
+            type: string
+        - name: appkey
+          in: query
+          required: false
+          description: "cc8617fd6961e070；必要性: 非必要"
+          schema:
+            type: string
+        - name: mobi_app
+          in: query
+          required: false
+          description: "android_comic；必要性: 非必要"
+          schema:
+            type: string
+        - name: version
+          in: query
+          required: false
+          description: "4.13.0；必要性: 非必要"
+          schema:
+            type: string
+        - name: build
+          in: query
+          required: false
+          description: "36413002；必要性: 非必要"
+          schema:
+            type: string
+        - name: channel
+          in: query
+          required: false
+          description: "bilicomic；必要性: 非必要"
+          schema:
+            type: string
+        - name: platform
+          in: query
+          required: false
+          description: "android；必要性: 非必要；可选值：web/android"
+          schema:
+            type: string
+        - name: device
+          in: query
+          required: true
+          description: "android；必要性: 必要；如不填则不会获取ep_list信息，可选值：pc/android"
+          schema:
+            type: string
+        - name: buvid
+          in: query
+          required: false
+          description: "必要性: 非必要"
+          schema:
+            type: string
+        - name: machine
+          in: query
+          required: false
+          description: "samsung+SM-G9730；必要性: 非必要"
+          schema:
+            type: string
+        - name: is_teenager
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: no_recommend
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: ts
+          in: query
+          required: false
+          description: "秒级时间戳；必要性: 非必要"
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                comicId:
+                  type: integer
+                  description: "漫画id；必要性: 必要"
+              required:
+                - comicId
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 漫画id
+                      title:
+                        type: string
+                        description: 漫画名称
+                      comic_type:
+                        type: integer
+                        description: "0,1"
+                      page_default:
+                        type: integer
+                        description: "0,1,2,4,8"
+                      page_allow:
+                        type: integer
+                      horizontal_cover:
+                        type: string
+                        description: 横板封面
+                      square_cover:
+                        type: string
+                        description: 方形封面
+                      vertical_cover:
+                        type: string
+                        description: 竖版封面
+                      author_name:
+                        type: array
+                        description: 作者列表
+                        items:
+                          type: object
+                      styles:
+                        type: array
+                        items:
+                          type: object
+                      last_ord:
+                        type: integer
+                        description: 最新一话序号
+                      is_finish:
+                        type: integer
+                        description: 完结状态; 0：未完结 1：已完结
+                      status:
+                        type: integer
+                        description: "-1,0"
+                      fav:
+                        type: integer
+                      read_order:
+                        type: integer
+                      evaluate:
+                        type: integer
+                        description: 漫画简介
+                      total:
+                        type: integer
+                        description: 总话数
+                      ep_list:
+                        type: array
+                        description: 章节信息
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 章节id
+                            ord:
+                              type: integer
+                              description: 章节序号，最新章节排在前面
+                            read:
+                              type: integer
+                              description: 是否阅读过，0：没有 1：阅读过
+                            pay_mode:
+                              type: integer
+                            is_locked:
+                              type: boolean
+                              description: 是否处于锁定状态
+                            pay_gold:
+                              type: integer
+                              description: 解锁所需漫币
+                            size:
+                              type: integer
+                              description: 文件大小（字节）
+                            short_title:
+                              type: string
+                              description: 短标题
+                            is_in_free:
+                              type: boolean
+                            title:
+                              type: string
+                              description: 标题
+                            cover:
+                              type: string
+                              description: 封面
+                            pub_time:
+                              type: string
+                              description: 发布日期
+                            comments:
+                              type: integer
+                              description: 评论数
+                            unlock_expire_at:
+                              type: string
+                            unlock_type:
+                              type: integer
+                            allow_wait_free:
+                              type: boolean
+                            progress:
+                              type: string
+                            like_count:
+                              type: integer
+                              description: 点赞数
+                            chapter_id:
+                              type: integer
+                            type:
+                              type: integer
+                            extra:
+                              type: integer
+                      release_time:
+                        type: string
+                      is_limit:
+                        type: integer
+                      read_epid:
+                        type: integer
+                      last_read_time:
+                        type: string
+                      is_download:
+                        type: integer
+                      read_short_title:
+                        type: string
+                      styles2:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 漫画风格id
+                            name:
+                              type: string
+                              description: 漫画风格名称
+                      renewal_time:
+                        type: string
+                      last_short_title:
+                        type: string
+                        description: 最新一话短标题
+                      discount_type:
+                        type: integer
+                      discount:
+                        type: integer
+                      discount_end:
+                        type: string
+                      no_reward:
+                        type: boolean
+                      batch_discount_type:
+                        type: integer
+                      ep_discount_type:
+                        type: integer
+                      has_fav_activity:
+                        type: boolean
+                      fav_free_amount:
+                        type: integer
+                      allow_wait_free:
+                        type: boolean
+                        description: 是否等就免费
+                      wait_hour:
+                        type: integer
+                        description: 等待时间（小时）
+                      wait_free_at:
+                        type: integer
+                        description: 等待时间（小时）
+                      no_danmaku:
+                        type: integer
+                      auto_pay_status:
+                        type: integer
+                      no_month_ticket:
+                        type: boolean
+                      immersive:
+                        type: boolean
+                      no_discount:
+                        type: boolean
+                      show_type:
+                        type: integer
+                      pay_mode:
+                        type: integer
+                      chapters:
+                        type: array
+                        items:
+                          type: object
+                      classic_lines:
+                        type: string
+                        description: 漫画简介
+                      pay_for_new:
+                        type: integer
+                      fav_comic_info:
+                        type: object
+                        properties:
+                          has_fav_activity:
+                            type: boolean
+                          fav_free_amount:
+                            type: integer
+                          fav_coupon_type:
+                            type: integer
+                      serial_status:
+                        type: integer
+                      series_info:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          comics:
+                            type: array
+                            items:
+                              type: object
+                      album_count:
+                        type: integer
+                      wiki_id:
+                        type: integer
+                      disable_coupon_amount:
+                        type: integer
+                      japan_comic:
+                        type: boolean
+                        description: 是否为日本漫画
+                      interact_value:
+                        type: integer
+                      temporary_finish_time:
+                        type: string
+                      video:
+                        type: string
+                      introduction:
+                        type: string
+                        description: 介绍
+                      comment_status:
+                        type: integer
+                      no_screenshot:
+                        type: boolean
+                      type:
+                        type: integer
+                      vomic_cvs:
+                        type: array
+                        items:
+                          type: object
+                      no_rank:
+                        type: boolean
+                      presale_eps:
+                        type: array
+                        items:
+                          type: object
+                      presale_text:
+                        type: string
+                      presale_discount:
+                        type: integer
+                      no_leaderboard:
+                        type: boolean
+              example:
+                code: 0
+                data:
+                  album_count: 0
+                  allow_wait_free: false
+                  author_name:
+                    - 田中靖规
+                    - 集英社
+                  auto_pay_status: 0
+                  batch_discount_type: 0
+                  chapters: []
+                  classic_lines: |-
+                    【此漫画的翻译由版权方提供】青梅竹马的潮死了——。听闻这个悲报，慎平回到了阔别已久的故乡和歌山市·日都岛与家人再会并出席葬礼。但是岛上貌似陡生异变，充斥着不寻常的气息……？
+                    夏日孤岛上的悬疑剧！！
+                  comic_type: 1
+                  comment_status: 1
+                  disable_coupon_amount: 2
+                  discount: 0
+                  discount_end: "0001-01-01 00:00:00"
+                  discount_type: 0
+                  ep_discount_type: 0
+                  ep_list:
+                    - allow_wait_free: false
+                      chapter_id: 0
+                      comments: 218
+                      cover: "http://i0.hdslb.com/bfs/manga-static/94dcf91d49253ab62b601a72772a00fddb5d0c32.jpg"
+                      extra: 0
+                      id: 779804
+                      is_in_free: false
+                      is_locked: true
+                      like_count: 458
+                      ord: 152
+                      pay_gold: 49
+                      pay_mode: 1
+                      progress: ""
+                      pub_time: "2022-05-12 00:00:00"
+                      read: 0
+                      short_title: 后篇（4）
+                      size: 17973126
+                      title: "2026未然凶宅-后篇（4）"
+                      type: 0
+                      unlock_expire_at: "0000-00-00 00:00:00"
+                      unlock_type: 0
+                    - allow_wait_free: false
+                      chapter_id: 0
+                      comments: 31
+                      cover: "http://i0.hdslb.com/bfs/manga-static/94dcf91d49253ab62b601a72772a00fddb5d0c32.jpg"
+                      extra: 0
+                      id: 779788
+                      is_in_free: false
+                      is_locked: true
+                      like_count: 171
+                      ord: 151
+                      pay_gold: 49
+                      pay_mode: 1
+                      progress: ""
+                      pub_time: "2022-05-12 00:00:00"
+                      read: 0
+                      short_title: 后篇（3）
+                      size: 17654401
+                      title: "2026未然凶宅-后篇（3）"
+                      type: 0
+                      unlock_expire_at: "0000-00-00 00:00:00"
+                      unlock_type: 0
+                    - allow_wait_free: false
+                      chapter_id: 0
+                      comments: 39
+                      cover: "http://i0.hdslb.com/bfs/manga-static/94dcf91d49253ab62b601a72772a00fddb5d0c32.jpg"
+                      extra: 0
+                      id: 779782
+                      is_in_free: false
+                      is_locked: true
+                      like_count: 179
+                      ord: 150
+                      pay_gold: 49
+                      pay_mode: 1
+                      progress: ""
+                      pub_time: "2022-05-12 00:00:00"
+                      read: 0
+                      short_title: 后篇（2）
+                      size: 18250988
+                      title: "2026未然凶宅-后篇（2）"
+                      type: 0
+                      unlock_expire_at: "0000-00-00 00:00:00"
+                      unlock_type: 0
+                  evaluate: |-
+                    【此漫画的翻译由版权方提供】青梅竹马的潮死了——。听闻这个悲报，慎平回到了阔别已久的故乡和歌山市·日都岛与家人再会并出席葬礼。但是岛上貌似陡生异变，充斥着不寻常的气息……？
+                    夏日孤岛上的悬疑剧！！
+                  fav: 0
+                  fav_comic_info:
+                    fav_coupon_type: 0
+                    fav_free_amount: 0
+                    has_fav_activity: false
+                  fav_free_amount: 0
+                  has_fav_activity: false
+                  horizontal_cover: "http://i0.hdslb.com/bfs/manga-static/94dcf91d49253ab62b601a72772a00fddb5d0c32.jpg"
+                  id: 28500
+                  immersive: false
+                  interact_value: "57514"
+                  introduction: 最聪明的男主打最聪明的反派！
+                  is_download: 1
+                  is_finish: 1
+                  is_limit: 0
+                  japan_comic: true
+                  last_ord: 152
+                  last_read_time: ""
+                  last_short_title: 后篇（4）
+                  no_danmaku: 0
+                  no_discount: false
+                  no_leaderboard: true
+                  no_month_ticket: false
+                  no_rank: true
+                  no_reward: false
+                  no_screenshot: true
+                  page_allow: 15
+                  page_default: 4
+                  pay_for_new: 0
+                  pay_mode: 1
+                  presale_discount: 0
+                  presale_eps: []
+                  presale_text: ""
+                  read_epid: 0
+                  read_order: 0
+                  read_short_title: ""
+                  release_time: 2020.10.21
+                  renewal_time: ""
+                  serial_status: 0
+                  series_info:
+                    comics: []
+                    id: 0
+                  show_type: 0
+                  square_cover: "http://i0.hdslb.com/bfs/manga-static/35fa9fa6190aa528f26f6e1341d9ee80b66b535f.jpg"
+                  status: 0
+                  styles:
+                    - 悬疑灵异
+                  styles2:
+                    - id: 1081
+                      name: 悬疑灵异
+                  temporary_finish_time: ""
+                  title: 夏日重现
+                  total: 167
+                  type: 0
+                  vertical_cover: "https://i0.hdslb.com/bfs/manga-static/965cdb5c83e0b2066b4b60973ba7f4242f592967.jpg"
+                  video: null
+                  vomic_cvs: []
+                  wait_free_at: "0000-00-00 00:00:00"
+                  wait_hour: 0
+                  wiki_id: 131075
+                msg: ""
+  "/twirp/comic.v1.Comic/GetImageIndex":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取当前话全部图片地址
+      description: |-
+        来源文档: `docs/manga/Download.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_comic_v1_Comic_GetImageIndex
+      "x-bili-doc": docs/manga/Download.md
+      "x-bili-sign": app
+      "x-bili-status": "app-auth-required"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录凭证；必要性: 必要；使用APP鉴权方式时必填"
+          schema:
+            type: string
+        - name: appkey
+          in: query
+          required: false
+          description: "cc8617fd6961e070；必要性: 非必要"
+          schema:
+            type: string
+        - name: mobi_app
+          in: query
+          required: false
+          description: "android_comic；必要性: 非必要"
+          schema:
+            type: string
+        - name: version
+          in: query
+          required: false
+          description: "4.21.0；必要性: 非必要"
+          schema:
+            type: string
+        - name: build
+          in: query
+          required: false
+          description: "36421000；必要性: 非必要"
+          schema:
+            type: string
+        - name: channel
+          in: query
+          required: false
+          description: "bilicomic；必要性: 非必要"
+          schema:
+            type: string
+        - name: platform
+          in: query
+          required: false
+          description: "android；必要性: 非必要"
+          schema:
+            type: string
+        - name: device
+          in: query
+          required: false
+          description: "android；必要性: 非必要"
+          schema:
+            type: string
+        - name: buvid
+          in: query
+          required: false
+          description: "XY118701XXXXXXXXX104911DXXXXXCAEXXXXE；必要性: 非必要；长度为37"
+          schema:
+            type: string
+        - name: machine
+          in: query
+          required: false
+          description: "必要性: 非必要；手机品牌+型号"
+          schema:
+            type: string
+        - name: is_teenager
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: no_recommend
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: ts
+          in: query
+          required: false
+          description: "秒级时间戳；必要性: 非必要"
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                epId（ep_id）:
+                  type: integer
+                  description: "当前话的id；必要性: 必要"
+              required:
+                - epId（ep_id）
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: object
+                    properties:
+                      path:
+                        type: string
+                        description: .index 文件路径
+                      images:
+                        type: array
+                        description: 本话图片信息
+                        items:
+                          type: object
+                          properties:
+                            path:
+                              type: string
+                              description: 图片的路径；不包含host
+                            x:
+                              type: integer
+                              description: 图片宽度；单位：像素px
+                            "y":
+                              type: integer
+                              description: 图片高度；单位：像素px
+                            video_path:
+                              type: string
+                            video_size:
+                              type: string
+                      last_modified:
+                        type: string
+                        description: 本话信息最后修改时间
+                      host:
+                        type: string
+                        description: https://manga.hdslb.com
+                      video:
+                        type: object
+                        properties:
+                          svid:
+                            type: string
+                          filename:
+                            type: string
+                          route:
+                            type: string
+                          resource:
+                            type: array
+                            items:
+                              type: object
+                          raw_width:
+                            type: string
+                          raw_height:
+                            type: string
+                          raw_rotate:
+                            type: string
+                          img_urls:
+                            type: array
+                            items:
+                              type: object
+                          bin_url:
+                            type: string
+                          img_x_len:
+                            type: integer
+                          img_x_size:
+                            type: integer
+                          img_y_len:
+                            type: integer
+                          img_y_size:
+                            type: integer
+              example:
+                code: 0
+                data:
+                  host: https://manga.hdslb.com
+                  images:
+                    - path: /bfs/manga/11e404e602fa9f709bfb89d692ac56d2e17f974d.jpg
+                      video_path: ""
+                      video_size: "0"
+                      x: 1600
+                      "y": 2268
+                    - path: /bfs/manga/bf1c48540b68f473b429317d8f6fa8cdb6eed3a5.jpg
+                      video_path: ""
+                      video_size: "0"
+                      x: 1600
+                      "y": 2268
+                    - path: /bfs/manga/a46cfe90cfb49c67a4dbfc0002e5bc3d87d02963.jpg
+                      video_path: ""
+                      video_size: "0"
+                      x: 1600
+                      "y": 2268
+                  last_modified: "2019-05-13 21:15:53"
+                  path: "/bfs/manga/26564/321912/data.index?token=80eab62fef85c1c134a6399f817a938f&ts=63404145"
+                  video:
+                    bin_url: ""
+                    filename: ""
+                    img_urls: []
+                    img_x_len: 10
+                    img_x_size: 160
+                    img_y_len: 10
+                    img_y_size: 90
+                    raw_height: "0"
+                    raw_rotate: "0"
+                    raw_width: "0"
+                    resource: []
+                    route: ""
+                    svid: ""
+                msg: ""
+  "/twirp/comic.v1.Comic/ImageToken":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取某一图片的token
+      description: |-
+        来源文档: `docs/manga/Download.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_comic_v1_Comic_ImageToken
+      "x-bili-doc": docs/manga/Download.md
+      "x-bili-sign": app
+      "x-bili-status": "app-auth-required"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录凭证；必要性: 必要；使用APP鉴权方式时必填"
+          schema:
+            type: string
+        - name: appkey
+          in: query
+          required: false
+          description: "cc8617fd6961e070；必要性: 非必要"
+          schema:
+            type: string
+        - name: mobi_app
+          in: query
+          required: false
+          description: "android_comic；必要性: 非必要"
+          schema:
+            type: string
+        - name: version
+          in: query
+          required: false
+          description: "4.21.0；必要性: 非必要"
+          schema:
+            type: string
+        - name: build
+          in: query
+          required: false
+          description: "36421000；必要性: 非必要"
+          schema:
+            type: string
+        - name: channel
+          in: query
+          required: false
+          description: "bilicomic；必要性: 非必要"
+          schema:
+            type: string
+        - name: platform
+          in: query
+          required: false
+          description: "android；必要性: 非必要"
+          schema:
+            type: string
+        - name: device
+          in: query
+          required: false
+          description: "android；必要性: 非必要"
+          schema:
+            type: string
+        - name: buvid
+          in: query
+          required: false
+          description: "XY118701XXXXXXXXX104911DXXXXXCAEXXXXE；必要性: 非必要；长度为37"
+          schema:
+            type: string
+        - name: machine
+          in: query
+          required: false
+          description: "samsung+SM-G9730；必要性: 非必要；手机品牌+型号"
+          schema:
+            type: string
+        - name: is_teenager
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: no_recommend
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: ts
+          in: query
+          required: false
+          description: "秒级时间戳；必要性: 非必要"
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                urls:
+                  type: string
+                  description: "请求token的图片地址；必要性: 必要；[\\\"https://i0.hdslb.com{path}\\\"] ; {path}代表图片的相对网站路径，支持jpg和webp"
+              required:
+                - urls
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        url:
+                          type: string
+                          description: 图片下载的地址；此时网址开头 https://manga.hdslb.com
+                        token:
+                          type: string
+                          description: 图片下载需要的token
+              example:
+                code: 0
+                data:
+                  - token: "36931815abb35857627a22c347dc1c86&ts=634045c2"
+                    url: https://manga.hdslb.com/bfs/manga/11e404e602fa9f709bfb89d692ac56d2e17f974d.jpg
+                msg: ""
+  "/twirp/pointshop.v1.Pointshop/Exchange":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 兑换物品
+      description: |-
+        来源文档: `docs/manga/point_shop.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_pointshop_v1_Pointshop_Exchange
+      "x-bili-doc": docs/manga/point_shop.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                product_id:
+                  type: string
+                  description: "物品id；必要性: 必要"
+                product_num:
+                  type: integer
+                  description: "兑换个数；必要性: 必要"
+                point:
+                  type: integer
+                  description: "物品所需点数；必要性: 必要；现价（real_cost）"
+              required:
+                - product_id
+                - product_num
+                - point
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：兑换成功; 1：积分不足; 1：您点的太快了~; 2：库存不足; 3：product point mismatch（point填写错误）; 3：超过用户最大可兑换数量; 4：现在抢票的人太多啦，再点一下有机会优先上车喔 ε=ε=(ノ≧∇≦)ノ
+                  message:
+                    type: string
+                    description: 错误信息
+                  msg:
+                    type: string
+              example:
+                code: 0
+                msg: ""
+  "/twirp/pointshop.v1.Pointshop/GetExchangeRule":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取玩法说明
+      description: "来源文档: `docs/manga/point_shop.md`"
+      operationId: manga_post_manga_twirp_pointshop_v1_Pointshop_GetExchangeRule
+      "x-bili-doc": docs/manga/point_shop.md
+      "x-bili-status": "dry-probed-alive"
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      rule:
+                        type: string
+                        description: 玩法说明
+              example:
+                code: 0
+                data:
+                  rule: |-
+                    日常兑换说明：
+                    1、赛季积分达到一定数量可兑换积分商城内相应的商品；
+                    2、日常兑换奖品的刷新时间为每日中午12点，每天可兑换的奖品总数有限（具体可见商品页面展示），请尽快兑换。
+                    3、兑换的福利券＆限免卡奖品有效期详见兑换框内显示或卡券包内详情说明哦，请及时在有效期内使用。
+                    4、赛季积分有效期为当前赛季时长（每期赛季时长详见福利中心页面倒计时显示），请及时在有效期内进行使用。
+                    5、赛季积分可在福利中心完成特定任务获取，具体详情可至福利中心查看（部分活动也可获取赛季积分，可随时关注活动信息哦）。
+                msg: ""
+  "/twirp/pointshop.v1.Pointshop/GetUserPoint":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取当前持有点数
+      description: |-
+        来源文档: `docs/manga/point_shop.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_pointshop_v1_Pointshop_GetUserPoint
+      "x-bili-doc": docs/manga/point_shop.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      point:
+                        type: string
+                        description: 点数；不登录时为0
+              example:
+                code: 0
+                data:
+                  point: "66666"
+                msg: ""
+  "/twirp/pointshop.v1.Pointshop/ListProduct":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取兑换奖品列表
+      description: "来源文档: `docs/manga/point_shop.md`"
+      operationId: manga_post_manga_twirp_pointshop_v1_Pointshop_ListProduct
+      "x-bili-doc": docs/manga/point_shop.md
+      "x-bili-status": "dry-probed-alive"
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: array
+                    description: 奖品列表
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: 物品id
+                        type:
+                          type: integer
+                          description: 物品类型；0：商城相关; 3：限免券; 7：福利券
+                        title:
+                          type: string
+                          description: 物品名
+                        image:
+                          type: string
+                          description: 显示的图像；福利券为空
+                        amount:
+                          type: integer
+                          description: 库存总量
+                        cost:
+                          type: integer
+                          description: 兑换所需点数（原价）
+                        real_cost:
+                          type: integer
+                          description: 兑换所需点数（现价）
+                        remain_amount:
+                          type: integer
+                          description: 库存剩余数
+                        comic_id:
+                          type: integer
+                          description: 相关漫画id
+                        limits:
+                          type: array
+                          description: 限定使用范围（漫画）；限免券所适用的漫画
+                          items:
+                            type: object
+                        discount:
+                          type: integer
+                          description: "(?)；目前恒为0"
+                        product_type:
+                          type: integer
+                          description: 物品类型；1：限免券、福利券; 4：商城满99立减10元券、商城5元无门槛券; 5：商城5魔晶
+                        pendant_url:
+                          type: string
+                          description: "(?)"
+                        pendant_expire:
+                          type: integer
+                          description: "(?)；0：限免券、福利券; 7：商城满99立减10元券、商城5元无门槛券、商城5魔晶"
+                        exchange_limit:
+                          type: integer
+                          description: 兑换次数限制
+                        address_deadline:
+                          type: string
+                          description: "(?)"
+                        act_type:
+                          type: integer
+                          description: "(?)；目前恒为0"
+                        has_exchanged:
+                          type: boolean
+                          description: 是否兑换过该物品
+                        main_coupon_deadline:
+                          type: string
+                          description: 兑换后使用截止时间
+                        deadline:
+                          type: string
+                          description: 兑换后使用截止时间
+                        point:
+                          type: string
+                          description: "(?)；目前恒为0"
+              example:
+                code: 0
+                data:
+                  - act_type: 0
+                    address_deadline: "0001-01-01T00:00:00Z"
+                    amount: 15999
+                    comic_id: 0
+                    cost: 200
+                    deadline: ""
+                    discount: 0
+                    exchange_limit: 0
+                    has_exchanged: false
+                    id: 195
+                    image: ""
+                    limits: []
+                    main_coupon_deadline: "0001-01-01T00:00:00Z"
+                    pendant_expire: 7
+                    pendant_url: ""
+                    point: "0"
+                    product_type: 1
+                    real_cost: 100
+                    remain_amount: 0
+                    title: 积分兑换
+                    type: 7
+                  - act_type: 0
+                    address_deadline: "0001-01-01T00:00:00Z"
+                    amount: 500
+                    comic_id: 0
+                    cost: 260
+                    deadline: "2022-03-22T23:59:59+08:00"
+                    discount: 0
+                    exchange_limit: 1
+                    has_exchanged: false
+                    id: 1009
+                    image: ""
+                    limits: []
+                    main_coupon_deadline: "2022-03-22T23:59:59+08:00"
+                    pendant_expire: 0
+                    pendant_url: ""
+                    point: "0"
+                    product_type: 5
+                    real_cost: 30
+                    remain_amount: 0
+                    title: 商城5魔晶
+                    type: 0
+                  - act_type: 0
+                    address_deadline: "0001-01-01T00:00:00Z"
+                    amount: 400
+                    comic_id: 0
+                    cost: 2000
+                    deadline: "2022-03-22T23:59:59+08:00"
+                    discount: 0
+                    exchange_limit: 1
+                    has_exchanged: false
+                    id: 1008
+                    image: ""
+                    limits: []
+                    main_coupon_deadline: "2022-03-22T23:59:59+08:00"
+                    pendant_expire: 0
+                    pendant_url: ""
+                    point: "0"
+                    product_type: 4
+                    real_cost: 400
+                    remain_amount: 390
+                    title: 商城满99立减10元券
+                    type: 0
+                msg: ""
+  "/twirp/user.v1.Season/GetSeasonInfo":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取赛季信息
+      description: |-
+        来源文档: `docs/manga/Season.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_user_v1_Season_GetSeasonInfo
+      "x-bili-doc": docs/manga/Season.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      current_time:
+                        type: string
+                        description: 当前时间字符串；ISO 8601
+                      start_time:
+                        type: string
+                        description: 赛季开始；ISO 8601
+                      end_time:
+                        type: string
+                        description: 赛季结束；ISO 8601
+                      remain_amount:
+                        type: integer
+                        description: 拥有积分；未登录为 0
+                      season_id:
+                        type: string
+                        description: 第几个赛季
+                      tasks:
+                        type: array
+                        description: "待领取奖励的任务；未登录/没有可领取时为 []"
+                        items:
+                          type: object
+                          properties:
+                            title:
+                              type: string
+                              description: 任务描述
+                            id:
+                              type: string
+                            status:
+                              type: integer
+                              description: 任务状态；应该都是1：待领取奖励
+                            type:
+                              type: integer
+                              description: 与 today_tasks 的一致
+                            amount:
+                              type: integer
+                              description: 可获取积分
+                            ctime:
+                              type: string
+                              description: 完成时间；ISO 8601
+                      welfare:
+                        type: array
+                        description: 赛季奖励
+                        items:
+                          type: object
+                          properties:
+                            type:
+                              type: integer
+                              description: "奖励类型；200-限免卡; 202-漫读券; 203-优惠券; 205-最终宝箱"
+                            success:
+                              type: integer
+                              description: "兑换状态；0-未兑换; 2-已兑换"
+                            exchange_amount:
+                              type: integer
+                              description: 积分消耗
+                            boss_welfare:
+                              type: boolean
+                              description: 最终奖励
+                            boss_remain:
+                              type: integer
+                              description: 最终奖励剩余
+                            rank:
+                              type: integer
+                              description: 顺序
+                            title:
+                              type: string
+                              description: 空
+                            url:
+                              type: string
+                              description: 空
+                            kind_address_id:
+                              type: string
+                              description: "'0'"
+                      next:
+                        type: object
+                        description: 未知；未登录为 null
+                        properties:
+                          title:
+                            type: string
+                            description: 空
+                          amount:
+                            type: integer
+                            description: "0"
+                          gap_time:
+                            type: integer
+                            description: "0"
+                          current_time:
+                            type: integer
+                            description: "0"
+                      cover:
+                        type: string
+                        description: 版头图片
+                      today_tasks:
+                        type: array
+                        description: 今日的任务完成情况
+                        items:
+                          type: object
+                          properties:
+                            type:
+                              type: integer
+                            title:
+                              type: string
+                              description: 任务标题；可能为空字符串
+                            amount:
+                              type: integer
+                              description: 可获得积分
+                            status:
+                              type: integer
+                              description: 完成状态；0：未完成; 1：待领取奖励; 2：已完成
+                            duration:
+                              type: integer
+                              description: 耗时（分）；直接完成的为 0
+                            comics:
+                              type: string
+                              description: 任务指定漫画；仅type=22时有内容，所有账号是一致的
+                            page_url:
+                              type: string
+                              description: 空
+                            progress:
+                              type: integer
+                              description: 已完成进度
+                            sub_id:
+                              type: integer
+                              description: type 一致时有效
+                            share_type:
+                              type: integer
+                              description: "0"
+                      text:
+                        type: object
+                        description: 赛季相关文案；未登录为 null
+                        properties:
+                          notice:
+                            type: string
+                            description: 赛季公告
+                          clonckInRule:
+                            type: string
+                            description: 赛季签到规则
+                      season_clock_in:
+                        type: object
+                        properties:
+                          is_super_luck:
+                            type: boolean
+                          draw_luck_time:
+                            type: string
+                          prize_type:
+                            type: integer
+                          prize_title:
+                            type: string
+                          add_up_sign:
+                            type: integer
+                            description: 赛季连续签到天数
+                          title:
+                            type: string
+                            description: 签到标题
+                          sign_old_amount:
+                            type: integer
+                          preluck_amount:
+                            type: integer
+                          continuous_days:
+                            type: integer
+                            description: 连续签到天数
+                          address_id:
+                            type: string
+                          has_super_prize:
+                            type: boolean
+                          subtitle:
+                            type: string
+                            description: 签到子标题
+                          prize_image:
+                            type: string
+                          prize_target_days:
+                            type: integer
+                          prize_amount:
+                            type: integer
+                          tomorrow_amount:
+                            type: integer
+                            description: 明日签到积分
+                          entrance_tag:
+                            type: string
+                      announcement:
+                        type: object
+                        description: 未知；未登录为 null
+                        properties:
+                          title:
+                            type: string
+                            description: 空
+                          jump_url:
+                            type: string
+                            description: 空
+                          enable:
+                            type: boolean
+                            description: "false"
+                      lottery:
+                        type: object
+                        properties:
+                          lottery_act_id:
+                            type: string
+                            description: "'0'"
+                          enable_lottery:
+                            type: boolean
+                            description: 是否开启抽奖
+                          lottery_id:
+                            type: string
+                            description: "'0'"
+                          advance_lottery_act_id:
+                            type: string
+                            description: "'0'"
+                          advance_pool_id:
+                            type: string
+                            description: "'0'"
+                      mission_point_rate:
+                        type: string
+                      season_title:
+                        type: string
+                        description: 赛季标题
+                      point_rate:
+                        type: object
+                        properties:
+                          sign_in:
+                            type: integer
+                            description: "0"
+                          game:
+                            type: integer
+                            description: "0"
+                          daily_mission:
+                            type: integer
+                            description: "0"
+                          week_mission:
+                            type: integer
+                            description: "0"
+                      rank:
+                        type: object
+                        properties:
+                          is_visible:
+                            type: boolean
+                            description: "false"
+              example:
+                code: 0
+                data:
+                  announcement: null
+                  cover: "https://i0.hdslb.com/bfs/manga-static/b81fcd291cff74965b71d67e7df261de5790c2cd.png"
+                  current_time: "2022-11-30T15:12:00+08:00"
+                  end_time: "2022-12-11T23:59:00+08:00"
+                  lottery:
+                    advance_lottery_act_id: "0"
+                    advance_pool_id: "0"
+                    enable_lottery: true
+                    lottery_act_id: "0"
+                    lottery_id: "0"
+                  mission_point_rate: 0
+                  next: null
+                  point_rate:
+                    daily_mission: 0
+                    game: 0
+                    sign_in: 0
+                    week_mission: 0
+                  rank:
+                    is_visible: false
+                  remain_amount: 0
+                  season_clock_in:
+                    add_up_sign: 0
+                    address_id: "0"
+                    continuous_days: 0
+                    draw_luck_time: ""
+                    entrance_tag: ""
+                    has_super_prize: false
+                    is_super_luck: false
+                    preluck_amount: 0
+                    prize_amount: 0
+                    prize_image: ""
+                    prize_target_days: 0
+                    prize_title: ""
+                    prize_type: 0
+                    sign_old_amount: 0
+                    subtitle: ""
+                    title: ""
+                    tomorrow_amount: 0
+                  season_id: "35"
+                  season_title: 初冬赛季
+                  start_time: "2022-11-14T00:00:00+08:00"
+                  tasks: []
+                  text: null
+                  today_tasks:
+                    - amount: 20
+                      comics: []
+                      duration: 30
+                      page_url: ""
+                      progress: 0
+                      share_type: 0
+                      status: 0
+                      sub_id: 1
+                      title: ""
+                      type: 18
+                    - amount: 20
+                      comics: []
+                      duration: 3
+                      page_url: ""
+                      progress: 0
+                      share_type: 0
+                      status: 0
+                      sub_id: 1
+                      title: ""
+                      type: 20
+                    - amount: 50
+                      comics:
+                        - comic_id: 32190
+                          styles:
+                            - 都市
+                          title: 我的成就有点多
+                          vertical_cover: "https://i0.hdslb.com/bfs/manga-static/efc403e323656fad24335aef007af5f318879597.png"
+                        - comic_id: 30538
+                          styles:
+                            - 悬疑
+                          title: 我知道你的秘密
+                          vertical_cover: "https://i0.hdslb.com/bfs/manga-static/607f2c13afcf82ebba98f18213033d93bba7d58a.jpg"
+                        - comic_id: 25874
+                          styles:
+                            - 都市
+                          title: 桃花宝典
+                          vertical_cover: "http://i0.hdslb.com/bfs/manga-static/bb1d33004af7dfbf197572cb9ef1c5fdd19e17a8.jpg"
+                      duration: 15
+                      page_url: ""
+                      progress: 0
+                      share_type: 0
+                      status: 0
+                      sub_id: 1
+                      title: ""
+                      type: 22
+                  welfare:
+                    - boss_remain: 0
+                      boss_welfare: false
+                      exchange_amount: 100
+                      kind_address_id: "0"
+                      rank: 1
+                      success: 0
+                      title: ""
+                      type: 200
+                      url: ""
+                    - boss_remain: 0
+                      boss_welfare: true
+                      exchange_amount: 0
+                      kind_address_id: "0"
+                      rank: 21
+                      success: 0
+                      title: ""
+                      type: 205
+                      url: ""
+                msg: ""
+  "/twirp/user.v1.Season/TakeSeasonGifts":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 赛季奖励领取
+      description: |-
+        来源文档: `docs/manga/Season.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_user_v1_Season_TakeSeasonGifts
+      "x-bili-doc": docs/manga/Season.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                season_id:
+                  type: integer
+                  description: "赛季 id；必要性: 必要；必须为本赛季 id"
+              required:
+                - season_id
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值
+                  msg:
+                    type: string
+                    description: 错误信息
+  "/twirp/user.v1.User/GetAutoBuyComics":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取已购漫画
+      description: |-
+        来源文档: `docs/manga/User.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_user_v1_User_GetAutoBuyComics
+      "x-bili-doc": docs/manga/User.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: device
+          in: query
+          required: false
+          description: "设备；必要性: 非必要"
+          schema:
+            type: string
+        - name: platform
+          in: query
+          required: false
+          description: "平台；必要性: 非必要"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page_num:
+                  type: integer
+                  description: "页数；必要性: 必要"
+                page_size:
+                  type: integer
+                  description: "分页大小；必要性: 必要；默认15"
+              required:
+                - page_num
+                - page_size
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: 内部id
+                        comic_id:
+                          type: string
+                          description: 漫画id
+                        comic_title:
+                          type: string
+                          description: 漫画标题
+                        hcover:
+                          type: string
+                          description: 横版头图
+                        scover:
+                          type: string
+                          description: 方形头图
+                        vcover:
+                          type: string
+                          description: 竖版封面图
+                        bought_ep_count:
+                          type: integer
+                          description: 已购章节数
+                        gold_status:
+                          type: integer
+                        coupon_status:
+                          type: integer
+                        comic_status:
+                          type: integer
+                          description: 漫画状态
+                        last_ord:
+                          type: integer
+                          description: 最后一话
+                        ctime:
+                          type: string
+                          description: 获取时间
+                        last_short_title:
+                          type: string
+                          description: 最后一话的短标题
+                        bug_type:
+                          type: integer
+                          description: 购买类型
+                        ep_for_chapters:
+                          type: integer
+                        orders:
+                          type: object
+                          description: 自动扣费顺序
+                        enable_auto_pay:
+                          type: boolean
+                          description: 是否开启自动付费
+                        type:
+                          type: integer
+                        buy_type:
+                          type: integer
+              example:
+                code: 0
+                data:
+                  - bought_ep_count: 13
+                    buy_type: 0
+                    comic_id: 26554
+                    comic_status: 0
+                    comic_title: 擅长捉弄的（原）高木同学
+                    coupon_status: 2
+                    ctime: "2022-01-26 21:39:33"
+                    enable_auto_pay: false
+                    ep_for_chapters: 0
+                    gold_status: 2
+                    hcover: "http://i0.hdslb.com/bfs/manga-static/443b4a49be1e92cd204af1472e2a7f41c1df7336.png"
+                    id: 20276887
+                    last_ord: 235
+                    last_short_title: "235"
+                    orders:
+                      - id: 2
+                        title: 漫读券
+                      - id: 3
+                        title: 通用券
+                      - id: 1
+                        title: 漫币
+                    scover: "http://i0.hdslb.com/bfs/manga-static/e29eb39aed0971851efe5998d3b9c156ba52bb4e.jpg"
+                    type: 0
+                    vcover: "http://i0.hdslb.com/bfs/manga-static/9536b3d6c6eaef5992986d6b06d35188c20f4366.jpg"
+                  - bought_ep_count: 4
+                    buy_type: 0
+                    comic_id: 29726
+                    comic_status: 0
+                    comic_title: "NEW GAME!"
+                    coupon_status: 2
+                    ctime: "2021-06-21 16:29:27"
+                    enable_auto_pay: false
+                    ep_for_chapters: 0
+                    gold_status: 2
+                    hcover: "https://i0.hdslb.com/bfs/manga-static/586df1c03978ef01eac9e6a670f26395f6495ead.jpg"
+                    id: 15129353
+                    last_ord: 180
+                    last_short_title: "180"
+                    orders:
+                      - id: 2
+                        title: 漫读券
+                      - id: 3
+                        title: 通用券
+                      - id: 1
+                        title: 漫币
+                    scover: "https://i0.hdslb.com/bfs/manga-static/7110c8751fef26b082b5452bd515736a78bf0670.jpg"
+                    type: 0
+                    vcover: "https://i0.hdslb.com/bfs/manga-static/d3aa1477dcc9720f9bcee19c775849baad6b4e66.jpg"
+                  - bought_ep_count: 5
+                    buy_type: 9
+                    comic_id: 28080
+                    comic_status: 0
+                    comic_title: 终将成为你
+                    coupon_status: 2
+                    ctime: "2021-04-09 08:26:41"
+                    enable_auto_pay: false
+                    ep_for_chapters: 0
+                    gold_status: 2
+                    hcover: "https://i0.hdslb.com/bfs/manga-static/bed69097d5fdc68bff87fce1e168b810448ee145.jpg"
+                    id: 13525712
+                    last_ord: 45
+                    last_short_title: 第45话
+                    orders: []
+                    scover: "https://i0.hdslb.com/bfs/manga-static/855e851b58c805b05b347fddb80a46dcb260afac.jpg"
+                    type: 0
+                    vcover: "https://i0.hdslb.com/bfs/manga-static/10e8243b502bd19947cd49a6ac2ea0a9b8c5daa3.jpg"
+                msg: ""
+  "/twirp/user.v1.User/GetCoupons":
+    servers:
+      - url: https://manga.bilibili.com
+    post:
+      tags:
+        - manga
+      summary: 获取拥有的漫读券列表
+      description: |-
+        来源文档: `docs/manga/User.md`
+
+        认证方式：Cookie（SESSDATA）/ APP
+      operationId: manga_post_manga_twirp_user_v1_User_GetCoupons
+      "x-bili-doc": docs/manga/User.md
+      "x-bili-sign": app
+      "x-bili-status": stale_or_param
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录凭证；必要性: 必要；使用APP鉴权方式时必填"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pageNum:
+                  type: integer
+                  description: "页数；必要性: 必要"
+                pageSize:
+                  type: integer
+                  description: "分页大小；必要性: 必要；默认20，取值范围[1,100]"
+                notExpired:
+                  type: boolean
+                  description: "true；必要性: 非必要"
+                tabType:
+                  type: integer
+                  description: "1；必要性: 非必要"
+                type:
+                  type: integer
+                  description: "0；必要性: 非必要"
+              required:
+                - pageNum
+                - pageSize
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  msg:
+                    type: string
+                    description: 错误信息
+                  data:
+                    type: object
+                    properties:
+                      total_remain_amount:
+                        type: integer
+                      user_coupons:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            ID:
+                              type: integer
+                              description: 漫读券id
+                            remain_amount:
+                              type: integer
+                              description: 漫读券剩余数
+                            expire_time:
+                              type: integer
+                              description: 过期时间
+                            reason:
+                              type: integer
+                              description: 获取方式
+                            type:
+                              type: integer
+                              description: 类型
+                            ctime:
+                              type: integer
+                              description: 获取时间
+                            total_amount:
+                              type: integer
+                              description: 漫读券总数
+                            limits:
+                              type: array
+                              description: "(?)"
+                              items:
+                                type: object
+                            type_num:
+                              type: integer
+                              description: 7：福利券
+                            will_expire:
+                              type: integer
+                              description: 是否即将过期？; 0：否; 1：是
+                            discount:
+                              type: integer
+                              description: "0"
+                            discount_limit:
+                              type: integer
+                              description: "0"
+                            is_from_card:
+                              type: integer
+                              description: "0"
+                            valid_time:
+                              type: string
+                              description: "0001-01-01"
+                            discount_base:
+                              type: integer
+                              description: "0"
+                      coupon_info:
+                        type: object
+                        properties:
+                          new_coupon_num:
+                            type: integer
+                          coupon_will_expire:
+                            type: integer
+                          rent_will_expire:
+                            type: integer
+                          new_rent_num:
+                            type: integer
+                          discount_will_expire:
+                            type: integer
+                          new_discount_num:
+                            type: integer
+                          month_ticket_will_expire:
+                            type: integer
+                          new_month_ticket_num:
+                            type: integer
+                          silver_will_expire:
+                            type: integer
+                          new_silver_num:
+                            type: integer
+                          remain_item:
+                            type: integer
+                          remain_discount:
+                            type: integer
+                          remain_coupon:
+                            type: integer
+                            description: 拥有的漫读券数量
+                          remain_silver:
+                            type: integer
+                            description: 拥有的通用券数量
+                          remain_shop_coupon:
+                            type: integer
+                            description: 拥有的商城优惠券数量
+                          new_shop_num:
+                            type: integer
+                          shop_will_expire:
+                            type: integer
+                          new_suit_id:
+                            type: integer
+                          remain_suit_coupon:
+                            type: integer
+                          new_suit_num:
+                            type: integer
+                          suit_will_expire:
+                            type: integer
+                          vip_priv_coupon:
+                            type: boolean
+              example:
+                code: 0
+                data:
+                  coupon_info:
+                    coupon_will_expire: 0
+                    discount_will_expire: 0
+                    month_ticket_will_expire: 0
+                    new_coupon_num: 0
+                    new_discount_num: 0
+                    new_month_ticket_num: 0
+                    new_rent_num: 0
+                    new_shop_num: 0
+                    new_silver_num: 0
+                    new_suit_id: 60007
+                    new_suit_num: 0
+                    remain_coupon: 1
+                    remain_discount: 0
+                    remain_item: 0
+                    remain_shop_coupon: 1
+                    remain_silver: 8
+                    remain_suit_coupon: 0
+                    rent_will_expire: 0
+                    shop_will_expire: 0
+                    silver_will_expire: 0
+                    suit_will_expire: 0
+                    vip_priv_coupon: false
+                  total_remain_amount: 1
+                  user_coupons:
+                    - ID: 7473503
+                      ctime: "2022-05-17 12:00:33"
+                      discount: 0
+                      discount_base: 0
+                      discount_limit: 0
+                      expire_time: "2022-05-24 12:00:33"
+                      is_from_card: 0
+                      limits: []
+                      reason: 积分兑换
+                      remain_amount: 1
+                      total_amount: 1
+                      type: 福利券
+                      type_num: 7
+                      valid_time: "0001-01-01"
+                      will_expire: 0
+                msg: ""
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

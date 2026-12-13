@@ -173,17 +173,17 @@ curl -G 'https://www.bilibili.com/audio/music-service-c/web/url' \
 
 **示例：**
 
-获取音频`au682118`的音频流url，音质为`3（无损）`
+获取音频`au15664`的音频流url（原示例`au682118`已下架，返回`7201006`）
 
 Cookie方式：
 
 ```shell
 curl -G 'https://api.bilibili.com/audio/music-service-c/url' \
---data-urlencode 'songid=682118' \
---data-urlencode 'quality=3' \
+--data-urlencode 'songid=15664' \
+--data-urlencode 'quality=2' \
 --data-urlencode 'privilege=2' \
---data-urlencode 'platform=android' \
---data-urlencode 'mid=293793435' \
+--data-urlencode 'platform=web' \
+--data-urlencode 'mid=2' \
 -b 'SESSDATA=xxx'
 ```
 
@@ -192,11 +192,11 @@ APP方式：
 ```shell
 curl -G 'https://api.bilibili.com/audio/music-service-c/url' \
 --data-urlencode 'access_key=xxx' \
---data-urlencode 'songid=682118' \
---data-urlencode 'quality=3' \
+--data-urlencode 'songid=15664' \
+--data-urlencode 'quality=2' \
 --data-urlencode 'privilege=2' \
 --data-urlencode 'platform=android' \
---data-urlencode 'mid=293793435'
+--data-urlencode 'mid=2'
 ```
 
 <details>

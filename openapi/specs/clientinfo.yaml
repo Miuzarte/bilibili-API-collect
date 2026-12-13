@@ -1,0 +1,400 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - clientinfo"
+  version: 1.0.0
+  description: 终端网络与基于 IP 的地理位置查询接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: clientinfo
+    description: 终端网络与基于 IP 的地理位置查询接口
+paths:
+  "/client/v1/Ip/getInfoNew":
+    servers:
+      - url: https://api.live.bilibili.com
+    get:
+      tags:
+        - clientinfo
+      summary: 查询任意 IP 地址的归属地
+      description: "来源文档: `docs/clientinfo/ip.md`"
+      operationId: clientinfo_get_api_client_v1_Ip_getInfoNew
+      "x-bili-doc": docs/clientinfo/ip.md
+      "x-bili-status": verified
+      parameters:
+        - name: ip
+          in: query
+          required: true
+          description: "IP地址；必要性: 不必要；IPv4或IPv6地址不限, 留空与[根据请求IP确定地理位置](#根据请求ip确定地理位置)基本相同"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功"
+                  message:
+                    type: string
+                    description: 错误信息；默认为空
+                  msg:
+                    type: string
+                    description: 错误信息；同message
+                  data:
+                    type: object
+                    description: 信息本体；出错时为空数组
+                    properties:
+                      addr:
+                        type: string
+                      city:
+                        type: string
+                      country:
+                        type: string
+                      isp:
+                        type: string
+                      latitude:
+                        type: string
+                      longitude:
+                        type: string
+                      province:
+                        type: string
+              example:
+                code: 0
+                data:
+                  addr: 104.28.156.113
+                  city: ""
+                  country: 新加坡
+                  isp: cloudflare.com
+                  latitude: "1.352083"
+                  longitude: "103.819836"
+                  province: 新加坡
+                message: ""
+                msg: ""
+  "/ip_service/v1/ip_service/get_ip_addr":
+    servers:
+      - url: https://api.live.bilibili.com
+    get:
+      tags:
+        - clientinfo
+      summary: 查询任意 IP 地址的归属地
+      description: "来源文档: `docs/clientinfo/ip.md`"
+      operationId: clientinfo_get_api_ip_service_v1_ip_service_get_ip_addr
+      "x-bili-doc": docs/clientinfo/ip.md
+      "x-bili-status": verified
+      parameters:
+        - name: ip
+          in: query
+          required: true
+          description: "IP地址；必要性: 不必要；IPv4或IPv6地址不限, 留空与[根据请求IP确定地理位置](#根据请求ip确定地理位置)基本相同"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功"
+                  message:
+                    type: string
+                    description: 错误信息；默认为空
+                  msg:
+                    type: string
+                    description: 错误信息；同message
+                  data:
+                    type: object
+                    description: 信息本体；出错时为空数组
+                    properties:
+                      addr:
+                        type: string
+                      city:
+                        type: string
+                      country:
+                        type: string
+                      isp:
+                        type: string
+                      latitude:
+                        type: string
+                      longitude:
+                        type: string
+                      province:
+                        type: string
+              example:
+                code: 0
+                data:
+                  addr: 104.28.156.113
+                  city: ""
+                  country: 新加坡
+                  isp: cloudflare.com
+                  latitude: "1.352083"
+                  longitude: "103.819836"
+                  province: 新加坡
+                message: ""
+                msg: ""
+  "/x/resource/ip":
+    servers:
+      - url: https://app.bilibili.com
+    get:
+      tags:
+        - clientinfo
+      summary: 根据请求IP确定属地
+      description: "来源文档: `docs/clientinfo/ip.md`"
+      operationId: clientinfo_get_app_x_resource_ip
+      "x-bili-doc": docs/clientinfo/ip.md
+      "x-bili-status": verified
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      addr:
+                        type: string
+                        description: 公网IP地址
+                      country:
+                        type: string
+                        description: 国家/地区名
+                      province:
+                        type: string
+                        description: 省/州；非必须存在项
+                      city:
+                        type: string
+                        description: 城市；非必须存在项
+                      isp:
+                        type: string
+                        description: 运营商名
+                      latitude:
+                        type: integer
+                        description: 纬度
+                      longitude:
+                        type: integer
+                        description: 经度
+                      zone_id:
+                        type: integer
+                        description: ip数据库id；第二个接口无
+                      country_code:
+                        type: integer
+                        description: 国家/地区代码；第二个接口无
+              example:
+                code: 0
+                data:
+                  addr: 36.40.120.145
+                  city: 渭南
+                  country: 中国
+                  country_code: 86
+                  isp: 电信
+                  latitude: 34.4995
+                  longitude: 109.492821
+                  province: 陕西
+                  zone_id: 4472912
+                message: "0"
+                ttl: 1
+  "/x/web-interface/zone":
+    get:
+      tags:
+        - clientinfo
+      summary: 根据请求IP确定属地
+      description: "来源文档: `docs/clientinfo/ip.md`"
+      operationId: clientinfo_get_x_web_interface_zone
+      "x-bili-doc": docs/clientinfo/ip.md
+      "x-bili-status": verified
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      addr:
+                        type: string
+                        description: 公网IP地址
+                      country:
+                        type: string
+                        description: 国家/地区名
+                      province:
+                        type: string
+                        description: 省/州；非必须存在项
+                      city:
+                        type: string
+                        description: 城市；非必须存在项
+                      isp:
+                        type: string
+                        description: 运营商名
+                      latitude:
+                        type: integer
+                        description: 纬度
+                      longitude:
+                        type: integer
+                        description: 经度
+                      zone_id:
+                        type: integer
+                        description: ip数据库id；第二个接口无
+                      country_code:
+                        type: integer
+                        description: 国家/地区代码；第二个接口无
+              example:
+                code: 0
+                data:
+                  addr: 36.40.120.145
+                  city: 渭南
+                  country: 中国
+                  country_code: 86
+                  isp: 电信
+                  latitude: 34.4995
+                  longitude: 109.492821
+                  province: 陕西
+                  zone_id: 4472912
+                message: "0"
+                ttl: 1
+  "/xlive/web-room/v1/index/getIpInfo":
+    servers:
+      - url: https://api.live.bilibili.com
+    get:
+      tags:
+        - clientinfo
+      summary: 根据请求IP确定属地
+      description: "来源文档: `docs/clientinfo/ip.md`"
+      operationId: clientinfo_get_api_xlive_web_room_v1_index_getIpInfo
+      "x-bili-doc": docs/clientinfo/ip.md
+      "x-bili-status": verified
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      addr:
+                        type: string
+                        description: 公网IP地址
+                      country:
+                        type: string
+                        description: 国家/地区名
+                      province:
+                        type: string
+                        description: 省/州；非必须存在项
+                      city:
+                        type: string
+                        description: 城市；非必须存在项
+                      isp:
+                        type: string
+                        description: 运营商名
+                      latitude:
+                        type: integer
+                        description: 纬度
+                      longitude:
+                        type: integer
+                        description: 经度
+                      zone_id:
+                        type: integer
+                        description: ip数据库id；第二个接口无
+                      country_code:
+                        type: integer
+                        description: 国家/地区代码；第二个接口无
+              example:
+                code: 0
+                data:
+                  addr: 36.40.120.145
+                  city: 渭南
+                  country: 中国
+                  country_code: 86
+                  isp: 电信
+                  latitude: 34.4995
+                  longitude: 109.492821
+                  province: 陕西
+                  zone_id: 4472912
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

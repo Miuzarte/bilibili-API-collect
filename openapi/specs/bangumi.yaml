@@ -1,0 +1,1960 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - bangumi"
+  version: 1.0.0
+  description: 剧集（番剧、影视）信息、播放流与追番接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: bangumi
+    description: 剧集（番剧、影视）信息、播放流与追番接口
+paths:
+  "/pgc/player/web/playurl":
+    get:
+      tags:
+        - bangumi
+      summary: 获取番剧视频流URL
+      description: |-
+        来源文档: `docs/bangumi/videostream_url.md`
+
+        认证方式：Cookie（SESSDATA）
+
+        Referer 说明: 需要设置Referer为`https://www.bilibili.com`，否则无法获取1080清晰度以上的流信息。
+      operationId: bangumi_get_pgc_player_web_playurl
+      "x-bili-doc": docs/bangumi/videostream_url.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: avid
+          in: query
+          required: false
+          description: "稿件avid；必要性: 非必要"
+          schema:
+            type: integer
+        - name: bvid
+          in: query
+          required: false
+          description: "稿件bvid；必要性: 非必要"
+          schema:
+            type: string
+        - name: ep_id
+          in: query
+          required: false
+          description: "稿件epid；必要性: 必要（可选）；ep_id与cid任选一个"
+          schema:
+            type: integer
+        - name: cid
+          in: query
+          required: false
+          description: "视频cid；必要性: 必要（可选）；ep_id与cid任选一个"
+          schema:
+            type: integer
+        - name: qn
+          in: query
+          required: false
+          description: "视频清晰度选择；必要性: 非必要；未登录默认32（480P）; 登录默认64（720P）; **值含义见上表**; 注：dash方式无效"
+          schema:
+            type: integer
+        - name: fnval
+          in: query
+          required: false
+          description: "视频获取方式选择；必要性: 非必要；默认为0; 0 2：flv方式（可能会有分段）; 1：低清mp4方式（仅240P与360P，且限速65K/s）; 16 80：dash方式（音视频分流，支持H.265）"
+          schema:
+            type: integer
+        - name: fnver
+          in: query
+          required: false
+          description: "0；必要性: 非必要；固定为0"
+          schema:
+            type: integer
+        - name: fourk
+          in: query
+          required: false
+          description: "是否允许4K视频；必要性: 非必要；默认为0; 画质最高1080P：0; 画质最高4K：1"
+          schema:
+            type: integer
+        - name: session
+          in: query
+          required: false
+          description: "必要性: 非必要；从视频播放页的网页源码中获取"
+          schema:
+            type: string
+        - name: from_client
+          in: query
+          required: false
+          description: "BROWSER；必要性: 非必要"
+          schema:
+            type: string
+        - name: drm_tech_type
+          in: query
+          required: false
+          description: "2；必要性: 非必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功 ; -400：请求错误; -404：无视频"
+                  message:
+                    type: string
+                    description: 错误信息；成功为success
+                  result:
+                    type: object
+                    nullable: true
+                    description: 数据本体
+                    properties:
+                      code:
+                        type: integer
+                        description: 0；作用尚不明确
+                      is_preview:
+                        type: integer
+                        description: 0；作用尚不明确
+                      fnver:
+                        type: integer
+                        description: 请求时提供的fnver
+                      fnval:
+                        type: integer
+                        description: 请求时提供的fnval
+                      video_project:
+                        type: boolean
+                        description: "true"
+                      type:
+                        type: string
+                        description: 视频流类型（DASH、FLV、MP4）；DASH
+                      bp:
+                        type: integer
+                        description: 是否可以承包；0
+                      vip_type:
+                        type: integer
+                        description: 当前用户大会员类型
+                      vip_status:
+                        type: integer
+                        description: 当前用户大会员状态
+                      is_drm:
+                        type: boolean
+                        description: "false"
+                      no_rexcode:
+                        type: integer
+                        description: "0"
+                      has_paid:
+                        type: boolean
+                        description: "false"
+                      status:
+                        type: integer
+                        description: "2"
+                      from:
+                        type: string
+                        description: local；作用尚不明确
+                      result:
+                        type: string
+                        description: suee；作用尚不明确
+                      message:
+                        type: string
+                        description: 空；作用尚不明确
+                      quality:
+                        type: integer
+                        description: "当前的视频分辨率代码；**值含义见上表**"
+                      format:
+                        type: string
+                        description: 视频格式
+                      timelength:
+                        type: integer
+                        description: 视频长度；单位为毫秒; 不同分辨率/格式可能有略微差异
+                      accept_format:
+                        type: string
+                        description: "视频支持的全部格式；每项用,分隔"
+                      accept_description:
+                        type: array
+                        description: 视频支持的分辨率列表
+                        items:
+                          type: string
+                      accept_quality:
+                        type: array
+                        description: "视频支持的分辨率代码列表；**值含义见上表**"
+                        items:
+                          type: string
+                      video_codecid:
+                        type: integer
+                        description: "默认选择视频流的编码id；见**视频编码代码**"
+                      seek_param:
+                        type: string
+                        description: 固定值：start；作用尚不明确
+                      seek_type:
+                        type: string
+                        description: offset（dash、flv）;  second（mp4）；作用尚不明确
+                      durl:
+                        type: array
+                        description: "视频分段；**注：仅flv/mp4存在此项**"
+                        items:
+                          type: object
+                          properties:
+                            order:
+                              type: integer
+                              description: 视频分段序号；某些视频会分为多个片段（从1顺序增长）
+                            length:
+                              type: integer
+                              description: 视频长度；单位为毫秒
+                            size:
+                              type: integer
+                              description: 视频大小；单位为Byte
+                            vhead:
+                              type: string
+                              description: 空；作用尚不明确
+                            url:
+                              type: string
+                              description: "视频流url；**注：url内容存在转义符**; 有效时间为120min"
+                            backup_url:
+                              type: array
+                              description: 备用视频流
+                              items:
+                                type: object
+                                properties:
+                                  "0":
+                                    type: string
+                                    description: "备用视频流url 1；**注：url内容存在转义符**; 有效时间为120min"
+                                  "n":
+                                    type: string
+                                    description: 备用视频流url (n+1)
+                            ahead:
+                              type: string
+                            md5:
+                              type: string
+                      dash:
+                        type: object
+                        description: "dash音视频流信息；**注：仅dash存在此项**"
+                      support_formats:
+                        type: array
+                        description: 支持格式的详细信息
+                        items:
+                          type: object
+                          properties:
+                            quality:
+                              type: integer
+                              description: 视频清晰度代码
+                            format:
+                              type: string
+                              description: 视频格式
+                            new_description:
+                              type: string
+                              description: 格式描述
+                            description:
+                              type: string
+                              description: 格式描述
+                            display_desc:
+                              type: string
+                              description: 格式描述
+                            superscript:
+                              type: string
+                              description: "(?)"
+                            codecs:
+                              type: array
+                              description: 编码格式列表
+                              items:
+                                type: string
+                            need_login:
+                              type: boolean
+                              description: 需要登录
+                            need_vip:
+                              type: boolean
+                              description: 需要大会员
+                      clip_info_list:
+                        type: array
+                        description: 空，待补充
+                        items:
+                          type: object
+                      record_info:
+                        type: object
+                        description: 备案登记信息
+                        properties:
+                          record_icon:
+                            type: string
+                            description: 空串
+                          record:
+                            type: string
+                            description: 显示文案；登记号：10417060172092207
+              example:
+                code: 0
+                message: success
+                result:
+                  accept_description:
+                    - 清晰 480P
+                    - 流畅 360P
+                  accept_format: "flv480,mp4"
+                  accept_quality:
+                    - 32
+                    - 16
+                  bp: 0
+                  clip_info_list: []
+                  code: 0
+                  durl:
+                    - ahead: ""
+                      backup_url:
+                        - "https://upos-sz-mirrorcoso1.bilivideo.com/upgcxcode/01/96/3629601/3629601_da8-1-32.flv?e=ig8euxZM2rNcNbRVhwdVhwdlhWdVhwdVhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&nbs=1&deadline=1656098195&gen=playurlv2&os=coso1bv&oi=2946990771&trid=a1db84b216ea45dd89225f02a09093fdp&mid=0&platform=pc&upsig=878be08cc0e6bdea705952529e7e6785&uparams=e,uipk,nbs,deadline,gen,os,oi,trid,mid,platform&bvc=vod&nettype=0&orderid=1,3&agrr=1&bw=79726&logo=40000000"
+                        - "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/01/96/3629601/3629601_da8-1-32.flv?e=ig8euxZM2rNcNbRVhwdVhwdlhWdVhwdVhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&nbs=1&deadline=1656098195&gen=playurlv2&os=cosbv&oi=2946990771&trid=a1db84b216ea45dd89225f02a09093fdp&mid=0&platform=pc&upsig=8c31064c84d8e981704815992cfe315c&uparams=e,uipk,nbs,deadline,gen,os,oi,trid,mid,platform&bvc=vod&nettype=0&orderid=2,3&agrr=1&bw=79726&logo=40000000"
+                      length: 1394090
+                      md5: ""
+                      order: 1
+                      size: 111138876
+                      url: "https://cn-lnsy-cu-v-02.bilivideo.com/upgcxcode/01/96/3629601/3629601_da8-1-32.flv?e=ig8euxZM2rNcNbRVhwdVhwdlhWdVhwdVhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&nbs=1&deadline=1656098195&gen=playurlv2&os=bcache&oi=2946990771&trid=0000a1db84b216ea45dd89225f02a09093fdp&mid=0&platform=pc&upsig=7a5c4f25b9056359127191390a73bedc&uparams=e,uipk,nbs,deadline,gen,os,oi,trid,mid,platform&cdnid=3281&bvc=vod&nettype=0&orderid=0,3&agrr=1&bw=79726&logo=80000000"
+                      vhead: ""
+                  fnval: 0
+                  fnver: 0
+                  format: flv480
+                  from: local
+                  has_paid: false
+                  is_preview: 0
+                  message: ""
+                  no_rexcode: 0
+                  quality: 32
+                  record_info:
+                    record: ""
+                    record_icon: ""
+                  result: suee
+                  seek_param: start
+                  seek_type: offset
+                  status: 2
+                  support_formats:
+                    - codecs: []
+                      description: 清晰 480P
+                      display_desc: 480P
+                      format: flv480
+                      new_description: 480P 清晰
+                      quality: 32
+                      superscript: ""
+                    - codecs: []
+                      description: 流畅 360P
+                      display_desc: 360P
+                      format: mp4
+                      new_description: 360P 流畅
+                      quality: 16
+                      superscript: ""
+                  timelength: 1394090
+                  type: FLV
+                  video_codecid: 7
+                  video_project: true
+  "/pgc/review/user":
+    get:
+      tags:
+        - bangumi
+      summary: 剧集基本信息（mdid方式）
+      description: |-
+        来源文档: `docs/bangumi/info.md`
+
+        鉴权方式：Cookie（SESSDATA）或APP
+      operationId: bangumi_get_pgc_review_user
+      "x-bili-doc": docs/bangumi/info.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: media_id
+          in: query
+          required: true
+          description: "剧集mdid；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -404：错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  result:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      media:
+                        type: object
+                        description: 剧集信息
+                        properties:
+                          areas:
+                            type: array
+                            description: 地区
+                            items:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                  description: "所属地区编号；[剧集地区一览](#剧集地区一览)"
+                                name:
+                                  type: string
+                                  description: 所属地区名称
+                          cover:
+                            type: string
+                            description: 封面图片url
+                          horizontal_picture:
+                            type: string
+                            description: 横板封面图片url
+                          media_id:
+                            type: integer
+                            description: 剧集mdid
+                          new_ep:
+                            type: object
+                            description: 最新一话信息
+                            properties:
+                              id:
+                                type: integer
+                                description: 最新一话的epid
+                              index:
+                                type: string
+                                description: 最新一话名称
+                              index_show:
+                                type: string
+                                description: 最新一话显示名称；eg. 第1话、更新至第4话
+                          rating:
+                            type: object
+                            description: 评分信息
+                            properties:
+                              count:
+                                type: integer
+                                description: 总计评分人数
+                              score:
+                                type: integer
+                                description: 评分
+                          season_id:
+                            type: integer
+                            description: 剧集ssid
+                          share_url:
+                            type: string
+                            description: 剧集详情页连接
+                          title:
+                            type: string
+                            description: 标题
+                          type:
+                            type: integer
+                            description: 剧集类型id；1：番剧; 2：电影; 3：纪录片; 4：国创; 5：电视剧; 6：漫画; 7：综艺
+                          type_name:
+                            type: string
+                            description: 剧集类型
+                      review:
+                        type: object
+                        description: 用户操作信息；仅登录时存在此项
+                        properties:
+                          is_coin:
+                            type: integer
+                            description: 0；作用尚不明确
+                          is_open:
+                            type: integer
+                            description: 1；作用尚不明确
+              example:
+                code: 0
+                message: success
+                result:
+                  media:
+                    areas:
+                      - id: 2
+                        name: 日本
+                    cover: http://i0.hdslb.com/bfs/bangumi/8aa0bfce050c72c6626b63d3093a88527c251026.jpg
+                    horizontal_picture: http://i0.hdslb.com/bfs/bangumi/8aa0bfce050c72c6626b63d3093a88527c251026.jpg
+                    media_id: 28220978
+                    new_ep:
+                      id: 21278
+                      index: "14"
+                      index_show: 全14话
+                    rating:
+                      count: 80693
+                      score: 9.9
+                    season_id: 1172
+                    share_url: https://www.bilibili.com/bangumi/media/md28220978
+                    title: 轻音少女 第一季
+                    type: 1
+                    type_name: 番剧
+  "/pgc/view/web/season":
+    get:
+      tags:
+        - bangumi
+      summary: 获取剧集明细（web端）（ssid/epid方式）
+      description: "来源文档: `docs/bangumi/info.md`"
+      operationId: bangumi_get_pgc_view_web_season
+      "x-bili-doc": docs/bangumi/info.md
+      "x-bili-status": verified
+      parameters:
+        - name: season_id
+          in: query
+          required: false
+          description: "番剧ssid；必要性: 必要（可选）；season_id与ep_id任选其一"
+          schema:
+            type: integer
+        - name: ep_id
+          in: query
+          required: false
+          description: "剧集epid；必要性: 必要（可选）；season_id与ep_id任选其一"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -404：错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  result:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      activity:
+                        type: object
+                        description: 参与的活动
+                        properties:
+                          cover:
+                            type: string
+                          head_bg_url:
+                            type: string
+                            description: 空；作用尚不明确
+                          id:
+                            type: integer
+                            description: 活动id
+                          link:
+                            type: string
+                          pendants:
+                            type: array
+                            items:
+                              type: string
+                          title:
+                            type: string
+                            description: 活动标题
+                      actors:
+                        type: string
+                      alias:
+                        type: string
+                        description: 空；作用尚不明确
+                      areas:
+                        type: array
+                        items:
+                          type: integer
+                      bkg_cover:
+                        type: string
+                        description: 网页背景图片url；无则为空
+                      cover:
+                        type: string
+                        description: 剧集封面图片url
+                      delivery_fragment_video:
+                        type: boolean
+                      enable_vt:
+                        type: boolean
+                      episodes:
+                        type: array
+                        description: 正片剧集列表
+                        items:
+                          type: object
+                          properties:
+                            aid:
+                              type: integer
+                            archive_attr:
+                              type: integer
+                            badge:
+                              type: string
+                            badge_info:
+                              type: object
+                              properties:
+                                bg_color:
+                                  type: string
+                                bg_color_night:
+                                  type: string
+                                text:
+                                  type: string
+                            badge_type:
+                              type: integer
+                            bvid:
+                              type: string
+                            cid:
+                              type: integer
+                            cover:
+                              type: string
+                            dimension:
+                              type: object
+                              properties:
+                                height:
+                                  type: integer
+                                rotate:
+                                  type: integer
+                                width:
+                                  type: integer
+                            duration:
+                              type: integer
+                            enable_vt:
+                              type: boolean
+                            ep_id:
+                              type: integer
+                            from:
+                              type: string
+                            icon_font:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                text:
+                                  type: string
+                            id:
+                              type: integer
+                            interaction:
+                              type: object
+                              properties:
+                                graph_version:
+                                  type: integer
+                                interaction:
+                                  type: boolean
+                            is_view_hide:
+                              type: boolean
+                            link:
+                              type: string
+                            link_type:
+                              type: string
+                            long_title:
+                              type: string
+                            pub_time:
+                              type: integer
+                            pv:
+                              type: integer
+                            release_date:
+                              type: string
+                            report:
+                              type: object
+                              properties:
+                                aid:
+                                  type: string
+                                ep_title:
+                                  type: string
+                                position:
+                                  type: string
+                                season_id:
+                                  type: string
+                                season_type:
+                                  type: string
+                                section_id:
+                                  type: string
+                                section_type:
+                                  type: string
+                            rights:
+                              type: object
+                              properties:
+                                allow_demand:
+                                  type: integer
+                                allow_dm:
+                                  type: integer
+                                allow_download:
+                                  type: integer
+                                area_limit:
+                                  type: integer
+                            section_type:
+                              type: integer
+                            share_copy:
+                              type: string
+                            share_url:
+                              type: string
+                            short_link:
+                              type: string
+                            show_title:
+                              type: string
+                            showDrmLoginDialog:
+                              type: boolean
+                            skip:
+                              type: object
+                              properties:
+                                ed:
+                                  type: object
+                                  properties:
+                                    end:
+                                      type: integer
+                                    start:
+                                      type: integer
+                                op:
+                                  type: object
+                                  properties:
+                                    end:
+                                      type: integer
+                                    start:
+                                      type: integer
+                            stat:
+                              type: object
+                              properties:
+                                favorites:
+                                  type: integer
+                                series_follow:
+                                  type: integer
+                                views:
+                                  type: integer
+                                vt:
+                                  type: integer
+                            stat_for_unity:
+                              type: object
+                            status:
+                              type: integer
+                            subtitle:
+                              type: string
+                            title:
+                              type: string
+                            toast_title:
+                              type: string
+                            up_info:
+                              type: object
+                            vid:
+                              type: string
+                      evaluate:
+                        type: string
+                        description: 简介
+                      freya:
+                        type: object
+                        properties:
+                          bubble_desc:
+                            type: string
+                          bubble_show_cnt:
+                            type: integer
+                          icon_show:
+                            type: integer
+                      hide_ep_vv_vt_dm:
+                        type: integer
+                      icon_font:
+                        type: object
+                        properties:
+                          name:
+                            type: string
+                          text:
+                            type: string
+                      jp_title:
+                        type: string
+                        description: 空；作用尚不明确
+                      link:
+                        type: string
+                        description: 简介页面url
+                      media_id:
+                        type: integer
+                        description: 剧集mdid
+                      mode:
+                        type: integer
+                        description: 2；作用尚不明确
+                      multi_view_info:
+                        type: object
+                        properties:
+                          changing_dance:
+                            type: string
+                          is_multi_view_season:
+                            type: boolean
+                      new_ep:
+                        type: object
+                        description: 更新信息
+                        properties:
+                          cover:
+                            type: string
+                          id:
+                            type: integer
+                          index_show:
+                            type: string
+                      payment:
+                        type: object
+                        description: "会员&付费信息；若无相关内容则无此项"
+                        properties:
+                          discount:
+                            type: integer
+                            description: 折扣；100为原价
+                          pay_type:
+                            type: object
+                            description: 支付相关
+                            properties:
+                              allow_discount:
+                                type: integer
+                                description: 启用折扣；0：否; 1：是; 下同
+                              allow_pack:
+                                type: integer
+                              allow_ticket:
+                                type: integer
+                                description: 启用票券
+                              allow_time_limit:
+                                type: integer
+                                description: 启用时间限制
+                              allow_vip_discount:
+                                type: integer
+                                description: 启用大会员折扣
+                              forbid_bb:
+                                type: integer
+                                description: 禁止使用B币券
+                          price:
+                            type: string
+                            description: 售价
+                          promotion:
+                            type: string
+                            description: 推广信息
+                          tip:
+                            type: string
+                          view_start_time:
+                            type: integer
+                          vip_discount:
+                            type: integer
+                            description: 大会员折扣
+                          vip_first_promotion:
+                            type: string
+                          vip_price:
+                            type: string
+                            description: 大会员售价
+                          vip_promotion:
+                            type: string
+                            description: 大会员推广信息
+                      payPack:
+                        type: object
+                        description: 付费包信息；目前只有霹雳布袋戏付费套餐一种
+                        properties:
+                          id:
+                            type: integer
+                          not_paid_text_for_app:
+                            type: string
+                          paid_text_for_app:
+                            type: string
+                          pay_pack_url:
+                            type: string
+                          status:
+                            type: integer
+                          title:
+                            type: string
+                      play_strategy:
+                        type: object
+                        properties:
+                          strategies:
+                            type: array
+                            items:
+                              type: object
+                      positive:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          title:
+                            type: string
+                      publish:
+                        type: object
+                        description: 发布信息
+                        properties:
+                          is_finish:
+                            type: integer
+                            description: 完结状态；0：未完结; 1：已完结
+                          is_started:
+                            type: integer
+                            description: 是否发布；0：未发布; 1：已发布
+                          pub_time:
+                            type: string
+                            description: "发布时间；YYYY-MM-DDD hh:mm:ss"
+                          pub_time_show:
+                            type: string
+                            description: 发布时间文字介绍
+                          unknow_pub_date:
+                            type: integer
+                            description: 0；作用尚不明确
+                          weekday:
+                            type: integer
+                            description: 0；作用尚不明确
+                      rating:
+                        type: object
+                        description: 评分信息；若无相关内容则无此项
+                        properties:
+                          count:
+                            type: integer
+                            description: 总计评分人数
+                          score:
+                            type: integer
+                            description: 评分
+                      record:
+                        type: string
+                        description: 备案号；无则为空
+                      rights:
+                        type: object
+                        description: 属性标志信息
+                        properties:
+                          allow_demand:
+                            type: integer
+                          allow_dm:
+                            type: integer
+                          allow_download:
+                            type: integer
+                          area_limit:
+                            type: integer
+                      season_id:
+                        type: integer
+                        description: 番剧ssid
+                      season_title:
+                        type: string
+                        description: 剧集标题
+                      seasons:
+                        type: array
+                        description: 同系列所有季信息
+                        items:
+                          type: object
+                          properties:
+                            badge:
+                              type: string
+                            badge_info:
+                              type: object
+                              properties:
+                                bg_color:
+                                  type: string
+                                bg_color_night:
+                                  type: string
+                                text:
+                                  type: string
+                            badge_type:
+                              type: integer
+                            cover:
+                              type: string
+                            enable_vt:
+                              type: boolean
+                            horizontal_cover_1610:
+                              type: string
+                            horizontal_cover_169:
+                              type: string
+                            icon_font:
+                              type: object
+                              properties:
+                                name:
+                                  type: string
+                                text:
+                                  type: string
+                            media_id:
+                              type: integer
+                            new_ep:
+                              type: object
+                              properties:
+                                cover:
+                                  type: string
+                                id:
+                                  type: integer
+                                index_show:
+                                  type: string
+                            season_id:
+                              type: integer
+                            season_title:
+                              type: string
+                            season_type:
+                              type: integer
+                            stat:
+                              type: object
+                              properties:
+                                favorites:
+                                  type: integer
+                                series_follow:
+                                  type: integer
+                                views:
+                                  type: integer
+                                vt:
+                                  type: integer
+                      section:
+                        type: array
+                        description: 花絮、PV、番外等非正片内容；若无相关内容则无此项
+                        items:
+                          type: object
+                          properties:
+                            attr:
+                              type: integer
+                            episode_id:
+                              type: integer
+                              description: "0"
+                            episode_ids:
+                              type: array
+                              items:
+                                type: object
+                            episodes:
+                              type: array
+                              description: 板块内容
+                              items:
+                                type: object
+                                properties:
+                                  aid:
+                                    type: integer
+                                  archive_attr:
+                                    type: integer
+                                  badge:
+                                    type: string
+                                  badge_info:
+                                    type: object
+                                    properties:
+                                      bg_color:
+                                        type: string
+                                      bg_color_night:
+                                        type: string
+                                      text:
+                                        type: string
+                                  badge_type:
+                                    type: integer
+                                  bvid:
+                                    type: string
+                                  cid:
+                                    type: integer
+                                  cover:
+                                    type: string
+                                  dimension:
+                                    type: object
+                                    properties:
+                                      height:
+                                        type: integer
+                                      rotate:
+                                        type: integer
+                                      width:
+                                        type: integer
+                                  duration:
+                                    type: integer
+                                  enable_vt:
+                                    type: boolean
+                                  ep_id:
+                                    type: integer
+                                  from:
+                                    type: string
+                                  icon_font:
+                                    type: object
+                                    properties:
+                                      name:
+                                        type: string
+                                      text:
+                                        type: string
+                                  id:
+                                    type: integer
+                                  interaction:
+                                    type: object
+                                    properties:
+                                      graph_version:
+                                        type: integer
+                                      interaction:
+                                        type: boolean
+                                  is_view_hide:
+                                    type: boolean
+                                  link:
+                                    type: string
+                                  link_type:
+                                    type: string
+                                  long_title:
+                                    type: string
+                                  pub_time:
+                                    type: integer
+                                  pv:
+                                    type: integer
+                                  release_date:
+                                    type: string
+                                  report:
+                                    type: object
+                                    properties:
+                                      aid:
+                                        type: string
+                                      ep_title:
+                                        type: string
+                                      position:
+                                        type: string
+                                      season_id:
+                                        type: string
+                                      season_type:
+                                        type: string
+                                      section_id:
+                                        type: string
+                                      section_type:
+                                        type: string
+                                  rights:
+                                    type: object
+                                    properties:
+                                      allow_demand:
+                                        type: integer
+                                      allow_dm:
+                                        type: integer
+                                      allow_download:
+                                        type: integer
+                                      area_limit:
+                                        type: integer
+                                  section_type:
+                                    type: integer
+                                  share_copy:
+                                    type: string
+                                  share_url:
+                                    type: string
+                                  short_link:
+                                    type: string
+                                  show_title:
+                                    type: string
+                                  showDrmLoginDialog:
+                                    type: boolean
+                                  skip:
+                                    type: object
+                                    properties:
+                                      ed:
+                                        type: object
+                                        properties:
+                                          end:
+                                            type: integer
+                                          start:
+                                            type: integer
+                                      op:
+                                        type: object
+                                        properties:
+                                          end:
+                                            type: integer
+                                          start:
+                                            type: integer
+                                  stat:
+                                    type: object
+                                    properties:
+                                      favorites:
+                                        type: integer
+                                      series_follow:
+                                        type: integer
+                                      views:
+                                        type: integer
+                                      vt:
+                                        type: integer
+                                  stat_for_unity:
+                                    type: object
+                                  status:
+                                    type: integer
+                                  subtitle:
+                                    type: string
+                                  title:
+                                    type: string
+                                  toast_title:
+                                    type: string
+                                  up_info:
+                                    type: object
+                                  vid:
+                                    type: string
+                            id:
+                              type: integer
+                              description: 板块id？
+                            report:
+                              type: object
+                              properties:
+                                aid:
+                                  type: string
+                                ep_title:
+                                  type: string
+                                position:
+                                  type: string
+                                season_id:
+                                  type: string
+                                season_type:
+                                  type: string
+                                section_id:
+                                  type: string
+                                section_type:
+                                  type: string
+                            title:
+                              type: string
+                              description: 板块标题
+                            type:
+                              type: integer
+                              description: ？
+                            type2:
+                              type: integer
+                      section_bottom_desc:
+                        type: string
+                      series:
+                        type: object
+                        description: 系列信息
+                      share_copy:
+                        type: string
+                        description: "《{标题}》+{备注}"
+                      share_sub_title:
+                        type: string
+                        description: 备注
+                      share_url:
+                        type: string
+                        description: 番剧播放页面url
+                      show:
+                        type: object
+                        description: 网页全屏标志
+                      show_season_type:
+                        type: integer
+                        description: "1,2,3,4,5,7"
+                      square_cover:
+                        type: string
+                        description: 方形封面图片url
+                      staff:
+                        type: string
+                        description: 制作人员信息
+                      stat:
+                        type: object
+                        description: 状态数
+                        properties:
+                          favorites:
+                            type: integer
+                          series_follow:
+                            type: integer
+                          views:
+                            type: integer
+                          vt:
+                            type: integer
+                      status:
+                        type: integer
+                      styles:
+                        type: array
+                        description: 标签
+                        items:
+                          type: object
+                      subtitle:
+                        type: string
+                        description: 剧集副标题
+                      title:
+                        type: string
+                        description: 剧集标题
+                      total:
+                        type: integer
+                        description: "总计正片集数；未完结：大多为-1; 已完结：正整数"
+                      type:
+                        type: integer
+                        description: 剧集类型；1：番剧; 2：电影; 3：纪录片; 4：国创; 5：电视剧; 7：综艺
+                      up_info:
+                        type: object
+                        description: UP主信息；若无相关内容则无此项
+                      user_status:
+                        type: object
+  "/pgc/web/follow/add":
+    post:
+      tags:
+        - bangumi
+      summary: 追番
+      description: |-
+        来源文档: `docs/bangumi/follow.md`
+
+        鉴权方式：Cookie（SESSDATA）
+      operationId: bangumi_post_pgc_web_follow_add
+      "x-bili-doc": docs/bangumi/follow.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: season_id
+          in: query
+          required: true
+          description: "剧集ssid；必要性: 必要"
+          schema:
+            type: string
+        - name: csrf
+          in: query
+          required: true
+          description: "csrf token(位于cookies中的bili_jct)；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fmid:
+                    type: integer
+                    description: "0"
+                  relation:
+                    type: boolean
+                    description: "false"
+                  status:
+                    type: integer
+                    description: "2"
+                  toast:
+                    type: string
+                    description: 自己追的番就要好好看完哟^o^
+                  code:
+                    type: integer
+                  message:
+                    type: string
+                  result:
+                    type: object
+                    properties:
+                      fmid:
+                        type: integer
+                      relation:
+                        type: boolean
+                      status:
+                        type: integer
+                      toast:
+                        type: string
+              example:
+                code: 0
+                message: success
+                result:
+                  fmid: 0
+                  relation: false
+                  status: 2
+                  toast: 自己追的番就要好好看完哟^o^
+  "/pgc/web/follow/del":
+    post:
+      tags:
+        - bangumi
+      summary: 取消追番
+      description: |-
+        来源文档: `docs/bangumi/follow.md`
+
+        鉴权方式：Cookie（SESSDATA）
+      operationId: bangumi_post_pgc_web_follow_del
+      "x-bili-doc": docs/bangumi/follow.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: season_id
+          in: query
+          required: true
+          description: "剧集ssid；必要性: 必要"
+          schema:
+            type: string
+        - name: csrf
+          in: query
+          required: true
+          description: "csrf token(位于cookies中的bili_jct)；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fmid:
+                    type: integer
+                    description: "0"
+                  relation:
+                    type: boolean
+                    description: "true"
+                  status:
+                    type: integer
+                    description: "0"
+                  toast:
+                    type: string
+                    description: 已取消追番
+                  code:
+                    type: integer
+                  message:
+                    type: string
+                  result:
+                    type: object
+                    properties:
+                      fmid:
+                        type: integer
+                      relation:
+                        type: boolean
+                      status:
+                        type: integer
+                      toast:
+                        type: string
+              example:
+                code: 0
+                message: success
+                result:
+                  fmid: 0
+                  relation: false
+                  status: 0
+                  toast: 已取消追番
+  "/pgc/web/season/section":
+    get:
+      tags:
+        - bangumi
+      summary: 获取剧集分集信息
+      description: |-
+        来源文档: `docs/bangumi/info.md`
+
+        鉴权方式：Cookie（SESSDATA）或APP
+      operationId: bangumi_get_pgc_web_season_section
+      "x-bili-doc": docs/bangumi/info.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: season_id
+          in: query
+          required: true
+          description: "剧集ssid；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -404：错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  result:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      main_section:
+                        type: object
+                        description: 正片信息
+                        properties:
+                          episodes:
+                            type: array
+                            description: 分集信息
+                            items:
+                              type: object
+                              properties:
+                                aid:
+                                  type: integer
+                                  description: 视频av号
+                                badge:
+                                  type: string
+                                badge_info:
+                                  type: object
+                                  properties:
+                                    bg_color:
+                                      type: string
+                                    bg_color_night:
+                                      type: string
+                                    text:
+                                      type: string
+                                badge_type:
+                                  type: integer
+                                  description: "0"
+                                cid:
+                                  type: integer
+                                  description: 分集cid
+                                cover:
+                                  type: string
+                                  description: 分集封面
+                                from:
+                                  type: string
+                                  description: bangumi
+                                id:
+                                  type: integer
+                                  description: 分集epId
+                                is_premiere:
+                                  type: integer
+                                  description: "0"
+                                long_title:
+                                  type: string
+                                  description: 长标题
+                                share_url:
+                                  type: string
+                                  description: 分集播放页url
+                                status:
+                                  type: integer
+                                  description: "2"
+                                title:
+                                  type: string
+                                  description: 短标题
+                                vid:
+                                  type: string
+                          id:
+                            type: integer
+                            description: 分组id
+                          type:
+                            type: integer
+                            description: "0：正片; 1：PV&其他; 2：OP&ED"
+                          title:
+                            type: string
+                      section:
+                        type: array
+                        description: 花絮、PV等
+                        items:
+                          type: object
+                          properties:
+                            episodes:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  aid:
+                                    type: string
+                                    nullable: true
+                                  badge:
+                                    type: string
+                                    nullable: true
+                                  badge_info:
+                                    type: string
+                                    nullable: true
+                                  badge_type:
+                                    type: string
+                                    nullable: true
+                                  cid:
+                                    type: string
+                                    nullable: true
+                                  cover:
+                                    type: string
+                                    nullable: true
+                                  from:
+                                    type: string
+                                    nullable: true
+                                  id:
+                                    type: string
+                                    nullable: true
+                                  is_premiere:
+                                    type: string
+                                    nullable: true
+                                  long_title:
+                                    type: string
+                                    nullable: true
+                                  share_url:
+                                    type: string
+                                    nullable: true
+                                  status:
+                                    type: string
+                                    nullable: true
+                                  title:
+                                    type: string
+                                    nullable: true
+                                  vid:
+                                    type: string
+                                    nullable: true
+                            id:
+                              type: integer
+                            title:
+                              type: string
+                            type:
+                              type: integer
+              example:
+                code: 0
+                message: success
+                result:
+                  main_section:
+                    episodes:
+                      - aid: 300876247
+                        badge: ""
+                        badge_info:
+                          bg_color: "#FB7299"
+                          bg_color_night: "#BB5B76"
+                          text: ""
+                        badge_type: 0
+                        cid: 772096113
+                        cover: http://i0.hdslb.com/bfs/archive/c09aec64c1787e287b0187498a4443177cc2112c.jpg
+                        from: bangumi
+                        id: 606591
+                        is_premiere: 0
+                        long_title: 瞒天过海！罪犯新选组
+                        share_url: https://www.bilibili.com/bangumi/play/ep606591
+                        status: 2
+                        title: "1"
+                        vid: ""
+                      - aid: 555940678
+                        badge: ""
+                        badge_info:
+                          bg_color: "#FB7299"
+                          bg_color_night: "#BB5B76"
+                          text: ""
+                        badge_type: 0
+                        cid: 779868818
+                        cover: http://i0.hdslb.com/bfs/archive/52ccef75fc179c7f8a4f2ff989a1249c78f564e0.jpg
+                        from: bangumi
+                        id: 606592
+                        is_premiere: 0
+                        long_title: 光芒四射！遗物日本刀
+                        share_url: https://www.bilibili.com/bangumi/play/ep606592
+                        status: 2
+                        title: "2"
+                        vid: ""
+                      - aid: 216208730
+                        badge: ""
+                        badge_info:
+                          bg_color: "#FB7299"
+                          bg_color_night: "#BB5B76"
+                          text: ""
+                        badge_type: 0
+                        cid: 779450100
+                        cover: http://i0.hdslb.com/bfs/archive/7eee64ff758fb426b6cd16bc7d525f4de98fd4dc.jpg
+                        from: bangumi
+                        id: 606596
+                        is_premiere: 0
+                        long_title: 乔装打扮！潜入花街
+                        share_url: https://www.bilibili.com/bangumi/play/ep606596
+                        status: 2
+                        title: "3"
+                        vid: ""
+                    id: 81861
+                    title: 正片
+                    type: 0
+                  section:
+                    - episodes:
+                        - aid: 898153042
+                          badge: ""
+                          badge_info:
+                            bg_color: "#FB7299"
+                            bg_color_night: "#BB5B76"
+                            text: ""
+                          badge_type: 0
+                          cid: 766274696
+                          cover: http://i0.hdslb.com/bfs/archive/ac27ed20081e99fc36720ef0714f81d8df2c279a.png
+                          from: bangumi
+                          id: 576387
+                          is_premiere: 0
+                          long_title: ""
+                          share_url: https://www.bilibili.com/bangumi/play/ep576387
+                          status: 2
+                          title: PV
+                          vid: ""
+                        - aid: 215937670
+                          badge: ""
+                          badge_info:
+                            bg_color: "#FB7299"
+                            bg_color_night: "#BB5B76"
+                            text: ""
+                          badge_type: 0
+                          cid: 773008915
+                          cover: http://i0.hdslb.com/bfs/archive/0a6b589e9175dfee1d9699fb55c5c0677941994a.png
+                          from: bangumi
+                          id: 606995
+                          is_premiere: 0
+                          long_title: ""
+                          share_url: https://www.bilibili.com/bangumi/play/ep606995
+                          status: 2
+                          title: 西川贵教
+                          vid: ""
+                        - aid: 813460609
+                          badge: ""
+                          badge_info:
+                            bg_color: "#FB7299"
+                            bg_color_night: "#BB5B76"
+                            text: ""
+                          badge_type: 0
+                          cid: 773007362
+                          cover: http://i0.hdslb.com/bfs/archive/6c8f4136731c1c2f8171f5c006f79f0603d11bdf.png
+                          from: bangumi
+                          id: 606998
+                          is_premiere: 0
+                          long_title: ""
+                          share_url: https://www.bilibili.com/bangumi/play/ep606998
+                          status: 2
+                          title: 幕末替身声优采访
+                          vid: ""
+                      id: 82126
+                      title: "PV&其他"
+                      type: 1
+                    - episodes:
+                        - aid: 556712105
+                          badge: ""
+                          badge_info:
+                            bg_color: "#FB7299"
+                            bg_color_night: "#BB5B76"
+                            text: ""
+                          badge_type: 0
+                          cid: 794382832
+                          cover: http://i0.hdslb.com/bfs/archive/1f4ab8b9af0689900e7c486c4e676e27988091be.png
+                          from: bangumi
+                          id: 670062
+                          is_premiere: 0
+                          long_title: ""
+                          share_url: https://www.bilibili.com/bangumi/play/ep670062
+                          status: 2
+                          title: NCOP
+                          vid: ""
+                        - aid: 259129266
+                          badge: ""
+                          badge_info:
+                            bg_color: "#FB7299"
+                            bg_color_night: "#BB5B76"
+                            text: ""
+                          badge_type: 0
+                          cid: 794382772
+                          cover: http://i0.hdslb.com/bfs/archive/d08738a452187a0229c3b99beaf1cb4ff868a030.png
+                          from: bangumi
+                          id: 670063
+                          is_premiere: 0
+                          long_title: ""
+                          share_url: https://www.bilibili.com/bangumi/play/ep670063
+                          status: 2
+                          title: NCED
+                          vid: ""
+                      id: 85065
+                      title: "OP&ED"
+                      type: 2
+  "/pgc/web/timeline":
+    get:
+      tags:
+        - bangumi
+      summary: 获取番剧或影视时间线
+      description: |-
+        来源文档: `docs/bangumi/timeline.md`
+
+        鉴权方式：Cookie（SESSDATA）或APP
+      operationId: bangumi_get_pgc_web_timeline
+      "x-bili-doc": docs/bangumi/timeline.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: types
+          in: query
+          required: true
+          description: "类别；必要性: 必要；1：番剧; 3：电影; 4：国创"
+          schema:
+            type: string
+        - name: before
+          in: query
+          required: true
+          description: "开始于前几日；必要性: 必要；∈N∩[0,7]"
+          schema:
+            type: integer
+        - name: after
+          in: query
+          required: true
+          description: "结束于后几日；必要性: 必要；∈N∩[0,7]"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -404：错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  result:
+                    type: array
+                    description: 信息本体
+                    items:
+                      type: object
+                      properties:
+                        date:
+                          type: string
+                          description: 当日日期
+                        date_ts:
+                          type: integer
+                          description: 当日日期时间戳
+                        day_of_week:
+                          type: integer
+                          description: "一周中第几天；∈N∩[1,7]"
+                        episodes:
+                          type: array
+                          description: 剧集列表
+                          items:
+                            type: object
+                            properties:
+                              cover:
+                                type: string
+                                description: 封面图url
+                              delay:
+                                type: integer
+                                description: 是否推迟
+                              delay_id:
+                                type: integer
+                                description: 推迟一话epid
+                              delay_index:
+                                type: string
+                                description: 推迟一话名称
+                              delay_reason:
+                                type: string
+                                description: 推迟原因
+                              ep_cover:
+                                type: string
+                                description: 最新一话图url
+                              episode_id:
+                                type: integer
+                                description: 最新一话的epid
+                              pub_index:
+                                type: string
+                                description: 最新一话名称
+                              pub_time:
+                                type: string
+                                description: 发布时间
+                              pub_ts:
+                                type: integer
+                                description: 发布时间戳
+                              published:
+                                type: integer
+                                description: 是否已发布
+                              follows:
+                                type: string
+                                description: "-"
+                              plays:
+                                type: string
+                                description: "-"
+                              season_id:
+                                type: integer
+                                description: 剧集ssid
+                              square_cover:
+                                type: string
+                                description: 缩略图url
+                              title:
+                                type: string
+                                description: 剧集标题
+                        is_today:
+                          type: integer
+                          description: 是否今日
+              example:
+                code: 0
+                message: success
+                result:
+                  - date: "5-15"
+                    date_ts: 1652544000
+                    day_of_week: 7
+                    episodes:
+                      - cover: http://i0.hdslb.com/bfs/bangumi/image/9918f6e67c26d6bd1ddad8dab70bcc7af3bfae9b.png
+                        delay: 0
+                        delay_id: 0
+                        delay_index: ""
+                        delay_reason: ""
+                        ep_cover: http://i0.hdslb.com/bfs/archive/0067a09911e2fa252a3ef5126d8dc5392189dd8a.jpg
+                        episode_id: 508403
+                        follows: "-"
+                        plays: "-"
+                        pub_index: 第3话
+                        pub_time: 01:30
+                        pub_ts: 1652549400
+                        published: 1
+                        season_id: 41416
+                        square_cover: http://i0.hdslb.com/bfs/bangumi/image/926fd09277605204c2f7c94b322de3156ef9da52.png
+                        title: 式守同学不只可爱而已
+                      - cover: http://i0.hdslb.com/bfs/bangumi/image/3a9815ca239735c51fc7daf2399c3721bbe00160.png
+                        delay: 0
+                        delay_id: 0
+                        delay_index: ""
+                        delay_reason: ""
+                        ep_cover: http://i0.hdslb.com/bfs/archive/56e8d4b13dac855c51060dcda286be049fde4a46.png
+                        episode_id: 466766
+                        follows: "-"
+                        plays: "-"
+                        pub_index: 第6话
+                        pub_time: 11:00
+                        pub_ts: 1652583600
+                        published: 1
+                        season_id: 41005
+                        square_cover: http://i0.hdslb.com/bfs/bangumi/image/b3dd92da1ca35758f329fa5aa649991b118a98ca.png
+                        title: 鬼灭之刃 无限列车篇 中配版
+                      - cover: http://i0.hdslb.com/bfs/bangumi/image/71d54cae830d32a5af776dcc46632146fbdba868.jpg
+                        delay: 0
+                        delay_id: 0
+                        delay_index: ""
+                        delay_reason: ""
+                        ep_cover: http://i0.hdslb.com/bfs/archive/00c1dff8457183671f0402e0a2826313a1994a9b.jpg
+                        episode_id: 480434
+                        follows: "-"
+                        plays: "-"
+                        pub_index: 第240话
+                        pub_time: 17:30
+                        pub_ts: 1652607000
+                        published: 1
+                        season_id: 5978
+                        square_cover: http://i0.hdslb.com/bfs/bangumi/3121473d5dd03a9bcccb8490034207e724e731b3.jpg
+                        title: 博人传 火影忍者新时代
+                    is_today: 0
+                  - date: "5-16"
+                    date_ts: 1652630400
+                    day_of_week: 1
+                    episodes:
+                      - cover: http://i0.hdslb.com/bfs/bangumi/image/e468c854628b97b5373baaf4c43e1346a9806baa.png
+                        delay: 0
+                        delay_id: 0
+                        delay_index: ""
+                        delay_reason: ""
+                        ep_cover: http://i0.hdslb.com/bfs/archive/219161297558531d2475da73e863dc237e83baa1.png
+                        episode_id: 511342
+                        follows: "-"
+                        plays: "-"
+                        pub_index: 第1话
+                        pub_time: 20:00
+                        pub_ts: 1652702400
+                        published: 1
+                        season_id: 41419
+                        square_cover: http://i0.hdslb.com/bfs/bangumi/image/75a291010c128ce2de17267fd2a4842d19898236.png
+                        title: 魔法使黎明期
+                    is_today: 0
+                  - date: "5-17"
+                    date_ts: 1652716800
+                    day_of_week: 2
+                    episodes:
+                      - cover: http://i0.hdslb.com/bfs/bangumi/image/4e6c505b1b1631c542ea76c3da1ce08bb43faad6.jpg
+                        delay: 0
+                        delay_id: 0
+                        delay_index: ""
+                        delay_reason: ""
+                        ep_cover: http://i0.hdslb.com/bfs/archive/bf37e15c52889a7a9dca16346354bb7c6663c899.png
+                        episode_id: 510132
+                        follows: "-"
+                        plays: "-"
+                        pub_index: 第146话
+                        pub_time: 18:00
+                        pub_ts: 1652781600
+                        published: 1
+                        season_id: 23841
+                        square_cover: http://i0.hdslb.com/bfs/bangumi/5c2f289eac0ec49bc5e6b9483f4191c42ffa2254.jpg
+                        title: 美妙☆频道
+                      - cover: http://i0.hdslb.com/bfs/bangumi/image/9eef1df9ab157be52d2c4d70d3500442f00cafc3.png
+                        delay: 0
+                        delay_id: 0
+                        delay_index: ""
+                        delay_reason: ""
+                        ep_cover: http://i0.hdslb.com/bfs/archive/d9831c3170bcbba38edc2204ee5059f583823913.png
+                        episode_id: 509043
+                        follows: "-"
+                        plays: "-"
+                        pub_index: 第11话
+                        pub_time: 18:00
+                        pub_ts: 1652781600
+                        published: 1
+                        season_id: 38950
+                        square_cover: http://i0.hdslb.com/bfs/bangumi/image/13fd7c96659a20c61409e155a2a913a59348d122.png
+                        title: 魔法纪录 魔法少女小圆外传 第二季
+                    is_today: 0
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

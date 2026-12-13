@@ -1,8 +1,8 @@
 # 直播流水
 
-## 获取所有礼物列表
+## 获取所有礼物列表（已下线）
 
-> https://api.live.bilibili.com/gift/v1/master/getGiftTypes
+> ~~https://api.live.bilibili.com/gift/v1/master/getGiftTypes~~（已下线，返回 `-404 接口已下线，请升级到最新版本`）
 
 *请求方式：GET*
 

@@ -1,0 +1,331 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - web_widget"
+  version: 1.0.0
+  description: Web 端挂件、Banner 与顶栏接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: web_widget
+    description: Web 端挂件、Banner 与顶栏接口
+paths:
+  "/x/web-interface/online":
+    get:
+      tags:
+        - web_widget
+      summary: 获取分区当日投稿稿件数
+      description: "来源文档: `docs/web_widget/zone_upload.md`"
+      operationId: web_widget_get_x_web_interface_online
+      "x-bili-doc": docs/web_widget/zone_upload.md
+      "x-bili-status": "dry-probed-alive"
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      region_count:
+                        type: object
+                        description: 分区当日投稿稿件数信息
+                        properties:
+                          "1":
+                            type: integer
+                            description: "当日投稿稿件数-动画（主分区）"
+                          "13":
+                            type: integer
+                            description: "当日投稿稿件数-番剧（主分区）"
+                          "167":
+                            type: integer
+                            description: "当日投稿稿件数-国创（主分区）"
+                          "3":
+                            type: integer
+                            description: "当日投稿稿件数-音乐（主分区）"
+                          "129":
+                            type: integer
+                            description: "当日投稿稿件数-舞蹈（主分区）"
+                          "4":
+                            type: integer
+                            description: "当日投稿稿件数-游戏（主分区）"
+                          "17":
+                            type: integer
+                            description: "当日投稿稿件数-单机游戏"
+                          "36":
+                            type: integer
+                            description: "当日投稿稿件数-知识（主分区）"
+                          "188":
+                            type: integer
+                            description: "当日投稿稿件数-数码（主分区）"
+                          "160":
+                            type: integer
+                            description: "当日投稿稿件数-生活（主分区）"
+                          "138":
+                            type: integer
+                            description: "当日投稿稿件数-搞笑"
+                          "76":
+                            type: integer
+                            description: "当日投稿稿件数-美食圈"
+                          "75":
+                            type: integer
+                            description: "当日投稿稿件数-动物圈"
+                          "119":
+                            type: integer
+                            description: "当日投稿稿件数-鬼畜（主分区）"
+                          "155":
+                            type: integer
+                            description: "当日投稿稿件数-时尚（主分区）"
+                          "202":
+                            type: integer
+                            description: "当日投稿稿件数-资讯（主分区）"
+                          "165":
+                            type: integer
+                            description: "当日投稿稿件数-广告（主分区）"
+                          "5":
+                            type: integer
+                            description: "当日投稿稿件数-娱乐（主分区）"
+                          "181":
+                            type: integer
+                            description: "当日投稿稿件数-影视（主分区）"
+                          "177":
+                            type: integer
+                            description: "当日投稿稿件数-纪录片（主分区）"
+                          "23":
+                            type: integer
+                            description: "当日投稿稿件数-电影（主分区）"
+                          "11":
+                            type: integer
+                            description: "当日投稿稿件数-电视剧（主分区）"
+              example:
+                code: 0
+                data:
+                  region_count:
+                    "1": 28
+                    "11": 0
+                    "119": 0
+                    "129": 13
+                    "13": 2
+                    "138": 21
+                    "155": 13
+                    "160": 215
+                    "165": 0
+                    "167": 3
+                    "17": 86
+                    "177": 0
+                    "181": 61
+                    "188": 5
+                    "202": 0
+                    "23": 0
+                    "3": 67
+                    "36": 27
+                    "4": 235
+                    "5": 33
+                    "75": 12
+                    "76": 17
+                message: "0"
+                ttl: 1
+  "/x/web-show/page/header":
+    get:
+      tags:
+        - web_widget
+      summary: 获取首页头图
+      description: "来源文档: `docs/web_widget/header.md`"
+      operationId: web_widget_get_x_web_show_page_header
+      "x-bili-doc": docs/web_widget/header.md
+      "x-bili-status": verified
+      parameters:
+        - name: resource_id
+          in: query
+          required: true
+          description: "资源 ID?；必要性: 必要；默认为 142, 实测可为任意有效整数"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: string
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      name:
+                        type: string
+                        description: 空
+                      pic:
+                        type: string
+                        description: 静态头图 URL
+                      litpic:
+                        type: string
+                        description: bilibili logo URL
+                      url:
+                        type: string
+                        description: 空
+                      is_split_layer:
+                        type: string
+                        description: "是否分层；1: 是"
+                      split_layer:
+                        type: string
+                        description: 分层信息；一个套在字符串里的 JSON 对象
+                      request_id:
+                        type: string
+              example:
+                code: 0
+                data:
+                  is_split_layer: 1
+                  litpic: http://i0.hdslb.com/bfs/archive/c8fd97a40bf79f03e7b76cbc87236f612caef7b2.png
+                  name: ""
+                  pic: http://i0.hdslb.com/bfs/archive/e5b7fca0c001cbe0b77a2956e4c861d9f19c4575.png
+                  request_id: "1722649278"
+                  split_layer: "{\"version\":\"1\",\"layers\":[{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/75ec2d45ce8c942a1f7379d4641171da4d90ab0d.png\",\"id\":0}],\"scale\":{\"initial\":0.54},\"rotate\":{},\"translate\":{},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":0,\"name\":\"19-背景水\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/286eb259a60a0eabfcde96d7ea92d239fe68b3fe.png\",\"id\":0}],\"scale\":{\"initial\":0.53},\"rotate\":{},\"translate\":{\"offset\":[10,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":1,\"name\":\"18-再远景\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/782d55aeca6cc75f51d2d630005f514a61a0ddfa.png\",\"id\":0}],\"scale\":{\"initial\":0.55},\"rotate\":{},\"translate\":{\"offset\":[10,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":3,\"name\":\"16-远景房子1\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/d6c941cf2d5fc6c717173f7e3f166dbc444aa15b.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"offset\":[30,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":4,\"name\":\"15-两侧房子\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/27e411d92729604aa594858beb5130ed60aad76d.png\",\"id\":0}],\"scale\":{\"initial\":0.55,\"offset\":0.2},\"rotate\":{},\"translate\":{\"offset\":[30,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":2,\"name\":\"17-远景鲸鱼机\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/09d0855b6b6d6965e8f02404777986237848c6c9.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"offset\":[300,10]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":5,\"name\":\"14-中景鲸鱼机\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/40878bbef514e2d4bf5d660fe1145c869567bec2.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"offset\":[20,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":6,\"name\":\"13-窗外垃圾\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/42485baddbca05d2c4c7710a0b76b74d303e06d7.png\",\"id\":0}],\"scale\":{\"initial\":0.54},\"rotate\":{},\"translate\":{\"offset\":[80,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":7,\"name\":\"12-机场\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/8ea0e95a8e5fc85ae227810925dba1ace1e9fcba.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"offset\":[120,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":8,\"name\":\"11-空姐\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/c13ca9c6405c71bf864ed2bc421680cb437f45ef.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"offset\":[80,40]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":9,\"name\":\"10-泡泡04\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/a43c6833d262301373234ffbd6934559d2ce7fb2.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"offset\":[100,50]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":10,\"name\":\"09-泡泡03\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/ce8c5e45230a6d3805baf60f5916f1cd441aac8e.png\",\"id\":0}],\"scale\":{\"initial\":0.54},\"rotate\":{},\"translate\":{\"offset\":[130,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":11,\"name\":\"08-22\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/cbf19f3682dfb02e62557d07fefaf241a80296a1.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"offset\":[200,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":12,\"name\":\"07-近路人\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/4a4c1f6b2977478c73e41f39a2910c3b3c33167e.webm\",\"id\":0}],\"scale\":{\"initial\":0.5},\"rotate\":{},\"translate\":{\"initial\":[1000,0],\"offset\":[20,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":21,\"name\":\"右气泡\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/7998ca9f0bc267375fb7b45f75626d96806f94d7.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"offset\":[300,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":13,\"name\":\"06-两侧前景植物\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/198efffbc58493300854c04ab0ea8d979a6f9223.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"offset\":[280,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":15,\"name\":\"04-顶部摸鱼牌子\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/142a486b8dd500a626a60b68ad993af8dabc8b55.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"offset\":[300,130]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":16,\"name\":\"03-泡泡02\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/bb6266e1525a51f7920fc8881e47cadeee271b0c.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"initial\":[200,0],\"offset\":[350,20]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":17,\"name\":\"02-泡泡01\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/cd68251cde11936871237ca94360acb451bf7ed2.png\",\"id\":0}],\"scale\":{\"initial\":0.52},\"rotate\":{},\"translate\":{\"initial\":[-200,0],\"offset\":[500,0]},\"blur\":{},\"opacity\":{\"initial\":0.5,\"wrap\":\"clamp\"},\"id\":18,\"name\":\"01-光\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/426073f920477b718b8aee5ec141aca3889500f7.webm\",\"id\":0}],\"scale\":{\"initial\":0.54},\"rotate\":{},\"translate\":{\"initial\":[400,0],\"offset\":[50,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":19,\"name\":\"中气泡\"},{\"resources\":[{\"src\":\"https://i0.hdslb.com/bfs/vc/0de9fb9822d2d00500abc8bdb143907eb1802ddb.webm\",\"id\":0}],\"scale\":{},\"rotate\":{},\"translate\":{\"initial\":[-700,0],\"offset\":[30,0]},\"blur\":{},\"opacity\":{\"wrap\":\"clamp\"},\"id\":20,\"name\":\"左气泡\"}]}"
+                  url: ""
+                message: "0"
+                ttl: 1
+  "/x/web-show/region/banner":
+    get:
+      tags:
+        - web_widget
+      summary: 获取各分区的轮播图_web端
+      description: |-
+        来源文档: `docs/web_widget/banner.md`
+
+        鉴权方式：Wbi 签名 (可选)
+      operationId: web_widget_get_x_web_show_region_banner
+      "x-bili-doc": docs/web_widget/banner.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - WbiSign: []
+      parameters:
+        - name: region_id
+          in: query
+          required: true
+          description: "目标分区id；必要性: 必要；参见[视频分区一览v2](../video/video_zone_v2.md)"
+          schema:
+            type: integer
+        - name: w_rid
+          in: query
+          required: false
+          description: "Wbi 签名；必要性: 非必要；详见 [Wbi 签名](../misc/sign/wbi.md)"
+          schema:
+            type: string
+        - name: wts
+          in: query
+          required: false
+          description: "当前时间戳；必要性: 非必要；详见 [Wbi 签名](../misc/sign/wbi.md)"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: string
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      region_banner_list:
+                        type: array
+                        description: 存储轮播图的对象
+                        items:
+                          type: string
+              example:
+                code: 0
+                data:
+                  region_banner_list:
+                    - image: http://i0.hdslb.com/bfs/app/61e4bf3bba74f7d975342ae9d6ec7b0a2ea7c83f.jpg
+                      rid: 1003
+                      sub_title: ""
+                      title: 舞力全开派对首测共创活动上线啦！
+                      url: https://www.bilibili.com/blackboard/era/wzjckpevcdCgf4Rv.html
+                    - image: http://i0.hdslb.com/bfs/app/a7d63dc78d10f769bd80c6c27ba6cc337b00d9d9.jpg
+                      rid: 1003
+                      sub_title: ""
+                      title: 玛莎拉达带着他的一系列爆款术曲来了！
+                      url: https://www.bilibili.com/video/BV1Tbtjz1Ehv
+                    - image: http://i0.hdslb.com/bfs/app/01beb60c493f98eea6844cc2efcbde7315ce6224.jpg
+                      rid: 1003
+                      sub_title: ""
+                      title: 陶喆Alin合作曲MV首播！
+                      url: "https://www.bilibili.com/video/BV1w1tnznEMw/?spm_id_from=333.337.search-card.all.click"
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

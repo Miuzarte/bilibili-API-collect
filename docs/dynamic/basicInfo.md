@@ -1,8 +1,8 @@
 # 动态基本信息
 
-## 动态转发列表
+## 动态转发列表（已失效）
 
-> https://api.vc.bilibili.com/dynamic_repost/v1/dynamic_repost/repost_detail
+> ~~https://api.vc.bilibili.com/dynamic_repost/v1/dynamic_repost/repost_detail~~（已失效，HTTP 404，请改用 `detail.md` 中的转发明细接口）
 
 请求方式：GET
 
@@ -517,9 +517,9 @@ curl -G 'https://api.vc.bilibili.com/dynamic_repost/v1/dynamic_repost/repost_det
 </details>
 
 
-## 动态点赞列表
+## 动态点赞列表（已失效）
 
-> https://api.vc.bilibili.com/dynamic_like/v1/dynamic_like/spec_item_likes
+> ~~https://api.vc.bilibili.com/dynamic_like/v1/dynamic_like/spec_item_likes~~（已失效，HTTP 404，请改用 `detail.md` 中的点赞转发明细接口）
 
 请求方式：GET
 

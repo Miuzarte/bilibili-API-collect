@@ -1,8 +1,8 @@
 # 特定动态卡片信息
 
-## 获取特定动态卡片信息
+## 获取特定动态卡片信息（已失效）
 
-> https://api.vc.bilibili.com/dynamic_svr/v1/dynamic_svr/get_dynamic_detail
+> ~~https://api.vc.bilibili.com/dynamic_svr/v1/dynamic_svr/get_dynamic_detail~~（已失效，HTTP 404，请改用 `detail.md` 中的 `/x/polymer/web-dynamic/v1/detail`）
 
 *请求方法: GET*
 

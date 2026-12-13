@@ -1,0 +1,171 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - wallet"
+  version: 1.0.0
+  description: B 币钱包信息接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: wallet
+    description: B 币钱包信息接口
+paths:
+  "/paywallet/wallet/getUserWallet":
+    servers:
+      - url: https://pay.bilibili.com
+    post:
+      tags:
+        - wallet
+      summary: 获取用户钱包
+      description: |-
+        来源文档: `docs/wallet/info.md`
+
+        认证方式: Cookie (SESSDATA) (注意 `,` `*` 需要 URL 转义)
+      operationId: wallet_post_pay_paywallet_wallet_getUserWallet
+      "x-bili-doc": docs/wallet/info.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                panelType:
+                  type: integer
+                  description: "面板类型；必要性: 不必要；默认为 3"
+                platformType:
+                  type: integer
+                  description: "平台类型；必要性: 必要；任意有效数字, 默认为 3"
+                timestamp:
+                  type: integer
+                  description: "当前时间；必要性: 不必要；UNIX 毫秒时间戳"
+                traceId:
+                  type: integer
+                  description: "追踪 ID；必要性: 不必要；与 timestamp 值相同"
+                version:
+                  type: string
+                  description: "版本；必要性: 不必要；默认 1.0"
+              required:
+                - panelType
+                - platformType
+                - timestamp
+                - traceId
+                - version
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 8006000004: 缺参; 别的错误码在 errno"
+                  errno:
+                    type: integer
+                    description: "错误码；8006000004: 缺参; 800501008: 内部错误(传的不是JSON); 800501007: 用户未登录"
+                  msg:
+                    type: string
+                    description: "返回信息；SUCCESS: 成功; 否则为错误信息"
+                  showMsg:
+                    type: string
+                    description: 显示信息；成功时为空
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      mid:
+                        type: integer
+                        description: 用户 mid
+                      totalBp:
+                        type: integer
+                        description: 总计 B 币
+                      defaultBp:
+                        type: integer
+                        description: "默认 B 币?"
+                      iosBp:
+                        type: integer
+                        description: "iOS B 币?"
+                      couponBalance:
+                        type: integer
+                        description: 优惠券余额
+                      availableBp:
+                        type: integer
+                        description: 可用 B 币
+                      unavailableBp:
+                        type: integer
+                        description: 不可用 B 币
+                      unavailableReason:
+                        type: string
+                        description: 不可用原因
+                      tip:
+                        type: string
+                        description: "请XXXXX；请投币??"
+                      needShowClassBalance:
+                        type: integer
+                        description: "需要显示类余额??；1"
+                  success:
+                    type: boolean
+                    description: 是否成功
+              example:
+                code: 0
+                data:
+                  availableBp: 0
+                  couponBalance: 0
+                  defaultBp: 0
+                  iosBp: 0
+                  mid: 616368979
+                  needShowClassBalance: 1
+                  tip: 请XXXXX
+                  totalBp: 0
+                  unavailableBp: 0
+                  unavailableReason: ""
+                errno: 0
+                msg: SUCCESS
+                showMsg: ""
+                success: true
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

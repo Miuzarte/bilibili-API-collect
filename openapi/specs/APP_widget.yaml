@@ -1,0 +1,1098 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - APP_widget"
+  version: 1.0.0
+  description: APP 挂件与启动页、版本更新接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: APP_widget
+    description: APP 挂件与启动页、版本更新接口
+paths:
+  "/x/v2/splash/brand/list":
+    servers:
+      - url: https://app.bilibili.com
+    get:
+      tags:
+        - APP_widget
+      summary: 获取APP端开屏图片列表
+      description: |-
+        来源文档: `docs/APP_widget/splash.md`
+
+        鉴权方式：APP
+      operationId: APP_widget_get_app_x_v2_splash_brand_list
+      "x-bili-doc": docs/APP_widget/splash.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - AppAuth: []
+      parameters:
+        - name: appkey
+          in: query
+          required: true
+          description: "APP密钥；必要性: APP方式必要"
+          schema:
+            type: string
+        - name: ts
+          in: query
+          required: true
+          description: "当前时间戳；必要性: APP方式必要"
+          schema:
+            type: integer
+        - name: sign
+          in: query
+          required: true
+          description: "APP签名；必要性: APP方式必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -3：API校验密匙错误; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      pull_interval:
+                        type: integer
+                        description: 1800；作用尚不明确
+                      forcibly:
+                        type: boolean
+                        description: false；作用尚不明确
+                      rule:
+                        type: string
+                        description: order；作用尚不明确
+                      list:
+                        type: array
+                        description: 开屏图片列表
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 开屏图片id
+                            thumb:
+                              type: string
+                              description: 开屏图片url
+                            logo_url:
+                              type: string
+                              description: “bilibili”logo图片url
+                      show:
+                        type: array
+                        description: 默认显示项
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 开屏图片id
+                            begin_time:
+                              type: integer
+                              description: 起始时间？；时间戳
+                            end_time:
+                              type: integer
+                              description: 结束时间？；时间戳
+                            probability:
+                              type: integer
+                              description: 0；作用尚不明确
+                            duration:
+                              type: integer
+                              description: 显示时间？；单位为毫秒
+              example:
+                code: 0
+                data:
+                  forcibly: false
+                  list:
+                    - id: 10
+                      logo_url: http://i0.hdslb.com/bfs/archive/ecc9b29bb4b803daf2a46fe5ef71bf530300162c.png
+                      thumb: http://i0.hdslb.com/bfs/archive/e2d2f57e08b511d1a47203859f7bddb4ef9d4e16.png
+                    - id: 11
+                      logo_url: http://i0.hdslb.com/bfs/archive/ecc9b29bb4b803daf2a46fe5ef71bf530300162c.png
+                      thumb: http://i0.hdslb.com/bfs/archive/fe737da5cdedf9dad038e5fd30e957be8a063bc2.png
+                    - id: 12
+                      logo_url: http://i0.hdslb.com/bfs/archive/ecc9b29bb4b803daf2a46fe5ef71bf530300162c.png
+                      thumb: http://i0.hdslb.com/bfs/archive/574469a4a20f41ba4dc9ecd41d15f94eea875ed9.png
+                  pull_interval: 1800
+                  rule: order
+                  show:
+                    - begin_time: 1597564800
+                      duration: 700
+                      end_time: 1630753108
+                      id: 12
+                      probability: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/splash/list":
+    servers:
+      - url: https://app.bilibili.com
+    get:
+      tags:
+        - APP_widget
+      summary: 获取APP端开屏幕广告信息
+      description: "来源文档: `docs/APP_widget/splash.md`"
+      operationId: APP_widget_get_app_x_v2_splash_list
+      "x-bili-doc": docs/APP_widget/splash.md
+      "x-bili-status": verified
+      parameters:
+        - name: build
+          in: query
+          required: true
+          description: "客户端内部版本号；必要性: 必要"
+          schema:
+            type: integer
+        - name: mobi_app
+          in: query
+          required: true
+          description: "android, iphone, ipad；必要性: 必要"
+          schema:
+            type: string
+        - name: platform
+          in: query
+          required: true
+          description: "android, ios；必要性: 必要"
+          schema:
+            type: string
+        - name: height
+          in: query
+          required: true
+          description: "屏幕高度；必要性: 必要"
+          schema:
+            type: integer
+        - name: width
+          in: query
+          required: true
+          description: "屏幕宽度；必要性: 必要"
+          schema:
+            type: integer
+        - name: birth
+          in: query
+          required: true
+          description: "生日日期(四位数，例 0101)；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -3：API校验密匙错误; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      splash_request_id:
+                        type: string
+                        description: "长度为33, 前13位是当前秒级时间戳"
+                      max_time:
+                        type: integer
+                        description: 最长显示时间？
+                      min_interval:
+                        type: integer
+                        description: 最少显示时间？；千分之一秒单位
+                      pull_interval:
+                        type: integer
+                        description: 显示时间？
+                      keep_ids:
+                        type: integer
+                        description: 显示时间？
+                      list:
+                        type: array
+                        description: 广告 list
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 广告id
+                            type:
+                              type: integer
+                              description: "1"
+                            card_type:
+                              type: integer
+                              description: "39"
+                            duration:
+                              type: integer
+                              description: 持续时间？
+                            begin_time:
+                              type: integer
+                              description: 开始展示时间；秒级时间戳
+                            end_time:
+                              type: integer
+                              description: 停止展示时间；毫秒级时间戳
+                            thumb:
+                              type: string
+                              description: 广告图片
+                            hash:
+                              type: string
+                              description: 作用尚不明确
+                            logo_url:
+                              type: string
+                              description: 空值
+                            logo_hash:
+                              type: string
+                              description: 空值
+                            skip:
+                              type: integer
+                              description: 是否跳转？
+                            uri:
+                              type: string
+                              description: 跳转的url
+                            video_url:
+                              type: string
+                              description: 视频url
+                            video_hash:
+                              type: string
+                              description: 视频hash
+                            video_width:
+                              type: integer
+                              description: 视频宽度
+                            video_height:
+                              type: integer
+                              description: 视频高度
+                            uri_title:
+                              type: string
+                              description: 空值
+                            source:
+                              type: integer
+                              description: "929"
+                            cm_mark:
+                              type: integer
+                              description: "1"
+                            ad_cb:
+                              type: string
+                              description: 作用尚不明确
+                            resource_id:
+                              type: integer
+                              description: "926"
+                            request_id:
+                              type: string
+                              description: 作用尚不明确
+                            client_ip:
+                              type: string
+                              description: 客户端IP
+                            is_ad:
+                              type: boolean
+                              description: 作用尚不明确
+                            is_ad_loc:
+                              type: boolean
+                              description: 作用尚不明确
+                            schema_title:
+                              type: string
+                              description: 滑动进入第三方应用
+                            schema_callup_white_list:
+                              type: array
+                              description: 跳转的 APP 的白名单
+                              items:
+                                type: object
+                            extra:
+                              type: object
+                              description: 显示信息？
+                              properties:
+                                use_ad_web_v2:
+                                  type: boolean
+                                show_urls:
+                                  type: array
+                                  items:
+                                    type: object
+                                click_urls:
+                                  type: array
+                                  items:
+                                    type: object
+                                show_1s_urls:
+                                  type: array
+                                  items:
+                                    type: object
+                                download_whitelist:
+                                  type: array
+                                  items:
+                                    type: object
+                                open_whitelist:
+                                  type: array
+                                  items:
+                                    type: object
+                                card:
+                                  type: object
+                                  properties:
+                                    card_type:
+                                      type: string
+                                      nullable: true
+                                    extreme_team_status:
+                                      type: string
+                                      nullable: true
+                                    fold_time:
+                                      type: string
+                                      nullable: true
+                                    grade_denominator:
+                                      type: string
+                                      nullable: true
+                                    grade_level:
+                                      type: string
+                                      nullable: true
+                                    live_booking_population_threshold:
+                                      type: string
+                                      nullable: true
+                                    live_room_popularity:
+                                      type: string
+                                      nullable: true
+                                    live_tag_show:
+                                      type: string
+                                      nullable: true
+                                    ori_mark_hidden:
+                                      type: string
+                                      nullable: true
+                                    star_level:
+                                      type: string
+                                      nullable: true
+                                    support_transition:
+                                      type: string
+                                      nullable: true
+                                    under_player_interaction_style:
+                                      type: string
+                                      nullable: true
+                                    use_multi_cover:
+                                      type: string
+                                      nullable: true
+                                report_time:
+                                  type: integer
+                                sales_type:
+                                  type: integer
+                                special_industry:
+                                  type: boolean
+                                preload_landingpage:
+                                  type: integer
+                                share_info:
+                                  type: object
+                                upzone_entrance_type:
+                                  type: integer
+                                upzone_entrance_report_id:
+                                  type: integer
+                                topview_pic_url:
+                                  type: string
+                                topview_video_url:
+                                  type: string
+                                click_area:
+                                  type: integer
+                                shop_id:
+                                  type: integer
+                                up_mid:
+                                  type: integer
+                                track_id:
+                                  type: string
+                                enable_store_direct_launch:
+                                  type: integer
+                                enable_double_jump:
+                                  type: boolean
+                                store_callup_card:
+                                  type: boolean
+                                enable_h5_alert:
+                                  type: boolean
+                                special_industry_style:
+                                  type: integer
+                                macro_replace_priority:
+                                  type: integer
+                                feedback_panel_style:
+                                  type: integer
+                                ad_content_type:
+                                  type: integer
+                                enable_h5_pre_load:
+                                  type: integer
+                                hot_activity_id:
+                                  type: integer
+                                product_id:
+                                  type: integer
+                                landingpage_download_style:
+                                  type: integer
+                            enable_pre_download:
+                              type: boolean
+                              description: "是否可以当场下载 APP?"
+                            enable_background_download:
+                              type: boolean
+                              description: "是否可以静默下载 APP?"
+                            interact_type:
+                              type: integer
+                              description: 是否可以跳转(互动)？
+                            interact_url:
+                              type: string
+                              description: 跳转(互动) url
+                            interact_distance:
+                              type: integer
+                              description: 作用尚不明确
+                            guide_button_list:
+                              type: array
+                              description: 所有的按钮
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: integer
+                                  x:
+                                    type: integer
+                                  "y":
+                                    type: integer
+                                  bg_color:
+                                    type: string
+                                  bg_color_night:
+                                    type: string
+                                  text_color:
+                                    type: string
+                                  text_color_night:
+                                    type: string
+                                  guide_instructions:
+                                    type: string
+                                  guide_instructions_new:
+                                    type: string
+                                    description: 空值
+                                  width:
+                                    type: string
+                                  jump_url:
+                                    type: string
+                                  schema_package_name:
+                                    type: string
+                                  schema_title:
+                                    type: string
+                                  schema_title_new:
+                                    type: string
+                                    description: 空值
+                                  height:
+                                    type: string
+                                  slide_threshold_value:
+                                    type: string
+                                  slide_border_color:
+                                    type: string
+                                  guide_image_url:
+                                    type: string
+                                  guide_image_md5:
+                                    type: string
+                                  interact_style:
+                                    type: string
+                                  jump_image_url:
+                                    type: string
+                                  jump_image_md5:
+                                    type: string
+                                  schema_image_url:
+                                    type: string
+                                  schema_image_md5:
+                                    type: string
+                                  click_expand_ratio:
+                                    type: string
+                                  logo_image_url:
+                                    type: string
+                                  logo_image_md5:
+                                    type: string
+                                  related_ids:
+                                    type: array
+                                    description: 空
+                                    items:
+                                      type: object
+                                  schema_list:
+                                    type: array
+                                    description: 空
+                                    items:
+                                      type: object
+                                  font_ratio:
+                                    type: integer
+                                  seq:
+                                    type: integer
+                                  degrade_type:
+                                    type: integer
+                                  twist_angle:
+                                    type: integer
+                                  twist_speed:
+                                    type: integer
+                                  secondary_guide_instructions:
+                                    type: string
+                                  secondary_font_ratio:
+                                    type: integer
+                                  secondary_text_color:
+                                    type: string
+                                  secondary_text_color_night:
+                                    type: string
+                                  activity_time:
+                                    type: integer
+                                    description: 秒级时间戳
+                                  time_show_type:
+                                    type: integer
+                            mark_with_skip_style:
+                              type: integer
+                              description: 作用尚不明确
+                            skip_button_height:
+                              type: integer
+                              description: 作用尚不明确
+              example:
+                code: 0
+                data:
+                  keep_ids: null
+                  list:
+                    - ad_cb: COfrARC7jxUY9EkgADDWwCE4oQdCIDE2NjM2NDY2MzY1ODhxMTcyYTI2YTE5MmE5NnE1NDE0SKy0xMi1MFIG5aSp5rSlaP///////////wFw////////////AYABS4gB5+sBsgEg8mQFw0bBxGOGYE8OBhMOd3DE8OGFZXhookrFX4s3UrrwAruPFdgD9Ek=
+                      begin_time: 1663689600
+                      card_type: 39
+                      client_ip: 117.14.146.37
+                      cm_mark: 1
+                      duration: 5
+                      enable_background_download: true
+                      enable_pre_download: true
+                      end_time: 1663775999
+                      extra:
+                        ad_content_type: 0
+                        card:
+                          card_type: 0
+                          extreme_team_status: false
+                          fold_time: 0
+                          grade_denominator: 0
+                          grade_level: 0
+                          live_booking_population_threshold: 0
+                          live_room_popularity: 0
+                          live_tag_show: false
+                          ori_mark_hidden: 0
+                          star_level: 0
+                          support_transition: false
+                          under_player_interaction_style: 0
+                          use_multi_cover: false
+                        click_area: 0
+                        click_urls:
+                          - "https://e.cn.miaozhen.com/r/k=2315612&p=8EUuC&dx=__IPDX__&rt=2&pro=s&ns=__IP__&ni=__IESID__&v=__LOC__&xa=__ADPLATFORM__&tr=__REQUESTID__&mo=__OS__&m0=__OPENUDID__&m0a=__DUID__&m1=__ANDROIDID1__&m1a=__ANDROIDID__&m2=__IMEI__&m4=__AAID__&m5=__IDFA__&m6=__MAC1__&m6a=__MAC__&m11=__OAID__&m14=__CAID__&m5a=__IDFV__&mn=__ANAME__&m5b=__IDFA1__&m11a=__OAID1__&m14a=__CAID1__&o="
+                        download_whitelist: []
+                        enable_double_jump: false
+                        enable_h5_alert: false
+                        enable_h5_pre_load: 0
+                        enable_store_direct_launch: 0
+                        feedback_panel_style: 0
+                        hot_activity_id: 0
+                        landingpage_download_style: 2
+                        macro_replace_priority: 1
+                        open_whitelist:
+                          - tmall
+                          - taobao
+                          - openapp.jdmobile
+                        preload_landingpage: 0
+                        product_id: 0
+                        report_time: 0
+                        sales_type: 75
+                        share_info: {}
+                        shop_id: 0
+                        show_1s_urls: []
+                        show_urls:
+                          - "https://g.cn.miaozhen.com/x/k=2315612&p=8EUuC&dx=__IPDX__&rt=2&pro=s&ns=__IP__&ni=__IESID__&v=__LOC__&xa=__ADPLATFORM__&tr=__REQUESTID__&vg=__AUTOPLAY__&nh=__AUTOREFRESH__&mo=__OS__&m0=__OPENUDID__&m0a=__DUID__&m1=__ANDROIDID1__&m1a=__ANDROIDID__&m2=__IMEI__&m4=__AAID__&m5=__IDFA__&m6=__MAC1__&m6a=__MAC__&m11=__OAID__&m14=__CAID__&m5a=__IDFV__&mn=__ANAME__&m5b=__IDFA1__&m11a=__OAID1__&m14a=__CAID1__&o="
+                        special_industry: false
+                        special_industry_style: 0
+                        store_callup_card: false
+                        topview_pic_url: ""
+                        topview_video_url: ""
+                        track_id: "pbaes.Y5ATuPVlG6ysPF6cvl6W8B-BYexhSJzrKH3NYfC3KIHDb9W5cxPA4_FTEPWYDED5DjfRwb3tcrLppYAqQ87SSg=="
+                        up_mid: 0
+                        upzone_entrance_report_id: 0
+                        upzone_entrance_type: 0
+                        use_ad_web_v2: true
+                      guide_button_list:
+                        - activity_time: 1662532059
+                          bg_color: "#80000000"
+                          bg_color_night: "#80000000"
+                          click_expand_ratio: 100
+                          degrade_type: 1
+                          font_ratio: 0.23
+                          guide_image_md5: ""
+                          guide_image_url: ""
+                          guide_instructions: 点击进入活动页
+                          guide_instructions_new: ""
+                          height: 7
+                          id: 49037
+                          interact_style: 6
+                          jump_image_md5: 26d8b4b516f83a3f9b15fef643464cc6
+                          jump_image_url: https://i0.hdslb.com/bfs/sycp/creative_img/202208/f61a66cf54bc71d9bd1b81bde79c0140.json
+                          jump_url: "https://market.m.taobao.com/app/mwdk-industry/mwdk-shopping-base/pages/peppa.html?disableNav=YES&merchantCode=HM&pageId=105240&path=%2Fact%2Frax%2Fmanual1455861656935693595&renderChannelCode=HM&siteCode=HM_8_7dd8299642994fa196f9a9aae4fd4391_3&spma=a225z&usePayment=alipayMiniApp&utm_campaign=dwlx&utm_source=1234&targetShopId=199273419"
+                          logo_image_md5: 86bc1b68ce4708d918cd4e01a975ca17
+                          logo_image_url: https://i0.hdslb.com/bfs/sycp/mgk/img/202106/17006d50ec506813727b1cb5c6fc58b1.png
+                          related_ids: []
+                          schema_image_md5: 26d8b4b516f83a3f9b15fef643464cc6
+                          schema_image_url: https://i0.hdslb.com/bfs/sycp/creative_img/202208/f61a66cf54bc71d9bd1b81bde79c0140.json
+                          schema_list: []
+                          schema_package_name: ""
+                          schema_title: ""
+                          schema_title_new: ""
+                          secondary_font_ratio: 0
+                          secondary_guide_instructions: ""
+                          secondary_text_color: ""
+                          secondary_text_color_night: ""
+                          seq: 0
+                          slide_border_color: "#40FFFFFF"
+                          slide_threshold_value: 5
+                          text_color: "#FFFFFFFF"
+                          text_color_night: "#FFFFFFFF"
+                          time_show_type: 0
+                          twist_angle: 0
+                          twist_speed: -1
+                          width: 70
+                          x: 50
+                          "y": 78
+                        - activity_time: 1662532059
+                          bg_color: "#80000000"
+                          bg_color_night: "#80000000"
+                          click_expand_ratio: 100
+                          degrade_type: 0
+                          font_ratio: 0.23
+                          guide_image_md5: ""
+                          guide_image_url: ""
+                          guide_instructions: 即可前往 开吃新品
+                          guide_instructions_new: ""
+                          height: 3
+                          id: 49040
+                          interact_style: 3
+                          jump_image_md5: 26d8b4b516f83a3f9b15fef643464cc6
+                          jump_image_url: https://i0.hdslb.com/bfs/sycp/creative_img/202208/f61a66cf54bc71d9bd1b81bde79c0140.json
+                          jump_url: "https://market.m.taobao.com/app/mwdk-industry/mwdk-shopping-base/pages/peppa.html?disableNav=YES&merchantCode=HM&pageId=105240&path=%2Fact%2Frax%2Fmanual1455861656935693595&renderChannelCode=HM&siteCode=HM_8_7dd8299642994fa196f9a9aae4fd4391_3&spma=a225z&usePayment=alipayMiniApp&utm_campaign=dwlx&utm_source=1234&targetShopId=199273419"
+                          logo_image_md5: 86bc1b68ce4708d918cd4e01a975ca17
+                          logo_image_url: https://i0.hdslb.com/bfs/sycp/mgk/img/202106/17006d50ec506813727b1cb5c6fc58b1.png
+                          related_ids:
+                            - 49037
+                          schema_image_md5: 26d8b4b516f83a3f9b15fef643464cc6
+                          schema_image_url: https://i0.hdslb.com/bfs/sycp/creative_img/202208/f61a66cf54bc71d9bd1b81bde79c0140.json
+                          schema_list: []
+                          schema_package_name: ""
+                          schema_title: 滑动进入第三方应用
+                          schema_title_new: ""
+                          secondary_font_ratio: 0
+                          secondary_guide_instructions: ""
+                          secondary_text_color: ""
+                          secondary_text_color_night: ""
+                          seq: 99
+                          slide_border_color: "#40FFFFFF"
+                          slide_threshold_value: 5
+                          text_color: "#FFFFFFFF"
+                          text_color_night: "#FFFFFFFF"
+                          time_show_type: 0
+                          twist_angle: 0
+                          twist_speed: -1
+                          width: 64
+                          x: 50
+                          "y": 83
+                      hash: 712d3df973f99fdcd30c2419d19630dc
+                      id: 9460
+                      interact_distance: 60
+                      interact_type: 1
+                      interact_url: "https://market.m.taobao.com/app/mwdk-industry/mwdk-shopping-base/pages/peppa.html?disableNav=YES&merchantCode=HM&pageId=105240&path=%2Fact%2Frax%2Fmanual1455861656935693595&renderChannelCode=HM&siteCode=HM_8_7dd8299642994fa196f9a9aae4fd4391_3&spma=a225z&usePayment=alipayMiniApp&utm_campaign=dwlx&utm_source=1234&targetShopId=199273419"
+                      is_ad: true
+                      is_ad_loc: true
+                      logo_hash: ""
+                      logo_url: ""
+                      mark_with_skip_style: 0
+                      request_id: 1663646636588q172a26a192a96q5414
+                      resource_id: 926
+                      schema_callup_white_list:
+                        - tmall
+                        - taobao
+                        - openapp.jdmobile
+                      schema_title: 滑动进入第三方应用
+                      skip: 1
+                      skip_button_height: 0.0557
+                      source: 929
+                      thumb: https://i0.hdslb.com/bfs/sycp/creative_img/202208/cb001c291c6011940e29531dcce6b1e8.webp
+                      type: 1
+                      uri: "https://market.m.taobao.com/app/mwdk-industry/mwdk-shopping-base/pages/peppa.html?disableNav=YES&merchantCode=HM&pageId=105240&path=%2Fact%2Frax%2Fmanual1455861656935693595&renderChannelCode=HM&siteCode=HM_8_7dd8299642994fa196f9a9aae4fd4391_3&spma=a225z&usePayment=alipayMiniApp&utm_campaign=dwlx&utm_source=1234&targetShopId=199273419"
+                      uri_title: ""
+                      video_hash: ae10333c160452cc2755d079db10b597
+                      video_height: 1920
+                      video_url: "http://upos-sz-static.bilivideo.com/ssaxcode/89/jl/n220831a21uql976d44zun4y0ykmjl89-1-SPLASH.mp4"
+                      video_width: 1080
+                  max_time: 4
+                  min_interval: 14400
+                  pull_interval: 900
+                  splash_request_id: 1663646636605q172a24a57a232q5796
+                message: "0"
+                ttl: 1
+  "/x/v2/version":
+    servers:
+      - url: https://app.bilibili.com
+    get:
+      tags:
+        - APP_widget
+      summary: 获取版本信息
+      description: "来源文档: `docs/APP_widget/ver.md`"
+      operationId: APP_widget_get_app_x_v2_version
+      "x-bili-doc": docs/APP_widget/ver.md
+      "x-bili-status": verified
+      parameters:
+        - name: mobi_app
+          in: query
+          required: true
+          description: "目标客户端类型；必要性: 不必要；留空为最新有更新的平台; android: Android 版; iphone: iPhone 版; ipad: iPad HD 版; win: UWP 版; android_tv_yst: TV 版; android_car: 车机版; pc_client: PC 客户端"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 版本信息列表
+                    items:
+                      type: object
+                      properties:
+                        plat:
+                          type: integer
+                          description: "平台；0: Android; 1: iPhone; 2: iPad HD; 3: UWP; 12: TV 版; 35: 车机版; 40: PC 客户端"
+                        desc:
+                          type: string
+                          description: 版本描述
+                        version:
+                          type: string
+                          description: 版本号
+                        build:
+                          type: integer
+                          description: 内部版本号
+                        ptime:
+                          type: integer
+              example:
+                code: 0
+                data:
+                  - build: 8090300
+                    desc: "-修复了一些bug，切了个大西瓜~"
+                    plat: 0
+                    ptime: 1723612377
+                    version: 8.9.0
+                  - build: 0
+                    desc: |-
+                      [修正]横屏状态下,视频列表加载失败的问题
+                      [修正]超过48kHz采样率的音频无法播放的问题
+                      [修正]部分系统黑屏的问题
+                      PS:帮下面的同学祈祷早日上架
+                    plat: 0
+                    ptime: 1382630400
+                    version: 2.0.4
+                message: "0"
+                ttl: 1
+  "/x/v2/version/fawkes/upgrade":
+    servers:
+      - url: https://app.bilibili.com
+    get:
+      tags:
+        - APP_widget
+      summary: 版本升级
+      description: |-
+        来源文档: `docs/APP_widget/ver.md`
+
+        鉴权方式（非必须）：[APP API 签名与鉴权](../misc/sign/APP.md)
+      operationId: APP_widget_get_app_x_v2_version_fawkes_upgrade
+      "x-bili-doc": docs/APP_widget/ver.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - AppAuth: []
+      parameters:
+        - name: abi
+          in: query
+          required: true
+          description: "设备 CPU ABI；必要性: 不必要；如 arm64-v8a"
+          schema:
+            type: string
+        - name: appid
+          in: query
+          required: true
+          description: "客户端类型；必要性: 不必要；如 tv.danmaku.bili"
+          schema:
+            type: string
+        - name: brand
+          in: query
+          required: true
+          description: "设备品牌；必要性: 不必要；如 google"
+          schema:
+            type: string
+        - name: build
+          in: query
+          required: true
+          description: "当前 APP 版本号；必要性: 必要；如 8000200"
+          schema:
+            type: integer
+        - name: channel
+          in: query
+          required: true
+          description: "APP 分发渠道；必要性: 必要；如 master"
+          schema:
+            type: string
+        - name: deviceid
+          in: query
+          required: true
+          description: "设备唯一 ID；必要性: 不必要；即 XU-Prefixed BUVID，见 [device_identity](../misc/device_identity.md)"
+          schema:
+            type: string
+        - name: env
+          in: query
+          required: true
+          description: "APP 分发环境；必要性: 不必要；默认 prod"
+          schema:
+            type: string
+        - name: iv
+          in: query
+          required: true
+          description: "当前 APP innerVer；必要性: 不必要；如 8000210"
+          schema:
+            type: integer
+        - name: mobi_app
+          in: query
+          required: true
+          description: "APP mobi_app；必要性: 必要；如 android"
+          schema:
+            type: string
+        - name: model
+          in: query
+          required: true
+          description: "设备型号；必要性: 不必要；如 Pixel 2 XL"
+          schema:
+            type: string
+        - name: nt
+          in: query
+          required: true
+          description: "-；必要性: 必要；默认 1"
+          schema:
+            type: string
+        - name: ov
+          in: query
+          required: true
+          description: "设备 OS 版本；必要性: 必要；安卓即 API Level，如 Android 11 为 30"
+          schema:
+            type: string
+        - name: platform
+          in: query
+          required: true
+          description: "设备平台；必要性: 不必要；如 android"
+          schema:
+            type: string
+        - name: screen
+          in: query
+          required: true
+          description: "设备屏幕参数；必要性: 不必要；如 2712_1440@537.882_537.882"
+          schema:
+            type: string
+        - name: sn
+          in: query
+          required: true
+          description: "当前 APP SN；必要性: 必要；如 15088473"
+          schema:
+            type: integer
+        - name: vn
+          in: query
+          required: true
+          description: "当前 APP 版本名称；必要性: 必要；如 8.0.0"
+          schema:
+            type: string
+        - name: "app-key"
+          in: header
+          required: true
+          description: "APPKey 名称；必要性: 必要；大体等同于 [mobi_app](../misc/sign/APPKey.md)。特别地：64 位版本粉版客户端应为 android64"
+          schema:
+            type: string
+        - name: buvid
+          in: header
+          required: true
+          description: "BUVID；必要性: 必要；XU-Prefixed BUVID，见 [device_identity](../misc/device_identity.md)"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -304: 木有改动; -400: 请求异常"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      title:
+                        type: string
+                        description: 标题
+                      content:
+                        type: string
+                        description: 内容
+                      version:
+                        type: string
+                        description: 最新版本名称
+                      version_code:
+                        type: integer
+                        description: 最新版本号；即 build
+                      url:
+                        type: string
+                        description: 下载地址
+                      size:
+                        type: integer
+                        description: 大小；单位字节
+                      md5:
+                        type: string
+                        description: MD5 值
+                      silent:
+                        type: integer
+                        description: "是否静默安装?"
+                      upgrade_type:
+                        type: integer
+                        description: "升级类型?"
+                      cycle:
+                        type: integer
+                        description: "升级周期?"
+                      policy:
+                        type: integer
+                        description: "升级策略?"
+                      policy_url:
+                        type: string
+                        description: "升级策略链接?"
+                      ptime:
+                        type: integer
+                        description: 发布时间
+                      is_gray:
+                        type: integer
+              example:
+                code: 0
+                data:
+                  content: |-
+                    -修复了一些bug，并吃了一桶冰淇凌~
+                    -记得检查暑假作业哦！
+                  cycle: 4
+                  is_gray: 0
+                  md5: f196c0ea68ff894dab0cf380cafad802
+                  policy: 0
+                  policy_url: ""
+                  ptime: 1724207041
+                  silent: 0
+                  size: 132432843
+                  title: 升级提醒
+                  upgrade_type: 1
+                  url: "https://dl.hdslb.com/mobile/pack/android64/15793300/iBiliPlayer-apinkRelease-8.10.0-b15793300.apk"
+                  version: 8.10.0
+                  version_code: 8100300
+                message: "0"
+                ttl: 1
+  "/x/web-frontend/getappversion":
+    get:
+      tags:
+        - APP_widget
+      summary: 拼接最新版本下载地址
+      description: "来源文档: `docs/APP_widget/ver.md`"
+      operationId: APP_widget_get_x_web_frontend_getappversion
+      "x-bili-doc": docs/APP_widget/ver.md
+      "x-bili-status": verified
+      parameters:
+        - name: target
+          in: query
+          required: false
+          description: "目标平台；必要性: 目测仅 pc_electron, 错误的值会导致返回 HTTP 404"
+          schema:
+            type: string
+        - name: cdn_url
+          in: query
+          required: false
+          description: "CDN URL；必要性: 任意字符串, 默认 https://dl.hdslb.com/mobile/fixed/bili_win/bili_win-install.exe"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: number
+                    description: "返回值；0: 成功; -1: need target"
+                  message:
+                    type: string
+                    description: 错误消息；成功时无此项
+                  data:
+                    type: object
+                    properties:
+                      cdn_url:
+                        type: string
+                      sole_cdn_url:
+                        type: string
+              example:
+                code: 0
+                data:
+                  cdn_url: "https://dl.hdslb.com/mobile/fixed/bili_win/bili_win-install.exe"
+                  sole_cdn_url: "https://dl.hdslb.com/mobile/fixed/bili_win/bili_win-install.exe?v=1.16.1-2"
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

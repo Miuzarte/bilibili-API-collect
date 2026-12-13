@@ -4,9 +4,9 @@
 
 并用曲线顶点表示在进度条上，实现可视化
 
-## 获取弹幕趋势顶点列表
+## 获取弹幕趋势顶点列表（已失效）
 
-> https://bvc.bilivideo.com/pbp/data
+> ~~https://bvc.bilivideo.com/pbp/data~~（已失效，HTTP 404）
 
 *请求方式：GET*
 

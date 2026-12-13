@@ -70,9 +70,9 @@ curl 'https://api.bilibili.com/x/dynamic/feed/draw/upload_bfs' \
 
 </details>
 
-## 创建投票
+## 创建投票（已失效）
 
-> https://api.vc.bilibili.com/vote_svr/v1/vote_svr/create_vote
+> ~~https://api.vc.bilibili.com/vote_svr/v1/vote_svr/create_vote~~（已失效，HTTP 404）
 
 *请求方法: POST*
 

@@ -1,8 +1,8 @@
 # 主题色
 
-## 获取主题色基本信息1
+## 获取主题色基本信息1（已失效）
 
-> https://club.bilibili.com/api/query.skin.list.do
+> ~~https://club.bilibili.com/api/query.skin.list.do~~（已失效，HTTP 500）
 
 *请求方式：GET*
 

@@ -1,0 +1,428 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - activity"
+  version: 1.0.0
+  description: 活动专题与活动列表接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: activity
+    description: 活动专题与活动列表接口
+paths:
+  "/x/activity/page/list":
+    get:
+      tags:
+        - activity
+      summary: 获取活动列表
+      description: "来源文档: `docs/activity/list.md`"
+      operationId: activity_get_x_activity_page_list
+      "x-bili-doc": docs/activity/list.md
+      "x-bili-status": verified
+      parameters:
+        - name: plat
+          in: query
+          required: true
+          description: "活动平台类型?；必要性: 必要；可选范围 [1, 3], 以半角逗号分隔, 默认 1,3"
+          schema:
+            type: string
+        - name: mold
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: http
+          in: query
+          required: false
+          description: "3；必要性: 非必要"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: false
+          description: "目标页码；必要性: 非必要；默认为 1"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "每页条数；必要性: 非必要；默认为 15"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        description: 活动列表
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 活动 ID
+                            state:
+                              type: integer
+                              description: "1"
+                            stime:
+                              type: integer
+                              description: 开始时间；UNIX 秒级时间戳
+                            etime:
+                              type: integer
+                              description: 结束时间；UNIX 秒级时间戳
+                            ctime:
+                              type: integer
+                              description: "创建时间?；UNIX 秒级时间戳, 可能为 0"
+                            mtime:
+                              type: integer
+                              description: "修改时间?；UNIX 秒级时间戳, 可能为 0"
+                            name:
+                              type: string
+                              description: 活动名称
+                            author:
+                              type: string
+                              description: 空
+                            pc_url:
+                              type: string
+                              description: 空
+                            rank:
+                              type: integer
+                              description: "0"
+                            h5_url:
+                              type: string
+                              description: 活动链接
+                            pc_cover:
+                              type: string
+                              description: 空
+                            h5_cover:
+                              type: string
+                              description: 活动封面
+                            page_name:
+                              type: string
+                              description: 页面名称
+                            plat:
+                              type: integer
+                              description: "活动平台类型?；即 URL 中 plat 参数"
+                            desc:
+                              type: string
+                              description: 活动描述
+                            click:
+                              type: integer
+                              description: "0"
+                            type:
+                              type: integer
+                              description: "0"
+                            mold:
+                              type: integer
+                              description: "0"
+                            series:
+                              type: integer
+                              description: "0"
+                            dept:
+                              type: integer
+                              description: "0"
+                            reply_id:
+                              type: integer
+                              description: "0"
+                            tp_id:
+                              type: integer
+                              description: "0"
+                            ptime:
+                              type: integer
+                              description: "0"
+                            catalog:
+                              type: integer
+                              description: "0"
+                            creator:
+                              type: string
+                              description: 空
+                            spm_id:
+                              type: string
+                              description: 空
+                      num:
+                        type: integer
+                        description: 当前页码
+                      size:
+                        type: integer
+                        description: 每页条数
+                      total:
+                        type: integer
+                        description: 总条数
+              example:
+                code: 0
+                data:
+                  list:
+                    - author: ""
+                      catalog: 0
+                      click: 0
+                      creator: ""
+                      ctime: 0
+                      dept: 0
+                      desc: ""
+                      etime: 1724774399
+                      h5_cover: "https://i0.hdslb.com/bfs/activity-plat/static/d32c2bb79f59192cb072d7bf79b61c6d/In2tYOLFTZ.png"
+                      h5_url: https://www.bilibili.com/blackboard/era/DK8i0NS7fxwcLBgm.html
+                      id: 207
+                      mold: 0
+                      mtime: 0
+                      name: 原神fes2024
+                      page_name: 原神fes2024
+                      pc_cover: ""
+                      pc_url: ""
+                      plat: 2
+                      ptime: 0
+                      rank: 0
+                      reply_id: 0
+                      series: 0
+                      spm_id: ""
+                      state: 1
+                      stime: 1723262400
+                      tp_id: 0
+                      type: 0
+                    - author: ""
+                      catalog: 0
+                      click: 0
+                      creator: ""
+                      ctime: 0
+                      dept: 0
+                      desc: ""
+                      etime: 1725983999
+                      h5_cover: "https://i0.hdslb.com/bfs/activity-plat/static/f9a67e268d55d029e6b27d81246fc59a/LPN9dlcRlW.png"
+                      h5_url: https://www.bilibili.com/blackboard/era/UP8CZSTfboDVZuGr.html
+                      id: 210
+                      mold: 0
+                      mtime: 0
+                      name: 暗区突围端游海外版全员夺金冲榜挑战赛
+                      page_name: 暗区突围端游海外版全员夺金冲榜挑战赛
+                      pc_cover: ""
+                      pc_url: ""
+                      plat: 2
+                      ptime: 0
+                      rank: 0
+                      reply_id: 0
+                      series: 0
+                      spm_id: ""
+                      state: 1
+                      stime: 1723219200
+                      tp_id: 0
+                      type: 0
+                    - author: ""
+                      catalog: 0
+                      click: 0
+                      creator: ""
+                      ctime: 0
+                      dept: 0
+                      desc: ""
+                      etime: 1725897599
+                      h5_cover: "https://i0.hdslb.com/bfs/activity-plat/static/7785e7ecb0434c85530b92e3586f32ff/CgKENr0ftC.jpeg"
+                      h5_url: https://www.bilibili.com/blackboard/era/HkHatvvW9nJZXEMh.html
+                      id: 199
+                      mold: 0
+                      mtime: 0
+                      name: 剑与远征：启程公测创作者激励
+                      page_name: 剑与远征：启程公测创作者激励
+                      pc_cover: ""
+                      pc_url: ""
+                      plat: 2
+                      ptime: 0
+                      rank: 0
+                      reply_id: 0
+                      series: 0
+                      spm_id: ""
+                      state: 1
+                      stime: 1723089600
+                      tp_id: 0
+                      type: 0
+                  num: 1
+                  size: 4
+                  total: 5391
+                message: "0"
+                ttl: 1
+  "/x/activity/subject/info":
+    get:
+      tags:
+        - activity
+      summary: 主题信息
+      description: "来源文档: `docs/activity/info.md`"
+      operationId: activity_get_x_activity_subject_info
+      "x-bili-doc": docs/activity/info.md
+      "x-bili-status": verified
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "活动 id；必要性: 必要"
+          schema:
+            type: integer
+        - name: bvid
+          in: query
+          required: false
+          description: "来源视频 bvid；必要性: 非必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -400: 请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 活动 id
+                      oid:
+                        type: integer
+                        description: "0"
+                      type:
+                        type: integer
+                        description: "13"
+                      state:
+                        type: integer
+                        description: "1"
+                      stime:
+                        type: integer
+                        description: 开始时间；UNIX 秒级时间戳
+                      etime:
+                        type: integer
+                        description: 结束时间；UNIX 秒级时间戳
+                      ctime:
+                        type: integer
+                        description: 创建时间；UNIX 秒级时间戳
+                      mtime:
+                        type: integer
+                        description: 修改时间；UNIX 秒级时间戳
+                      name:
+                        type: string
+                        description: 活动名称
+                      act_url:
+                        type: string
+                        description: 活动链接
+                      lstime:
+                        type: integer
+                        description: "?；作用尚不明确"
+                      letime:
+                        type: integer
+                        description: "?；作用尚不明确"
+                      cover:
+                        type: string
+                        description: 封面图片
+                      dic:
+                        type: string
+                        description: 简介
+                      h5_cover:
+                        type: string
+                        description: H5 封面
+                      android_url:
+                        type: string
+                        description: Android 端活动链接
+                      ios_url:
+                        type: string
+                        description: iOS 端活动链接
+                      child_sids:
+                        type: string
+                        description: "子活动 id?"
+                      calendar:
+                        type: string
+                        description: "日历?；空 或 {}?"
+                      lid:
+                        type: integer
+                        description: "?；仅在传入 bvid 时存在"
+              example:
+                code: 0
+                data:
+                  act_url: https://www.bilibili.com/blackboard/era/kejilieshou2PC.html
+                  android_url: https://www.bilibili.com/blackboard/era/kejilieshou2H5.html
+                  calendar: ""
+                  child_sids: ""
+                  cover: "https://i0.hdslb.com/bfs/activity-plat/static/98bc38873cc71e154019070975cd20a0/fLOEOStVUV.jpg"
+                  ctime: 1720439769
+                  dic: "科技猎手召集中！投稿赢奖金>>"
+                  etime: 1728575999
+                  h5_cover: "https://i0.hdslb.com/bfs/activity-plat/static/98bc38873cc71e154019070975cd20a0/PTIFsXkV0o.jpg"
+                  id: 4017552
+                  ios_url: https://www.bilibili.com/blackboard/era/kejilieshou2H5.html
+                  letime: 1728575999
+                  lid: 294258214
+                  lstime: 1720540800
+                  mtime: 1720591285
+                  name: 科技猎手2024第2季
+                  oid: 0
+                  state: 1
+                  stime: 1720540800
+                  type: 13
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

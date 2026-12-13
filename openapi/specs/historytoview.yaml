@@ -1,0 +1,1277 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - historytoview"
+  version: 1.0.0
+  description: 历史记录与稍后再看接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: historytoview
+    description: 历史记录与稍后再看接口
+paths:
+  "/ajax/channel/addAllToView":
+    servers:
+      - url: https://space.bilibili.com
+    post:
+      tags:
+        - historytoview
+      summary: 添加频道中所有视频到稍后再看（已失效）
+      description: |-
+        来源文档: `docs/historytoview/toview.md`
+
+        认证方式：Cookie（SESSDATA）
+        鉴权方式：Cookie中`DedeUserID`及`DedeUserID__ckMd5`存在且不为0，referer为 `.bilibili.com`域名下
+
+        Referer 说明: 鉴权方式：Cookie中`DedeUserID`及`DedeUserID__ckMd5`存在且不为0，referer为 `.bilibili.com`域名下
+
+        接口备注: （已失效，HTTP 404）
+      operationId: historytoview_post_space_ajax_channel_addAllToView
+      deprecated: true
+      "x-bili-doc": docs/historytoview/toview.md
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                cid:
+                  type: integer
+                  description: "目标频道id；必要性: 必要"
+                mid:
+                  type: integer
+                  description: "目标频道所属的用户mid；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - cid
+                - mid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: boolean
+                    description: 是否成功；false：失败; true：成功
+                  data:
+                    type: string
+                    description: 错误信息
+              example:
+                data: 操作成功
+                status: true
+  "/x/v2/history":
+    get:
+      tags:
+        - historytoview
+      summary: 获取视频观看历史记录_web端旧版
+      description: |-
+        来源文档: `docs/historytoview/history.md`
+
+        认证方式：Cookie (SESSDATA)
+      operationId: historytoview_get_x_v2_history
+      "x-bili-doc": docs/historytoview/history.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: pn
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 历史记录列表
+                    items:
+                      type: object
+                      properties:
+                        aid:
+                          type: integer
+                          description: 稿件avid
+                        videos:
+                          type: integer
+                          description: 视频分P总数；默认为1
+                        tid:
+                          type: integer
+                          description: 分区tid
+                        tname:
+                          type: string
+                          description: 子分区名称
+                        copyright:
+                          type: integer
+                          description: 是否转载；1：原创; 2：转载
+                        pic:
+                          type: string
+                          description: 视频封面图片url
+                        title:
+                          type: string
+                          description: 稿件标题
+                        pubdate:
+                          type: integer
+                          description: 稿件发布时间；时间戳
+                        ctime:
+                          type: integer
+                          description: 用户提交稿件的时间；时间戳
+                        desc:
+                          type: string
+                          description: 视频简介
+                        state:
+                          type: integer
+                          description: "视频状态；略，见[获取视频详细信息（web端）](../video/info.md#获取视频详细信息（web端）)中的state备注"
+                        attribute（仅做历史性保留）:
+                          type: integer
+                          description: "稿件属性位配置；本字段已被删除; 略，见[获取视频详细信息（web端）](../video/info.md#获取视频详细信息（web端）)中的attribute备注"
+                        duration:
+                          type: integer
+                          description: 视频总计持续时长（所有分P）；单位为秒
+                        rights:
+                          type: object
+                          description: "视频属性标志；略，见[获取视频详细信息（web端）](../video/info.md#获取视频详细信息（web端）)中的rights对象"
+                          properties:
+                            autoplay:
+                              type: integer
+                            bp:
+                              type: integer
+                            download:
+                              type: integer
+                            elec:
+                              type: integer
+                            hd5:
+                              type: integer
+                            is_cooperation:
+                              type: integer
+                            movie:
+                              type: integer
+                            no_background:
+                              type: integer
+                            no_reprint:
+                              type: integer
+                            pay:
+                              type: integer
+                            ugc_pay:
+                              type: integer
+                            ugc_pay_preview:
+                              type: integer
+                        owner:
+                          type: object
+                          description: "视频UP主信息；略，见[获取视频详细信息（web端）](../video/info.md#获取视频详细信息（web端）)中的owner对象"
+                          properties:
+                            face:
+                              type: string
+                            mid:
+                              type: integer
+                            name:
+                              type: string
+                        stat:
+                          type: object
+                          description: "视频状态数；略，见[获取视频详细信息（web端）](../video/info.md#获取视频详细信息（web端）)中的stat对象"
+                          properties:
+                            aid:
+                              type: integer
+                            coin:
+                              type: integer
+                            danmaku:
+                              type: integer
+                            dislike:
+                              type: integer
+                            favorite:
+                              type: integer
+                            his_rank:
+                              type: integer
+                            like:
+                              type: integer
+                            now_rank:
+                              type: integer
+                            reply:
+                              type: integer
+                            share:
+                              type: integer
+                            view:
+                              type: integer
+                        dynamic:
+                          type: string
+                          description: 视频同步发布的的动态的文字内容；无为空
+                        cid:
+                          type: integer
+                          description: 视频1P cid
+                        dimension:
+                          type: object
+                          description: "视频1P分辨率；略，见[获取视频详细信息（web端）](../video/info.md#获取视频详细信息（web端）)中的dimension对象"
+                          properties:
+                            height:
+                              type: integer
+                            rotate:
+                              type: integer
+                            width:
+                              type: integer
+                        bangumi:
+                          type: object
+                          description: 番剧/影视信息；非番剧/影视无此项
+                          properties:
+                            cover:
+                              type: string
+                              description: 番剧封面图片url
+                            ep_id:
+                              type: integer
+                              description: 番剧epid
+                            episode_status:
+                              type: integer
+                              description: ？？？
+                            follow:
+                              type: integer
+                              description: 0；作用尚不明确
+                            long_title:
+                              type: string
+                              description: 单集标题
+                            season:
+                              type: object
+                              description: 剧集信息
+                              properties:
+                                is_finish:
+                                  type: integer
+                                  description: 是否完结；0：连载中; 1：完结
+                                newest_ep_id:
+                                  type: integer
+                                  description: 最细一话epid
+                                newest_ep_index:
+                                  type: string
+                                  description: 最细一话集数
+                                season_id:
+                                  type: integer
+                                  description: 番剧ssid
+                                season_status:
+                                  type: integer
+                                  description: ？？？
+                                season_type:
+                                  type: integer
+                                  description: ？？？
+                                title:
+                                  type: string
+                                  description: 番剧标题
+                                total_count:
+                                  type: integer
+                                  description: 总集数
+                            title:
+                              type: string
+                              description: 集数
+                        cheese:
+                          type: object
+                          description: 课程信息；非课程无此项
+                          properties:
+                            cover:
+                              type: string
+                              description: 课程封面图片url
+                            long_title:
+                              type: string
+                              description: 完整标题
+                            number:
+                              type: string
+                              description: 本集数
+                            season_id:
+                              type: integer
+                              description: 课程ssid
+                            update_info:
+                              type: string
+                              description: 总集数
+                        favorite:
+                          type: boolean
+                          description: 是否已收藏；true：已收藏; false：未收藏
+                        type:
+                          type: integer
+                          description: 视频属性；3：普通视频; 4：剧集; 10：课程
+                        sub_type:
+                          type: integer
+                          description: 附视频属性；0：普通视频; 1：番剧; 2：电影; 3：纪录片; 4：国创; 5：电视剧; 7：综艺
+                        device:
+                          type: integer
+                          description: 观看平台代码；1 3 5 7：手机端; 2：web端; 4 6：pad端; 33：TV端; 0：其他
+                        page:
+                          type: object
+                          description: 最后观看的分P信息
+                          properties:
+                            cid:
+                              type: integer
+                            dimension:
+                              type: object
+                              properties:
+                                height:
+                                  type: integer
+                                rotate:
+                                  type: integer
+                                width:
+                                  type: integer
+                            duration:
+                              type: integer
+                            from:
+                              type: string
+                            page:
+                              type: integer
+                            part:
+                              type: string
+                            vid:
+                              type: string
+                            weblink:
+                              type: string
+                        count:
+                          type: integer
+                          description: 分P数；非投稿视频无此项
+                        progress:
+                          type: integer
+                          description: 观看进度；单位为秒
+                        view_at:
+                          type: integer
+                          description: 观看时间；时间戳
+                        kid:
+                          type: integer
+                          description: 稿件avid
+                        business:
+                          type: string
+                          description: 视频类型标识；archive：用户投稿视频; pgc：番剧/影视; cheese：课程
+                        redirect_link:
+                          type: string
+                          description: 重定向url
+                        bvid:
+                          type: string
+                          description: 稿件bvid
+                        attribute:
+                          type: integer
+                        redirect_url:
+                          type: string
+              example:
+                code: 0
+                data:
+                  - aid: 96523832
+                    attribute: 338688
+                    bangumi:
+                      cover: http://i0.hdslb.com/bfs/archive/dfc29be381565ee041a0ec9cfc7a32f8a63f76cd.jpg
+                      ep_id: 307457
+                      episode_status: 13
+                      follow: 0
+                      long_title: CHANNELED
+                      season:
+                        is_finish: 1
+                        newest_ep_id: 307774
+                        newest_ep_index: "13"
+                        season_id: 29310
+                        season_status: 13
+                        season_type: 1
+                        title: 异度侵入 ID:INVADED
+                        total_count: 13
+                      title: "12"
+                    business: pgc
+                    bvid: BV1K7411f7uu
+                    cid: 164789275
+                    copyright: 2
+                    ctime: 1584289800
+                    desc: "#12"
+                    device: 3
+                    dimension:
+                      height: 1080
+                      rotate: 0
+                      width: 1920
+                    duration: 1481
+                    dynamic: ""
+                    favorite: false
+                    kid: 29310
+                    owner:
+                      face: http://i1.hdslb.com/bfs/face/7a8412cbacb9fd18f40ddbbf0ad183e45afc1365.jpg
+                      mid: 928123
+                      name: 哔哩哔哩番剧
+                    page:
+                      cid: 164789275
+                      dimension:
+                        height: 1080
+                        rotate: 0
+                        width: 1920
+                      duration: 1481
+                      from: vupload
+                      page: 1
+                      part: ID_INVADED_112.encoded
+                      vid: ""
+                      weblink: ""
+                    pic: http://i0.hdslb.com/bfs/archive/dfc29be381565ee041a0ec9cfc7a32f8a63f76cd.jpg
+                    progress: 277
+                    pubdate: 1584289800
+                    redirect_link: https://www.bilibili.com/bangumi/play/ep307457
+                    redirect_url: https://www.bilibili.com/bangumi/play/ep307457
+                    rights:
+                      autoplay: 0
+                      bp: 0
+                      download: 0
+                      elec: 0
+                      hd5: 1
+                      is_cooperation: 0
+                      movie: 0
+                      no_background: 0
+                      no_reprint: 0
+                      pay: 1
+                      ugc_pay: 0
+                      ugc_pay_preview: 0
+                    stat:
+                      aid: 96523832
+                      coin: 61768
+                      danmaku: 108890
+                      dislike: 0
+                      favorite: 46
+                      his_rank: 0
+                      like: 1241
+                      now_rank: 0
+                      reply: 48584
+                      share: 290
+                      view: 4772927
+                    state: 0
+                    sub_type: 1
+                    tid: 33
+                    title: 【1月】异度侵入 ID:INVADED 12【独家正版】
+                    tname: 连载动画
+                    type: 4
+                    videos: 1
+                    view_at: 1588831600
+                  - aid: 497899395
+                    attribute: 16768
+                    business: archive
+                    bvid: BV1NK41157EF
+                    cid: 182570131
+                    copyright: 1
+                    count: 1
+                    ctime: 1587708111
+                    desc: 苹果东西是真的保值，酷睿2现在都还能卖的这么贵。第一次使用4K画质进行拍摄，应该比以前清楚一些。如有问题请在评论区指出，谢谢！
+                    device: 3
+                    dimension:
+                      height: 1080
+                      rotate: 0
+                      width: 1920
+                    duration: 389
+                    dynamic: "#IMAC##APPLE##MAC# 苹果东西是真的保值，酷睿2现在都还能卖的这么贵。第一次使用4K画质进行拍摄，应该比以前清楚一些。"
+                    favorite: false
+                    kid: 497899395
+                    mission_id: 13106
+                    owner:
+                      face: http://i2.hdslb.com/bfs/face/238dfbca5dda5de2d5ba95ee4e99804714e2b5e2.jpg
+                      mid: 3391089
+                      name: 数字云糕Official
+                    page:
+                      cid: 182570131
+                      dimension:
+                        height: 1080
+                        rotate: 0
+                        width: 1920
+                      duration: 389
+                      from: vupload
+                      page: 1
+                      part: iMac
+                      vid: ""
+                      weblink: ""
+                    pic: http://i0.hdslb.com/bfs/archive/fd4e0893b234ee729cf15198065eced98367ebfe.jpg
+                    progress: -1
+                    pubdate: 1587727345
+                    redirect_link: https://www.bilibili.com/video/av497899395
+                    rights:
+                      autoplay: 1
+                      bp: 0
+                      download: 0
+                      elec: 0
+                      hd5: 1
+                      is_cooperation: 0
+                      movie: 0
+                      no_background: 0
+                      no_reprint: 1
+                      pay: 0
+                      ugc_pay: 0
+                      ugc_pay_preview: 0
+                    stat:
+                      aid: 497899395
+                      coin: 132
+                      danmaku: 92
+                      dislike: 0
+                      favorite: 195
+                      his_rank: 0
+                      like: 555
+                      now_rank: 0
+                      reply: 115
+                      share: 23
+                      view: 23325
+                    state: 0
+                    sub_type: 0
+                    tid: 189
+                    title: 600元的2007款iMac，如今过时了吗？
+                    tname: 电脑装机
+                    type: 3
+                    videos: 1
+                    view_at: 1588828357
+                message: "0"
+                ttl: 1
+  "/x/v2/history/clear":
+    post:
+      tags:
+        - historytoview
+      summary: 清空历史记录
+      description: |-
+        来源文档: `docs/historytoview/history.md`
+
+        认证方式：Cookie (SESSDATA)
+      operationId: historytoview_post_x_v2_history_clear
+      "x-bili-doc": docs/historytoview/history.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/history/delete":
+    post:
+      tags:
+        - historytoview
+      summary: 删除历史记录
+      description: |-
+        来源文档: `docs/historytoview/history.md`
+
+        认证方式：Cookie (SESSDATA)
+      operationId: historytoview_post_x_v2_history_delete
+      "x-bili-doc": docs/historytoview/history.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                kid:
+                  type: string
+                  description: "删除的目标记录，格式为{业务类型}_{目标id}详见备注；必要性: 必要；视频：archive\\_{稿件avid}; 直播：live_{直播间id}; 专栏：article\\_{专栏cvid}; 剧集：pgc\\_{剧集ssid}; 文集：article-list\\_{文集rlid}"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - kid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/history/shadow":
+    get:
+      tags:
+        - historytoview
+      summary: 查询历史记录停用状态
+      description: |-
+        来源文档: `docs/historytoview/history.md`
+
+        认证方式：Cookie (SESSDATA)
+      operationId: historytoview_get_x_v2_history_shadow
+      "x-bili-doc": docs/historytoview/history.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: boolean
+                    description: 停用状态；true：停用; false：正常
+              example:
+                code: 0
+                data: false
+                message: "0"
+                ttl: 1
+  "/x/v2/history/shadow/set":
+    post:
+      tags:
+        - historytoview
+      summary: 停用历史记录
+      description: |-
+        来源文档: `docs/historytoview/history.md`
+
+        认证方式：Cookie (SESSDATA)
+      operationId: historytoview_post_x_v2_history_shadow_set
+      "x-bili-doc": docs/historytoview/history.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                switch:
+                  type: boolean
+                  description: "停用开关；必要性: 非必要；true：停用; false：正常; 默认为false"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/history/toview":
+    get:
+      tags:
+        - historytoview
+      summary: 获取稍后再看视频列表
+      description: |-
+        来源文档: `docs/historytoview/toview.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: historytoview_get_x_v2_history_toview
+      "x-bili-doc": docs/historytoview/toview.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: string
+                    description: 数据本体
+  "/x/v2/history/toview/add":
+    post:
+      tags:
+        - historytoview
+      summary: 视频添加稍后再看
+      description: |-
+        来源文档: `docs/historytoview/toview.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: historytoview_post_x_v2_history_toview_add
+      "x-bili-doc": docs/historytoview/toview.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                aid:
+                  type: integer
+                  description: "稿件avid；必要性: 必要（可选）；avid与bvid任选一个"
+                bvid:
+                  type: string
+                  description: "稿件bvid；必要性: 必要（可选）；avid与bvid任选一个"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误; 90001：列表已满; 90003：稿件已经被删除"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/history/toview/clear":
+    post:
+      tags:
+        - historytoview
+      summary: 清空稍后再看视频列表
+      description: |-
+        来源文档: `docs/historytoview/toview.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: historytoview_post_x_v2_history_toview_clear
+      "x-bili-doc": docs/historytoview/toview.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                csrf:
+                  type: integer
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/history/toview/del":
+    post:
+      tags:
+        - historytoview
+      summary: 删除稍后再看视频
+      description: |-
+        来源文档: `docs/historytoview/toview.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: historytoview_post_x_v2_history_toview_del
+      "x-bili-doc": docs/historytoview/toview.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                viewed:
+                  type: boolean
+                  description: "是否删除所有已观看的视频；必要性: 非必要；true：删除已观看视频; false：不删除已观看视频; 默认为false"
+                aid:
+                  type: integer
+                  description: "删除的目标记录的avid；必要性: 非必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/web-interface/history/cursor":
+    get:
+      tags:
+        - historytoview
+      summary: 获取历史记录列表_web端
+      description: |-
+        来源文档: `docs/historytoview/history.md`
+
+        认证方式：Cookie (SESSDATA)
+      operationId: historytoview_get_x_web_interface_history_cursor
+      "x-bili-doc": docs/historytoview/history.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: max
+          in: query
+          required: false
+          description: "历史记录截止目标 id；必要性: 非必要；默认为 0; 稿件：稿件 avid; 剧集（番剧 / 影视）：剧集 ssid; 直播：直播间 id; 文集：文集 rlid; 文章：文章 cvid"
+          schema:
+            type: integer
+        - name: business
+          in: query
+          required: false
+          description: "历史记录截止目标业务类型；必要性: 非必要；默认为空; archive：稿件; pgc：剧集（番剧 / 影视）; live：直播; article-list：文集; article：文章"
+          schema:
+            type: string
+        - name: view_at
+          in: query
+          required: false
+          description: "历史记录截止时间；必要性: 非必要；时间戳; 默认为 0; 0 为当前时间"
+          schema:
+            type: integer
+        - name: type
+          in: query
+          required: false
+          description: "历史记录分类筛选；必要性: 非必要；all：全部类型（默认）; archive：稿件; live：直播; article：文章"
+          schema:
+            type: string
+        - name: ps
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要；默认为 20，最大 30"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 历史记录列表
+                    items:
+                      type: object
+                      properties:
+                        cursor:
+                          type: object
+                          description: 历史记录页面信息
+                          properties:
+                            max:
+                              type: integer
+                              description: "最后一项目标 id；**见请求参数**"
+                            view_at:
+                              type: integer
+                              description: 最后一项时间节点；时间戳
+                            business:
+                              type: string
+                              description: "最后一项业务类型；**见请求参数**"
+                            ps:
+                              type: integer
+                              description: 每页项数
+                        tab:
+                          type: array
+                          description: 历史记录筛选类型
+                          items:
+                            type: object
+                            properties:
+                              type:
+                                type: string
+                                description: 类型
+                              name:
+                                type: string
+                                description: 类型名
+                        list:
+                          type: array
+                          description: 分段历史记录列表
+                          items:
+                            type: object
+                            properties:
+                              title:
+                                type: string
+                                description: 条目标题
+                              long_title:
+                                type: string
+                                description: 条目副标题
+                              cover:
+                                type: string
+                                description: 条目封面图 url；用于专栏以外的条目
+                              covers:
+                                type: array
+                                nullable: true
+                                description: 条目封面图组；仅用于专栏
+                                items:
+                                  type: object
+                                  properties:
+                                    "0":
+                                      type: string
+                                      description: 封面图片 1
+                                    "n":
+                                      type: string
+                                      description: 封面图片 (n+1)
+                              uri:
+                                type: string
+                                description: 重定向 url；仅用于剧集和直播
+                              history:
+                                type: object
+                                description: 条目详细信息
+                                properties:
+                                  oid:
+                                    type: integer
+                                    description: "目标id；稿件视频&剧集（当business=archive或business=pgc时）：稿件avid; 直播（当business=live时）：直播间id; 文章（当business=article时）：文章cvid; 文集（当business=article-list时）：文集rlid"
+                                  epid:
+                                    type: integer
+                                    description: 剧集epid；仅用于剧集
+                                  bvid:
+                                    type: string
+                                    description: 稿件bvid；仅用于稿件视频
+                                  page:
+                                    type: integer
+                                    description: 观看到的视频分P数；仅用于稿件视频
+                                  cid:
+                                    type: integer
+                                    description: "观看到的对象id；稿件视频&剧集（当business=archive或business=pgc时）：视频cid; 文集（当business=article-list时）：文章cvid"
+                                  part:
+                                    type: string
+                                    description: 观看到的视频分 P 标题；仅用于稿件视频
+                                  business:
+                                    type: string
+                                    description: "业务类型；**见请求参数**"
+                                  dt:
+                                    type: integer
+                                    description: "记录查看的平台代码；1 3 5 7：手机端; 2：web端; 4 6：pad端; 9: 智能音箱/游戏机33：TV端; 0：其他"
+                              videos:
+                                type: integer
+                                description: 视频分 P 数目；仅用于稿件视频
+                              author_name:
+                                type: string
+                                description: UP 主昵称
+                              author_face:
+                                type: string
+                                description: UP 主头像 url
+                              author_mid:
+                                type: integer
+                                description: UP 主 mid
+                              view_at:
+                                type: integer
+                                description: 查看时间；时间戳
+                              progress:
+                                type: integer
+                                description: 视频观看进度；单位为秒; 用于稿件视频或剧集
+                              badge:
+                                type: string
+                                description: 角标文案；稿件视频 / 剧集 / 笔记
+                              show_title:
+                                type: string
+                                description: 分 P 标题；用于稿件视频或剧集
+                              duration:
+                                type: integer
+                                description: 视频总时长；用于稿件视频或剧集
+                              current:
+                                type: string
+                                description: "(?)"
+                              total:
+                                type: integer
+                                description: 总计分集数；仅用于剧集
+                              new_desc:
+                                type: string
+                                description: 最新一话 / 最新一 P 标识；用于稿件视频或剧集
+                              is_finish:
+                                type: integer
+                                description: 是否已完结；仅用于剧集; 0：未完结; 1：已完结
+                              is_fav:
+                                type: integer
+                                description: 是否收藏；0：未收藏; 1：已收藏
+                              kid:
+                                type: integer
+                                description: "条目目标 id；**详细内容见参数**"
+                              tag_name:
+                                type: string
+                                description: 子分区名；用于稿件视频和直播
+                              live_status:
+                                type: integer
+                                description: 直播状态；仅用于直播; 0：未开播; 1：已开播
+              example:
+                code: 0
+                data:
+                  cursor:
+                    business: pgc
+                    max: 26193
+                    ps: 5
+                    view_at: 1592985807
+                  list:
+                    - author_face: http://i1.hdslb.com/bfs/face/98566839756a8e3de6e183109984b032de6ff2d9.jpg
+                      author_mid: 34772409
+                      author_name: 三文娱
+                      badge: 专栏
+                      cover: ""
+                      covers:
+                        - https://i0.hdslb.com/bfs/article/b170c6fd7429ae205d6cb935e1d431710d82609d.jpg
+                      current: ""
+                      duration: 0
+                      history:
+                        business: article
+                        bvid: ""
+                        cid: 0
+                        dt: 2
+                        epid: 0
+                        oid: 6470274
+                        page: 0
+                        part: ""
+                      is_fav: 0
+                      is_finish: 0
+                      kid: 6470274
+                      live_status: 0
+                      long_title: ""
+                      new_desc: ""
+                      progress: 0
+                      show_title: ""
+                      tag_name: ""
+                      title: 韩国漫画如何出海掘金？一年出口额2.8亿元
+                      total: 0
+                      uri: ""
+                      videos: 0
+                      view_at: 1593000539
+                    - author_face: http://i1.hdslb.com/bfs/face/7303b3032d1e13ca7c788cd9c30d4430f8ffd1ea.jpg
+                      author_mid: 19193
+                      author_name: "Zelo-Balance"
+                      badge: 直播中
+                      cover: http://i0.hdslb.com/bfs/live/new_room_cover/f07d8a0c7c5655f81cf1586903a121f2680cf3bc.jpg
+                      covers: null
+                      current: ""
+                      duration: 0
+                      history:
+                        business: live
+                        bvid: ""
+                        cid: 0
+                        dt: 2
+                        epid: 0
+                        oid: 14047
+                        page: 0
+                        part: ""
+                      is_fav: 0
+                      is_finish: 0
+                      kid: 14047
+                      live_status: 1
+                      long_title: ""
+                      new_desc: ""
+                      progress: 0
+                      show_title: ""
+                      tag_name: 户外
+                      title: 从国际空间站俯瞰地球，静谧蓝星守护者
+                      total: 0
+                      uri: https://live.bilibili.com/14047
+                      videos: 0
+                      view_at: 1592999822
+                    - author_face: http://i1.hdslb.com/bfs/face/4e131c9609299303cdde882792fc62b9f99cdcde.jpg
+                      author_mid: 427494870
+                      author_name: 硬核拆解
+                      badge: ""
+                      cover: http://i2.hdslb.com/bfs/archive/0225b1f1a790393097ceebb51e89796be806d6bc.jpg
+                      covers: null
+                      current: ""
+                      duration: 91
+                      history:
+                        business: archive
+                        bvid: BV1sK4y147ob
+                        cid: 205017957
+                        dt: 2
+                        epid: 0
+                        oid: 883617049
+                        page: 1
+                        part: 许巍 《蓝莲花》 Cover_1
+                      is_fav: 0
+                      is_finish: 0
+                      kid: 883617049
+                      live_status: 0
+                      long_title: ""
+                      new_desc: ""
+                      progress: 13
+                      show_title: ""
+                      tag_name: 演奏
+                      title: 许巍 《蓝莲花》吉他Cover，这回你们不用截图抓我了吧
+                      total: 0
+                      uri: ""
+                      videos: 1
+                      view_at: 1592999572
+                  tab:
+                    - name: 视频
+                      type: archive
+                    - name: 直播
+                      type: live
+                    - name: 专栏
+                      type: article
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

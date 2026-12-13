@@ -1,0 +1,458 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - opus"
+  version: 1.0.0
+  description: 图文详情与空间图文接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: opus
+    description: 图文详情与空间图文接口
+paths:
+  "/x/polymer/web-dynamic/v1/opus/detail":
+    get:
+      tags:
+        - opus
+      summary: 获取图文详细信息
+      description: |-
+        来源文档: `docs/opus/detail.md`
+
+        鉴权方式: `Cookie` 中 `buvid3` 存在且不为空
+      operationId: opus_get_x_polymer_web_dynamic_v1_opus_detail
+      "x-bili-doc": docs/opus/detail.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: "动态 id；必要性: 必要；数字"
+          schema:
+            type: string
+        - name: timezone_offset
+          in: query
+          required: false
+          description: "时区偏移；必要性: 非必要；如 -480"
+          schema:
+            type: number
+        - name: features
+          in: query
+          required: false
+          description: "功能；必要性: 非必要；onlyfansVote,onlyfansAssetsV2,decorationCard,htmlNewStyle,ugcDelete,editable,opusPrivateVisible,tribeeEdit,avatarAutoTheme,avatarTypeOpus"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: number
+                    description: "返回值；0: 成功; -352: 风控校验失败"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      item:
+                        type: object
+                        description: 项；套了个娃
+                        properties:
+                          basic:
+                            type: object
+                            description: 基本信息
+                            properties:
+                              comment_id_str:
+                                type: string
+                                description: 评论对象 id 字符串
+                              comment_type:
+                                type: number
+                                description: 评论区类型
+                              like_icon:
+                                type: object
+                                description: "点赞图标?"
+                                properties:
+                                  action_url:
+                                    type: string
+                                  end_url:
+                                    type: string
+                                  id:
+                                    type: number
+                                  start_url:
+                                    type: string
+                              rid_str:
+                                type: string
+                                description: 关联 id 字符串
+                              title:
+                                type: string
+                                description: 图文标题
+                              uid:
+                                type: number
+                                description: 作者 mid (UID)
+                          id_str:
+                            type: string
+                            description: 动态 id
+                          modules:
+                            type: array
+                            description: "模块信息；参见 [功能模块](features.md)"
+                            items:
+                              type: object
+                              properties:
+                                module_title:
+                                  type: object
+                                  properties:
+                                    text:
+                                      type: string
+                                      nullable: true
+                                module_type:
+                                  type: string
+                          type:
+                            type: number
+                            description: 类型
+                          fallback:
+                            type: number
+                            description: 回滚信息；请检查请求参数 features
+                  message:
+                    type: string
+                    description: 错误信息；成功时为 0
+                  ttl:
+                    type: number
+                    description: "1"
+              example:
+                code: 0
+                data:
+                  item:
+                    basic:
+                      comment_id_str: "34646640"
+                      comment_type: 12
+                      like_icon:
+                        action_url: ""
+                        end_url: ""
+                        id: 0
+                        start_url: ""
+                      rid_str: "34646640"
+                      title: "【服务搭建】零开销在线运行代码！glot.io服务私有化部署 - 哔哩哔哩"
+                      uid: 293793435
+                    id_str: "933099353259638816"
+                    modules:
+                      - module_title:
+                          text: 【服务搭建】零开销在线运行代码！glot.io服务私有化部署
+                        module_type: MODULE_TYPE_TITLE
+                      - module_author:
+                          avatar:
+                            container_size:
+                              height: 1.375
+                              width: 1.375
+                            fallback_layers:
+                              is_critical_group: true
+                              layers:
+                                - null
+                                - null
+                                - null
+                            layers:
+                              - is_critical_group: null
+                                layers: null
+                              - layers: null
+                              - layers: null
+                            mid: "293793435"
+                          decorate_card:
+                            big_card_url: https://i0.hdslb.com/bfs/garb/item/c0cf2235089ed314d92f30efa855c9b5611fa2cd.png
+                            card_type: 2
+                            card_type_name: 免费
+                            card_url: https://i0.hdslb.com/bfs/garb/item/c0cf2235089ed314d92f30efa855c9b5611fa2cd.png
+                            fan:
+                              color: "#07b6d5"
+                              color_format:
+                                colors: null
+                                end_point: null
+                                gradients: null
+                                start_point: null
+                              is_fan: 1
+                              name: 初音未来周年纪念
+                              num_desc: "005638"
+                              number: 5638
+                            id: 2513
+                            image_enhance: https://i0.hdslb.com/bfs/garb/item/c0cf2235089ed314d92f30efa855c9b5611fa2cd.png
+                            item_id: 2513
+                            jump_url: "https://www.bilibili.com/h5/mall/equity-link/collect-home?item_id=2513&isdiy=0&part=card&from=post&f_source=garb&vmid=293793435&native.theme=1&navhide=1"
+                            name: 初音未来粉丝专属
+                          face: https://i0.hdslb.com/bfs/face/aebb2639a0d47f2ce1fec0631f412eaf53d4a0be.jpg
+                          face_nft: false
+                          following: true
+                          jump_url: //space.bilibili.com/293793435
+                          label: ""
+                          mid: 293793435
+                          more:
+                            three_point_items:
+                              - label: null
+                                type: null
+                          name: 社会易姐QwQ
+                          official:
+                            desc: ""
+                            role: 0
+                            title: ""
+                            type: -1
+                          pendant:
+                            expire: 0
+                            image: https://i0.hdslb.com/bfs/garb/item/4f8f3f1f2d47f0dad84f66aa57acd4409ea46361.png
+                            image_enhance: https://i0.hdslb.com/bfs/garb/item/fe0b83b53e2342b16646f6e7a9370d8a867decdb.webp
+                            image_enhance_frame: https://i0.hdslb.com/bfs/garb/item/127c507ec8448be30cf5f79500ecc6ef2fd32f2c.png
+                            n_pid: 2511
+                            name: 初音未来13周年
+                            pid: 2511
+                          pub_location_text: ""
+                          pub_time: 编辑于 2024年05月19日 12:18
+                          pub_ts: 1716092523
+                          views_text: ""
+                          vip:
+                            avatar_icon:
+                              icon_resource: {}
+                              icon_type: 1
+                            avatar_subscript: 1
+                            avatar_subscript_url: ""
+                            due_date: 1770825600000
+                            label:
+                              bg_color: "#FB7299"
+                              bg_style: 1
+                              border_color: ""
+                              img_label_uri_hans: ""
+                              img_label_uri_hans_static: https://i0.hdslb.com/bfs/vip/8d4f8bfc713826a5412a0a27eaaac4d6b9ede1d9.png
+                              img_label_uri_hant: ""
+                              img_label_uri_hant_static: "https://i0.hdslb.com/bfs/activity-plat/static/20220614/e369244d0b14644f5e1a06431e22a4d5/VEW8fCC0hg.png"
+                              label_theme: annual_vip
+                              path: http://i0.hdslb.com/bfs/vip/label_annual.png
+                              text: 年度大会员
+                              text_color: "#FFFFFF"
+                              use_img_label: true
+                            nickname_color: "#FB7299"
+                            role: 3
+                            status: 1
+                            theme_type: 0
+                            tv_due_date: 1640793600
+                            tv_vip_pay_type: 0
+                            tv_vip_status: 0
+                            type: 2
+                            vip_pay_type: 0
+                        module_type: MODULE_TYPE_AUTHOR
+                      - module_content:
+                          paragraphs:
+                            - align: 0
+                              para_type: 1
+                              text:
+                                nodes: null
+                            - align: 0
+                              para_type: 1
+                              text:
+                                nodes: null
+                            - align: 0
+                              para_type: 1
+                              text:
+                                nodes: null
+                        module_type: MODULE_TYPE_CONTENT
+                    type: 1
+                message: "0"
+                ttl: 1
+  "/x/polymer/web-dynamic/v1/opus/feed/space":
+    get:
+      tags:
+        - opus
+      summary: 获取用户空间图文
+      description: "来源文档: `docs/opus/space.md`"
+      operationId: opus_get_x_polymer_web_dynamic_v1_opus_feed_space
+      "x-bili-doc": docs/opus/space.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - WbiSign: []
+      parameters:
+        - name: host_mid
+          in: query
+          required: true
+          description: "被获取用户的 mid (UID)；必要性: 必要"
+          schema:
+            type: number
+        - name: page
+          in: query
+          required: true
+          description: "假装自己是分页信息；必要性: 不必要；以 1 开始"
+          schema:
+            type: number
+        - name: offset
+          in: query
+          required: true
+          description: "偏移信息；必要性: 不必要；上一次返回的 offset (同时也是最后一条的 opus id),  默认为空"
+          schema:
+            type: number
+        - name: type
+          in: query
+          required: true
+          description: "类型；必要性: 不必要；all: 全部 (默认); article: 专栏; dynamic: 动态"
+          schema:
+            type: string
+        - name: web_location
+          in: query
+          required: true
+          description: "333.1387；必要性: 不必要"
+          schema:
+            type: string
+        - name: w_rid
+          in: query
+          required: true
+          description: "WBI 签名；必要性: 不必要；参见 [WBI 签名](../misc/sign/wbi.md)"
+          schema:
+            type: string
+        - name: wts
+          in: query
+          required: true
+          description: "UNIX 秒级时间戳；必要性: 不必要；参见 [WBI 签名](../misc/sign/wbi.md)"
+          schema:
+            type: number
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: number
+                    description: "返回值；0: 成功"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      has_more:
+                        type: boolean
+                        description: 是否还有更多
+                      items:
+                        type: array
+                        description: 信息本体
+                        items:
+                          type: object
+                          properties:
+                            content:
+                              type: string
+                              description: 文本内容
+                            cover:
+                              type: object
+                              description: 封面信息
+                              properties:
+                                height:
+                                  type: number
+                                  description: 高度
+                                url:
+                                  type: string
+                                  description: 图片 URL
+                                width:
+                                  type: number
+                                  description: 宽度
+                            jump_url:
+                              type: string
+                              description: 跳转 URL
+                            opus_id:
+                              type: string
+                              description: opus id
+                            stat:
+                              type: object
+                              description: 统计信息
+                              properties:
+                                like:
+                                  type: string
+                                  description: 点赞数；是个字符串
+                                view:
+                                  type: string
+                                  description: "浏览数；仅当获取登录状态下获取自己的时才存在, 也是个字符串"
+                      offset:
+                        type: string
+                        description: 偏移信息；下次翻页请求时传入的 offest (同时也是最后一条的 opus id)
+                      update_num:
+                        type: number
+                        description: "更新数?；0"
+                  message:
+                    type: string
+                    description: 错误信息；成功时为 0
+                  ttl:
+                    type: number
+                    description: "1"
+              example:
+                code: 0
+                data:
+                  has_more: true
+                  items:
+                    - content: "我在 Google I/O 2025 的 puzzle 取得了获胜的优异成绩, 你也来试试吧"
+                      cover:
+                        height: 1640
+                        url: http://i0.hdslb.com/bfs/new_dyn/a48c47c07bf19f07c01b489eb6b42e63645769214.jpg
+                        width: 720
+                      jump_url: //www.bilibili.com/opus/1057955152016703512
+                      opus_id: "1057955152016703512"
+                      stat:
+                        like: "1"
+                    - content: 通过 DevTools 绕过 SSR 抓包某站专栏正文接口
+                      cover:
+                        height: 430
+                        url: http://i0.hdslb.com/bfs/article/9071997152b6fec0ae465fe2a86b580e645769214.jpg
+                        width: 768
+                      jump_url: //www.bilibili.com/opus/1056353752004427792
+                      opus_id: "1056353752004427792"
+                      stat:
+                        like: "3"
+                    - content: "今天也是看上 Minecraft 大电影 了, 看的人几乎没有, 虽然看的是中配, 总体上感觉剧情有趣甚至有点小感动, 音乐也感觉不错, 价格也实惠"
+                      cover:
+                        height: 4080
+                        url: http://i0.hdslb.com/bfs/new_dyn/408d4e2b2ad8df6873c303cf26f571db645769214.jpg
+                        width: 3060
+                      jump_url: //www.bilibili.com/opus/1052711525276450824
+                      opus_id: "1052711525276450824"
+                      stat:
+                        like: "3"
+                  offset: "827727935543705620"
+                  update_num: 0
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

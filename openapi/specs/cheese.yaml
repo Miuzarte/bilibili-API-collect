@@ -1,0 +1,799 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - cheese"
+  version: 1.0.0
+  description: 课程信息与课程视频流接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: cheese
+    description: 课程信息与课程视频流接口
+paths:
+  "/pugv/player/web/playurl":
+    get:
+      tags:
+        - cheese
+      summary: 获取课程视频流URL（web端）
+      description: |-
+        来源文档: `docs/cheese/videostream_url.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: cheese_get_pugv_player_web_playurl
+      "x-bili-doc": docs/cheese/videostream_url.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: avid
+          in: query
+          required: true
+          description: "课程avid；必要性: 必要"
+          schema:
+            type: integer
+        - name: ep_id
+          in: query
+          required: true
+          description: "课程epid；必要性: 必要"
+          schema:
+            type: integer
+        - name: cid
+          in: query
+          required: true
+          description: "视频cid；必要性: 必要"
+          schema:
+            type: integer
+        - name: qn
+          in: query
+          required: false
+          description: "视频清晰度选择；必要性: 非必要；参考[qn定义](../video/videostream_url.md#qn视频清晰度标识)"
+          schema:
+            type: integer
+        - name: fnver
+          in: query
+          required: false
+          description: "视频流版本；必要性: 非必要；参考[fnver定义](../video/videostream_url.md#fnver视频流版本标识)"
+          schema:
+            type: integer
+        - name: fnval
+          in: query
+          required: false
+          description: "视频流类型；必要性: 非必要；参考[fnval定义](../video/videostream_url.md#fnval视频流格式标识)"
+          schema:
+            type: integer
+        - name: fourk
+          in: query
+          required: false
+          description: "是否允许4K视频；必要性: 非必要；默认为0; 画质最高1080P：0; 画质最高4K：1"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功 ; -400：请求错误; -404：无视频; -403：权限不足（未购买）"
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      accept_format:
+                        type: string
+                        description: 视频支持的分辨率的格式
+                      code:
+                        type: integer
+                        description: "0"
+                      durl:
+                        type: array
+                        description: 视频分段
+                        items:
+                          type: object
+                          properties:
+                            size:
+                              type: integer
+                              description: 视频大小；单位为Byte
+                            ahead:
+                              type: string
+                              description: 空；作用尚不明确
+                            length:
+                              type: integer
+                              description: 视频长度；单位为毫秒
+                            vhead:
+                              type: string
+                              description: 空；作用尚不明确
+                            backup_url:
+                              type: array
+                              description: 备用视频流
+                              items:
+                                type: object
+                                properties:
+                                  "0":
+                                    type: string
+                                    description: 备用视频流url；有效时间为120min
+                            url:
+                              type: string
+                              description: 视频流url；链接有效时间为120min
+                            order:
+                              type: integer
+                              description: 视频分段序号；某些视频会分为多个片段
+                            md5:
+                              type: string
+                      seek_param:
+                        type: string
+                        description: start
+                      no_rexcode:
+                        type: integer
+                        description: "0"
+                      format:
+                        type: string
+                        description: 视频格式
+                      fnval:
+                        type: integer
+                        description: "0"
+                      video_project:
+                        type: boolean
+                        description: "true"
+                      fnver:
+                        type: integer
+                        description: "0"
+                      message:
+                        type: string
+                        description: 空
+                      type:
+                        type: string
+                        description: 视频格式
+                      accept_quality:
+                        type: array
+                        description: 视频支持的分辨率列表
+                        items:
+                          type: object
+                      quality:
+                        type: integer
+                        description: "视频分辨率代码；**值含义见上表**"
+                      timelength:
+                        type: integer
+                        description: 视频长度；单位为毫秒; 不同分辨率可能有略微差异
+                      result:
+                        type: string
+                        description: "suee；**作用尚不明确**"
+                      seek_type:
+                        type: string
+                        description: "offset；**作用尚不明确**"
+                      has_paid:
+                        type: boolean
+                        description: "false；**作用尚不明确**"
+                      supportFormats:
+                        type: array
+                        description: 视频分辨率详细列表
+                        items:
+                          type: object
+                          properties:
+                            format:
+                              type: string
+                              description: 分辨率名称
+                            description:
+                              type: string
+                              description: 分辨率备注
+                            quality:
+                              type: integer
+                              description: 分辨率代码
+                      from:
+                        type: string
+                        description: "local；**作用尚不明确**"
+                      video_codecid:
+                        type: integer
+                        description: "？？？；**作用尚不明确**"
+                      accept_description:
+                        type: array
+                        description: 视频支持的分辨率列表
+                        items:
+                          type: string
+                      status:
+                        type: integer
+                        description: "0；**作用尚不明确**"
+              example:
+                code: 0
+                data:
+                  accept_description:
+                    - 高清 1080P60
+                    - 高清 720P60
+                    - 高清 1080P
+                  accept_format: "flv_p60,flv720_p60,flv,flv720,flv480,flv360"
+                  accept_quality:
+                    - 116
+                    - 74
+                    - 80
+                  code: 0
+                  durl:
+                    - ahead: ""
+                      backup_url:
+                        - "https://upos-sz-mirrorks3c.bilivideo.com/upgcxcode/93/59/132105993/132105993_da2-1-116.flv?e=ig8euxZM2rNcNbNghzTBhwdlhbNz7bUVhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&nbs=1&deadline=1591596728&gen=playurl&os=ks3cbv&oi=606633803&trid=76bea9a9e56f4cb89a9aff2f8213c9acu&platform=pc&upsig=b271bf493bff32ffe62969582c8d18b4&uparams=e,uipk,nbs,deadline,gen,os,oi,trid,platform&mid=0&orderid=1,2&logo=40000000"
+                      length: 2222204
+                      md5: ""
+                      order: 1
+                      size: 1105854161
+                      url: "https://upos-sz-mirrorks3.bilivideo.com/upgcxcode/93/59/132105993/132105993_da2-1-116.flv?e=ig8euxZM2rNcNbNghzTBhwdlhbNz7bUVhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&nbs=1&deadline=1591596728&gen=playurl&os=ks3bv&oi=606633803&trid=76bea9a9e56f4cb89a9aff2f8213c9acu&platform=pc&upsig=6a8ae3711bd0bb2a484ec2427d659b14&uparams=e,uipk,nbs,deadline,gen,os,oi,trid,platform&mid=0&orderid=0,2&logo=80000000"
+                      vhead: ""
+                  fnval: 0
+                  fnver: 0
+                  format: flv_p60
+                  from: local
+                  has_paid: false
+                  message: ""
+                  no_rexcode: 0
+                  quality: 116
+                  result: suee
+                  seek_param: start
+                  seek_type: offset
+                  status: 0
+                  supportFormats:
+                    - description: 高清 1080P60
+                      format: flv_p60
+                      quality: 116
+                    - description: 高清 720P60
+                      format: flv720_p60
+                      quality: 74
+                    - description: 高清 1080P
+                      format: flv
+                      quality: 80
+                  timelength: 2222204
+                  type: FLV
+                  video_codecid: 7
+                  video_project: true
+                message: success
+  "/pugv/view/web/ep/list":
+    get:
+      tags:
+        - cheese
+      summary: 获取课程分集列表
+      description: |-
+        来源文档: `docs/cheese/info.md`
+
+        认证方式：Cookie（SESSDATA）
+        鉴权方式：referer为 `.bilibili.com`域名下
+
+        Referer 说明: 鉴权方式：referer为 `.bilibili.com`域名下
+      operationId: cheese_get_pugv_view_web_ep_list
+      "x-bili-doc": docs/cheese/info.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: season_id
+          in: query
+          required: true
+          description: "课程ssid；必要性: 必要；**与番剧ssid不互通**"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要；默认为50"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -404：错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      items:
+                        type: array
+                        description: 课程分集列表
+                        items:
+                          type: object
+                          properties:
+                            aid:
+                              type: integer
+                              description: "课程分集avid；**与普通稿件avid部分不互通**"
+                            cid:
+                              type: integer
+                              description: "课程分集cid；**与普通视频cid部分不互通**"
+                            duration:
+                              type: integer
+                              description: 课程分集时间长度；单位为秒
+                            from:
+                              type: string
+                              description: pugv
+                            id:
+                              type: integer
+                              description: "课程分集epid；**与番剧epid不互通**"
+                            index:
+                              type: integer
+                              description: 课程分集数
+                            page:
+                              type: integer
+                              description: "1"
+                            play:
+                              type: integer
+                              description: 课程分集播放量
+                            release_date:
+                              type: integer
+                              description: 课程分集发布时间；时间戳
+                            status:
+                              type: integer
+                              description: 分集权限属性；1：可观看; 2：不可观看
+                            title:
+                              type: string
+                              description: 课程分集标题
+                            watched:
+                              type: boolean
+                              description: "是否观看该集；**需要登录（SESSDATA）且referer为https://www.bilibili.com**; false：未观看; true：已观看"
+                            watchedHistory:
+                              type: integer
+                              description: "该集观看历史；**需要登录（SESSDATA）且referer为https://www.bilibili.com**"
+                      page:
+                        type: object
+                        description: 列表分页信息
+                        properties:
+                          next:
+                            type: boolean
+                            description: 是否存在下一页；false：不存在下一页; true：存在下一页
+                          num:
+                            type: integer
+                            description: 当前页码
+                          size:
+                            type: integer
+                            description: 每页项数
+                          total:
+                            type: integer
+                            description: 总价项数
+              example:
+                code: 0
+                data:
+                  items:
+                    - aid: 76973173
+                      cid: 132105993
+                      duration: 2223
+                      from: pugv
+                      id: 790
+                      index: 1
+                      page: 1
+                      play: 2406951
+                      release_date: 1574762407
+                      status: 1
+                      title: 唐盾：一起从0基础学日语吧（含50音 词汇试听）
+                      watched: false
+                      watchedHistory: 0
+                    - aid: 77114885
+                      cid: 132110244
+                      duration: 3003
+                      from: pugv
+                      id: 795
+                      index: 2
+                      page: 1
+                      play: 49106
+                      release_date: 1574766759
+                      status: 2
+                      title: 50音あ行假名/音调/送气与不送气音
+                      watched: false
+                      watchedHistory: 0
+                    - aid: 77120689
+                      cid: 131913553
+                      duration: 3253
+                      from: pugv
+                      id: 797
+                      index: 3
+                      page: 1
+                      play: 49522
+                      release_date: 1574770029
+                      status: 2
+                      title: 50音图的か行、さ行、た行假名
+                      watched: false
+                      watchedHistory: 0
+                  page:
+                    next: true
+                    num: 1
+                    size: 5
+                    total: 66
+                message: success
+  "/pugv/view/web/season":
+    get:
+      tags:
+        - cheese
+      summary: 获取课程基本信息
+      description: |-
+        来源文档: `docs/cheese/info.md`
+
+        认证方式：Cookie（SESSDATA）
+        鉴权方式：referer为 `.bilibili.com`域名下
+
+        Referer 说明: 鉴权方式：referer为 `.bilibili.com`域名下
+      operationId: cheese_get_pugv_view_web_season
+      "x-bili-doc": docs/cheese/info.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: season_id
+          in: query
+          required: false
+          description: "课程ssid；必要性: 必要（可选）；season_id与ep_id任选其一; **与番剧ssid不互通**"
+          schema:
+            type: integer
+        - name: ep_id
+          in: query
+          required: false
+          description: "课程epid；必要性: 必要（可选）；season_id与ep_id任选其一; **与番剧epid不互通**"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -404：错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      brief:
+                        type: object
+                        description: 课程概述信息
+                        properties:
+                          content:
+                            type: string
+                            description: 空
+                          img:
+                            type: array
+                            description: 简介图片
+                            items:
+                              type: object
+                              properties:
+                                aspect_ratio:
+                                  type: integer
+                                  description: "？？？；**作用尚不明确**"
+                                url:
+                                  type: string
+                                  description: 简介图片url
+                          title:
+                            type: string
+                            description: 课程概述
+                          type:
+                            type: integer
+                            description: "2"
+                      coupon:
+                        type: object
+                        description: 优惠信息；若无优惠则无此项
+                        properties:
+                          amount:
+                            type: integer
+                            description: 折扣乘数
+                          expire_time:
+                            type: string
+                            description: "结束时间；YYYY-MM-DD HH:MM:SS"
+                          start_time:
+                            type: string
+                            description: "起始时间；YYYY-MM-DD HH:MM:SS"
+                          status:
+                            type: integer
+                            description: "？？？；**作用尚不明确**"
+                          title:
+                            type: string
+                            description: 优惠标题
+                          token:
+                            type: string
+                            description: 领取token
+                      cover:
+                        type: string
+                        description: 课程封面url
+                      episode_page:
+                        type: object
+                        description: 课程分集信息
+                        properties:
+                          next:
+                            type: boolean
+                            description: "false"
+                          num:
+                            type: integer
+                            description: "1"
+                          size:
+                            type: integer
+                            description: 总计集数
+                          total:
+                            type: integer
+                            description: 总计集数
+                      episode_sort:
+                        type: integer
+                        description: "1；**作用尚不明确**"
+                      episodes:
+                        type: array
+                        description: 课程分集列表
+                        items:
+                          type: object
+                          properties:
+                            aid:
+                              type: integer
+                              description: "课程分集avid；**与普通稿件avid部分不互通**"
+                            cid:
+                              type: integer
+                              description: "课程分集cid；**与普通视频cid部分不互通**"
+                            duration:
+                              type: integer
+                              description: 课程分集时间长度；单位为秒
+                            from:
+                              type: string
+                              description: pugv
+                            id:
+                              type: integer
+                              description: "课程分集epid；**与番剧epid不互通**"
+                            index:
+                              type: integer
+                              description: 课程分集数
+                            page:
+                              type: integer
+                              description: "1"
+                            play:
+                              type: integer
+                              description: 课程分集播放量
+                            release_date:
+                              type: integer
+                              description: 课程分集发布时间；时间戳
+                            status:
+                              type: integer
+                              description: 分集权限属性；1：可观看; 2：不可观看
+                            title:
+                              type: string
+                              description: 课程分集标题
+                            watched:
+                              type: boolean
+                              description: "是否观看该集；**需要登录（SESSDATA）且referer为https://www.bilibili.com**; false：未观看; true：已观看"
+                            watchedHistory:
+                              type: integer
+                              description: "该集观看历史；**需要登录（SESSDATA）且referer为https://www.bilibili.com**"
+                      faq:
+                        type: object
+                        description: 常见问题信息1；合并格式
+                        properties:
+                          content:
+                            type: string
+                            description: 常见问题信息
+                          link:
+                            type: string
+                            description: 常见问题页面url
+                          title:
+                            type: string
+                            description: 常见问题
+                      faq1:
+                        type: object
+                        description: 常见问题信息2；分离格式
+                        properties:
+                          items:
+                            type: array
+                            description: 常见问题列表
+                            items:
+                              type: object
+                              properties:
+                                answer:
+                                  type: string
+                                  description: 回答信息
+                                question:
+                                  type: string
+                                  description: 问题信息
+                          title:
+                            type: string
+                            description: 常见问题
+                      payment:
+                        type: object
+                        description: 付费信息
+                        properties:
+                          desc:
+                            type: string
+                            description: 付费价格说明
+                          discount_desc:
+                            type: string
+                            description: 折扣说明信息；若无优惠则无此项
+                          discount_prefix:
+                            type: string
+                            description: 折扣类型前缀；若无优惠则无此项
+                          pay_shade:
+                            type: string
+                            description: 观看所有视频付费说明
+                          price:
+                            type: integer
+                            description: 课程价格；单位为B币（折扣后价格）
+                          price_format:
+                            type: string
+                            description: 课程价格；单位为B币折扣后价格）
+                      purchase_note:
+                        type: object
+                        description: 购买须知信息
+                        properties:
+                          content:
+                            type: string
+                            description: 购买须知信息文字内容
+                          link:
+                            type: string
+                            description: 购买须知页面url
+                          title:
+                            type: string
+                            description: 购买须知
+                      purchase_protocol:
+                        type: object
+                        description: 付费内容协议信息
+                        properties:
+                          link:
+                            type: string
+                            description: 付费内容协议页面url
+                          title:
+                            type: string
+                            description: 付费内容协议
+                      release_bottom_info:
+                        type: string
+                        description: 底部更新状态文字
+                      release_info:
+                        type: string
+                        description: 更新状态文字+更新连载状态文字
+                      release_info2:
+                        type: string
+                        description: 更新连载状态文字
+                      release_status:
+                        type: string
+                        description: 更新状态文字
+                      season_id:
+                        type: integer
+                        description: "课程ssid；**与番剧ssid不互通**"
+                      share_url:
+                        type: string
+                        description: 页面url
+                      short_link:
+                        type: string
+                        description: bilibili uri链接
+                      stat:
+                        type: object
+                        description: 播放数信息
+                        properties:
+                          play:
+                            type: integer
+                            description: 播放量
+                          play_desc:
+                            type: string
+                            description: 播放量文字信息
+                      status:
+                        type: integer
+                        description: "10；**作用尚不明确**"
+                      subtitle:
+                        type: string
+                        description: 课程简介信息
+                      title:
+                        type: string
+                        description: 课程标题
+                      up_info:
+                        type: object
+                        description: UP主信息
+                        properties:
+                          avatar:
+                            type: string
+                            description: UP主头像url
+                          brief:
+                            type: string
+                            description: UP主备注；非个人签名
+                          follower:
+                            type: integer
+                            description: UP主粉丝数
+                          is_follow:
+                            type: integer
+                            description: "是否关注UP主；**需要登录（SESSDATA）且referer为https://www.bilibili.com**; 0：未关注; 1：已关注"
+                          link:
+                            type: string
+                            description: UP主空间url
+                          mid:
+                            type: integer
+                            description: UP主uid
+                          pendant:
+                            type: object
+                            description: "???；**作用尚不明确**"
+                            properties:
+                              image:
+                                type: string
+                                description: "空；**作用尚不明确**"
+                              name:
+                                type: string
+                                description: "空；**作用尚不明确**"
+                              follower:
+                                type: integer
+                                description: "0；**作用尚不明确**"
+                          uname:
+                            type: string
+                            description: UP主昵称
+                      user_status:
+                        type: object
+                        description: "用户状态信息；**需要登录（SESSDATA）且referer为https://www.bilibili.com**"
+                        properties:
+                          favored:
+                            type: integer
+                            description: 是否收藏；0：未收藏; 1：已收藏
+                          favored_count:
+                            type: integer
+                            description: "1；**作用尚不明确**"
+                          payed:
+                            type: integer
+                            description: 是否购买；0：未购买; 1：已购买
+                          progress:
+                            type: object
+                            description: 课程进度；未登录无此项
+                            properties:
+                              last_ep_id:
+                                type: integer
+                                description: 最后观看的epid
+                              last_ep_index:
+                                type: string
+                                description: 最后观看的标题
+                              last_time:
+                                type: integer
+                                description: 最后观看的时间进度；单位为秒
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

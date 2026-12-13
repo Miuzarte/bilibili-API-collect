@@ -1,0 +1,1909 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - vip"
+  version: 1.0.0
+  description: 大会员信息、大会员中心、签到与操作接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: vip
+    description: 大会员信息、大会员中心、签到与操作接口
+paths:
+  "/pgc/activity/score/task/sign":
+    post:
+      tags:
+        - vip
+      summary: 大积分签到
+      description: |-
+        来源文档: `docs/vip/clockin.md`
+
+        认证方式：Cookie (SESSDATA) / access_key
+        Cookie 鉴权方式下需要满足以下条件：
+
+        Referer 说明: - `Referer`在`*.bilibili.com`域名下
+      operationId: vip_post_pgc_activity_score_task_sign
+      "x-bili-doc": docs/vip/clockin.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP方式必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token (位于cookie)；必要性: 非必要"
+              required:
+                - access_key
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "响应码；0：成功; -101：账号未登录; -401：非法访问; -403：访问权限不足"
+                  message:
+                    type: string
+                    description: 错误信息
+              example:
+                code: 0
+                message: success
+  "/x/vip/experience/add":
+    post:
+      tags:
+        - vip
+      summary: 大会员每日经验
+      description: |-
+        来源文档: `docs/vip/action.md`
+
+        认证方式：Cookie (SESSDATA)
+      operationId: vip_post_x_vip_experience_add
+      "x-bili-doc": docs/vip/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                csrf:
+                  type: string
+                  description: "CSRF Token (位于cookie)；必要性: 必要"
+              required:
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf 校验失败; 69198：用户经验已经领取; 6034007：请求频繁,请稍后再试"
+                  message:
+                    type: string
+                    description: 错误信息；成功时为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      type:
+                        type: integer
+                        description: "0；**作用尚不明确**"
+                      is_grant:
+                        type: boolean
+                        description: 是否领取成功
+              example:
+                code: 0
+                data:
+                  is_grant: true
+                  type: 0
+                message: "0"
+                ttl: 1
+  "/x/vip/privilege/my":
+    get:
+      tags:
+        - vip
+      summary: 卡券状态查询
+      description: |-
+        来源文档: `docs/vip/info.md`
+
+        认证方式：Cookie (SESSDATA) / access_key
+      operationId: vip_get_x_vip_privilege_my
+      "x-bili-doc": docs/vip/info.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；-101：账号未登录; -400：请求错误; 0：成功"
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        description: 卡券信息列表
+                        items:
+                          type: object
+                          properties:
+                            type:
+                              type: integer
+                              description: 卡券类型；详见 list 数组表格中的 type 项
+                            state:
+                              type: integer
+                              description: 兑换状态；0：未兑换; 1：已兑换; 2：未完成（若需要完成）
+                            expire_time:
+                              type: integer
+                              description: 本轮卡券过期时间戳；当月月底/当日24点
+                            vip_type:
+                              type: integer
+                              description: 当前用户的大会员状态；2：年度大会员
+                            next_receive_days:
+                              type: integer
+                              description: 距下一轮兑换剩余天数；无权限时，每月任务固定为 0，每日固定为 1
+                            period_end_unix:
+                              type: integer
+                              description: 下一轮兑换开始时间戳；秒级时间戳
+                            app_describe:
+                              type: string
+                            coupon_code:
+                              type: string
+                            exp_params:
+                              type: object
+                              properties:
+                                exp_group_tag:
+                                  type: string
+                                hit_value:
+                                  type: integer
+                            extra_params:
+                              type: string
+                              nullable: true
+                            is_count:
+                              type: boolean
+                            name:
+                              type: string
+                            recive_state:
+                              type: integer
+                            salary_type:
+                              type: integer
+                      is_short_vip:
+                        type: boolean
+                        description: "(?)"
+                      is_freight_open:
+                        type: boolean
+                        description: "(?)"
+                      level:
+                        type: integer
+                        description: 当前等级
+                      cur_exp:
+                        type: integer
+                        description: 当前拥有经验值
+                      next_exp:
+                        type: integer
+                        description: "升级所需经验值；满级时为 -1"
+                      is_vip:
+                        type: boolean
+                        description: 是否为大会员
+                      is_senior_member:
+                        type: integer
+                        description: 是否为硬核会员
+                      format060102:
+                        type: integer
+                        description: "(?)；格式为YYMMDD，意义不明"
+                      is_overdue_vip:
+                        type: boolean
+                        description: 大会员是否过期
+                      vip_status:
+                        type: integer
+                        description: 会员状态；0：无; 1：有
+                      vip_type:
+                        type: integer
+                        description: 会员类型；0：无; 1：月大会员; 2：年度及以上大会员
+                      keeptime_end:
+                        type: integer
+                        description: 大会员当前阶段过期时间；秒级时间戳
+                      vip_due_date:
+                        type: integer
+                        description: 大会员过期时间；秒级时间戳
+                      vip_is_annual:
+                        type: boolean
+                        description: 是否为年度及以上大会员
+                      vip_is_month:
+                        type: boolean
+                        description: 是否为月大会员
+                      vip_is_new_user:
+                        type: boolean
+                        description: 是否为大会员新用户
+                      bind_phone:
+                        type: string
+                        description: 绑定的手机号；星号隐藏部分信息
+                      taobao_account:
+                        type: object
+                        nullable: true
+                        description: 绑定的淘宝账号
+              example:
+                code: 0
+                data:
+                  bind_phone: "138****0000"
+                  cur_exp: 34424
+                  format060102: 250418
+                  is_freight_open: true
+                  is_overdue_vip: false
+                  is_senior_member: 1
+                  is_short_vip: false
+                  is_vip: true
+                  keeptime_end: 1747584000
+                  level: 6
+                  list:
+                    - app_describe: ""
+                      coupon_code: ""
+                      exp_params:
+                        exp_group_tag: "59534,45476"
+                        hit_value: 2
+                      expire_time: 0
+                      extra_params: null
+                      is_count: true
+                      name: ""
+                      next_receive_days: 29
+                      period_end_unix: 1747584000
+                      recive_state: 1
+                      salary_type: 0
+                      state: 0
+                      type: 1
+                      vip_type: 2
+                    - app_describe: ""
+                      coupon_code: ""
+                      exp_params:
+                        exp_group_tag: ""
+                        hit_value: 0
+                      expire_time: 0
+                      extra_params: null
+                      is_count: true
+                      name: ""
+                      next_receive_days: 29
+                      period_end_unix: 1747584000
+                      recive_state: 1
+                      salary_type: 0
+                      state: 0
+                      type: 2
+                      vip_type: 2
+                    - app_describe: ""
+                      coupon_code: ""
+                      exp_params:
+                        exp_group_tag: ""
+                        hit_value: 0
+                      expire_time: 0
+                      extra_params: null
+                      is_count: true
+                      name: ""
+                      next_receive_days: 29
+                      period_end_unix: 1747584000
+                      recive_state: 1
+                      salary_type: 0
+                      state: 0
+                      type: 3
+                      vip_type: 2
+                  next_exp: -1
+                  taobao_account: null
+                  vip_due_date: 1832083200
+                  vip_is_annual: true
+                  vip_is_month: false
+                  vip_is_new_user: false
+                  vip_status: 1
+                  vip_type: 2
+                message: "0"
+                ttl: 1
+  "/x/vip/privilege/receive":
+    post:
+      tags:
+        - vip
+      summary: 兑换卡券
+      description: |-
+        来源文档: `docs/vip/action.md`
+
+        认证方式：Cookie (SESSDATA)
+      operationId: vip_post_x_vip_privilege_receive
+      "x-bili-doc": docs/vip/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                type:
+                  type: integer
+                  description: "兑换类型；必要性: 必要；1：B币券; 2：会员购优惠券; 3：漫画福利券; 4：会员购包邮券; 5：漫画商城优惠券; 6：装扮体验卡; 7：课堂优惠券"
+                csrf:
+                  type: string
+                  description: "CSRF Token (位于cookie)；必要性: 必要"
+              required:
+                - type
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf 校验失败; -400：请求错误; 69800：网络繁忙 请稍后再试; 69801：你已领取过该权益"
+                  message:
+                    type: string
+                    description: 错误信息；成功时为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/vip/web/vip_center/combine":
+    get:
+      tags:
+        - vip
+      summary: 大会员中心信息
+      description: |-
+        来源文档: `docs/vip/center.md`
+
+        认证方式：Cookie (SESSDATA) / access_key
+      operationId: vip_get_x_vip_web_vip_center_combine
+      "x-bili-doc": docs/vip/center.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+        - name: platform
+          in: query
+          required: false
+          description: "平台表示；必要性: 非必要；web端：web; 安卓APP：android"
+          schema:
+            type: string
+        - name: mobi_app
+          in: query
+          required: false
+          description: "APP 名称；必要性: 非必要；安卓APP：android"
+          schema:
+            type: string
+        - name: build
+          in: query
+          required: false
+          description: "构建 id；必要性: 非必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "响应码；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: "0"
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      user:
+                        type: object
+                        description: 用户信息
+                        properties:
+                          account:
+                            type: object
+                            description: 账号基本信息
+                            properties:
+                              mid:
+                                type: integer
+                                description: 用户 mid
+                              name:
+                                type: string
+                                description: 昵称
+                              sex:
+                                type: string
+                                description: 性别；男 / 女 / 保密
+                              face:
+                                type: string
+                                description: 头像 url
+                              sign:
+                                type: string
+                                description: 签名
+                              rank:
+                                type: integer
+                                description: 等级
+                              birthday:
+                                type: integer
+                                description: 生日；秒时间戳
+                              is_fake_account:
+                                type: integer
+                                description: "(?)"
+                              is_deleted:
+                                type: integer
+                                description: 是否注销；0：正常; 1：注销
+                              in_reg_audit:
+                                type: integer
+                                description: 是否注册审核；0：正常; 1：审核
+                              is_senior_member:
+                                type: integer
+                                description: 是否转正；0：未转正; 1：正式会员
+                          vip:
+                            type: object
+                            description: 账号会员信息
+                            properties:
+                              mid:
+                                type: integer
+                                description: 用户 mid
+                              vip_type:
+                                type: integer
+                                description: 会员类型；0：无; 1：月大会员; 2：年度及以上大会员
+                              vip_status:
+                                type: integer
+                                description: 会员状态；0：无; 1：有
+                              vip_due_date:
+                                type: integer
+                                description: 会员过期时间；毫秒时间戳
+                              vip_pay_type:
+                                type: integer
+                                description: 支付类型；0：未支付（常见于官方账号）; 1：已支付（以正常渠道获取的大会员均为此值）
+                              theme_type:
+                                type: integer
+                                description: "(?)"
+                              label:
+                                type: object
+                                description: 会员标签
+                                properties:
+                                  text:
+                                    type: string
+                                    description: 会员类型文案；大会员 年度大会员 十年大会员 百年大会员 最强绿鲤鱼
+                                  label_theme:
+                                    type: string
+                                    description: 会员标签；vip：大会员; annual_vip：年度大会员; ten_annual_vip：十年大会员; hundred_annual_vip：百年大会员; fools_day_hundred_annual_vip：最强绿鲤鱼
+                                  text_color:
+                                    type: string
+                                    description: 会员标签文本颜色
+                                  bg_style:
+                                    type: integer
+                                    description: "1"
+                                  bg_color:
+                                    type: string
+                                    description: "会员标签背景颜色；颜色码，一般为#FB7299，曾用于愚人节改变大会员配色"
+                                  border_color:
+                                    type: string
+                                    description: 会员标签边框颜色；未使用
+                                  use_img_label:
+                                    type: boolean
+                                    description: "true"
+                                  img_label_uri_hans:
+                                    type: string
+                                    description: 空
+                                  img_label_uri_hant:
+                                    type: string
+                                    description: 空
+                                  img_label_uri_hans_static:
+                                    type: string
+                                    description: 大会员牌子图片；简体版
+                                  img_label_uri_hant_static:
+                                    type: string
+                                    description: 大会员牌子图片；繁体版
+                              avatar_subscript:
+                                type: integer
+                                description: 是否显示会员图标；0：不显示; 1：显示
+                              nickname_color:
+                                type: string
+                                description: "会员昵称颜色；颜色码，一般为#FB7299，曾用于愚人节改变大会员配色"
+                              is_new_user:
+                                type: boolean
+                                description: "(?)"
+                              tip_material:
+                                type: string
+                                nullable: true
+                                description: "(?)"
+                              avatar_subscript_url:
+                                type: string
+                          tv:
+                            type: object
+                            description: 电视会员信息
+                            properties:
+                              type:
+                                type: integer
+                                description: 电视大会员类型；0：无; 1：月大会员; 2：年度及以上大会员
+                              vip_pay_type:
+                                type: integer
+                                description: 电视大支付类型；0：未支付（常见于官方账号）; 1：已支付（以正常渠道获取的大会员均为此值）
+                              status:
+                                type: integer
+                                description: 电视大会员状态；0：无; 1：有
+                              due_date:
+                                type: integer
+                                description: 电视大会员过期时间；毫秒时间戳
+                          background_image_small:
+                            type: string
+                            description: 空
+                          background_image_big:
+                            type: string
+                            description: 空
+                          panel_title:
+                            type: string
+                            description: 用户昵称
+                          avatar_pendant:
+                            type: object
+                            description: 用户头像框信息
+                            properties:
+                              image:
+                                type: string
+                                description: 头像框 url
+                              image_enhance:
+                                type: string
+                                description: 头像框 url；动态图
+                              image_enhance_frame:
+                                type: string
+                                description: 动态头像框帧波普版 url
+                          vip_overdue_explain:
+                            type: string
+                            description: 大会员提示文案；有效期 / 到期
+                          tv_overdue_explain:
+                            type: string
+                            description: 电视大会员提示文案；有效期 / 到期
+                          account_exception_text:
+                            type: string
+                            description: 空
+                          is_auto_renew:
+                            type: boolean
+                            description: 是否自动续费；true：是; false：否
+                          is_tv_auto_renew:
+                            type: boolean
+                            description: 是否自动续费电视大会员；true：是; false：否
+                          surplus_seconds:
+                            type: integer
+                            description: 大会员到期剩余时间；单位为秒
+                          vip_keep_time:
+                            type: integer
+                            description: 持续开通大会员时间；单位为秒
+                          renew:
+                            type: object
+                            description: "(?)"
+                            properties:
+                              text:
+                                type: string
+                                description: "(?)"
+                              link:
+                                type: string
+                                description: "(?)"
+                          notice:
+                            type: object
+                            description: "(?)"
+                            properties:
+                              text:
+                                type: string
+                                description: "(?)"
+                              tv_text:
+                                type: string
+                                description: "(?)"
+                              type:
+                                type: integer
+                                description: "(?)"
+                              can_close:
+                                type: boolean
+                                description: "(?)"
+                              surplus_seconds:
+                                type: integer
+                                description: "(?)"
+                              tv_surplus_seconds:
+                                type: integer
+                                description: "(?)"
+                          panel_sub_title:
+                            type: string
+                      wallet:
+                        type: object
+                        description: 钱包信息
+                        properties:
+                          coupon:
+                            type: integer
+                            description: 当前 B 币券
+                          point:
+                            type: integer
+                            description: "(?)"
+                          privilege_received:
+                            type: boolean
+                            description: "(?)"
+                      union_vip:
+                        type: array
+                        nullable: true
+                        description: 联合会员信息列表
+                        items:
+                          type: object
+                          properties:
+                            image_2x:
+                              type: string
+                              description: 联合会员图片小 url
+                            image_3x:
+                              type: string
+                              description: 联合会员图片大 url
+                            title:
+                              type: string
+                              description: 联合会员名称
+                            link:
+                              type: string
+                              description: 联合会员开通页 url
+                            sort:
+                              type: integer
+                              description: 排列顺序
+                      other_open_info:
+                        type: array
+                        nullable: true
+                        description: 其他开通方式信息列表
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 特权父类 id
+                            name:
+                              type: string
+                              description: 类型名称
+                            child_privileges:
+                              type: array
+                              description: 特权子类列表
+                              items:
+                                type: object
+                                properties:
+                                  first_id:
+                                    type: integer
+                                    description: 特权父类 id
+                                  report_id:
+                                    type: string
+                                    description: 上报 id；该特权的代号？
+                                  name:
+                                    type: string
+                                    description: 特权名称
+                                  desc:
+                                    type: string
+                                    description: 特权简介文案
+                                  explain:
+                                    type: string
+                                    description: 特权介绍正文
+                                  icon_url:
+                                    type: string
+                                    description: 特权图标 url
+                                  icon_gray_url:
+                                    type: string
+                                    description: 特权图标灰色主题 url；某些项目无此字段
+                                  background_image_url:
+                                    type: string
+                                    description: 背景图片 url
+                                  link:
+                                    type: string
+                                    description: 特权介绍页 url
+                                  image_url:
+                                    type: string
+                                    description: 特权示例图 url
+                                  type:
+                                    type: integer
+                                    description: 类型？；目前为0
+                                  hot_type:
+                                    type: integer
+                                    description: 是否热门特权；0：普通特权; 1：热门特权
+                                  new_type:
+                                    type: integer
+                                    description: 是否新特权；0：普通特权; 1：新特权
+                                  id:
+                                    type: integer
+                                    description: 特权子类 id
+                      privileges:
+                        type: array
+                        description: 会员特权信息列表
+                        items:
+                          type: object
+                          properties:
+                            child_privileges:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  background_image_url:
+                                    type: string
+                                    nullable: true
+                                  desc:
+                                    type: string
+                                    nullable: true
+                                  explain:
+                                    type: string
+                                    nullable: true
+                                  first_id:
+                                    type: string
+                                    nullable: true
+                                  hot_type:
+                                    type: string
+                                    nullable: true
+                                  icon_gray_url:
+                                    type: string
+                                    nullable: true
+                                  icon_url:
+                                    type: string
+                                    nullable: true
+                                  id:
+                                    type: string
+                                    nullable: true
+                                  image_url:
+                                    type: string
+                                    nullable: true
+                                  link:
+                                    type: string
+                                    nullable: true
+                                  name:
+                                    type: string
+                                    nullable: true
+                                  new_type:
+                                    type: string
+                                    nullable: true
+                                  report_id:
+                                    type: string
+                                    nullable: true
+                                  type:
+                                    type: string
+                                    nullable: true
+                            id:
+                              type: integer
+                            name:
+                              type: string
+                      banners:
+                        type: array
+                        description: banner 卡片列表；web 端为空
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: banner 卡片 id
+                            index:
+                              type: integer
+                              description: banner 卡片排序
+                            image:
+                              type: string
+                              description: banner 卡片图片 url
+                            title:
+                              type: string
+                              description: banner 卡片标题
+                            uri:
+                              type: string
+                              description: banner 卡片跳转页 url
+                            track_params:
+                              type: object
+                              description: 上报参数
+                      welfare:
+                        type: object
+                        description: 福利信息
+                        properties:
+                          count:
+                            type: integer
+                            description: 福利数
+                          list:
+                            type: array
+                            description: 福利项目列表
+                            items:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                  description: 个性装扮 id
+                                name:
+                                  type: string
+                                  description: 个性装扮名称
+                                image:
+                                  type: string
+                                  description: 个性装扮图标 url
+                                jump_url:
+                                  type: string
+                                  description: 个性装扮页面 url
+                                backdrop_uri:
+                                  type: string
+                                homepage_uri:
+                                  type: string
+                                rank:
+                                  type: integer
+                                receive_uri:
+                                  type: string
+                                tid:
+                                  type: integer
+                      recommend_pendants:
+                        type: object
+                        description: 推荐头像框信息
+                        properties:
+                          jump_url:
+                            type: string
+                            description: 头像框商城页面跳转 url
+                          list:
+                            type: array
+                            description: 推荐头像框列表
+                            items:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                  description: 个性装扮 id
+                                name:
+                                  type: string
+                                  description: 个性装扮名称
+                                image:
+                                  type: string
+                                  description: 个性装扮图标 url
+                                jump_url:
+                                  type: string
+                                  description: 个性装扮页面 url
+                      recommend_cards:
+                        type: object
+                        description: 推荐装扮信息
+                        properties:
+                          jump_url:
+                            type: string
+                            description: 推荐个性装扮商城页面跳转 url
+                          list:
+                            type: array
+                            description: 推荐个性装扮列表
+                            items:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                  description: 个性装扮 id
+                                name:
+                                  type: string
+                                  description: 个性装扮名称
+                                image:
+                                  type: string
+                                  description: 个性装扮图标 url
+                                jump_url:
+                                  type: string
+                                  description: 个性装扮页面 url
+                      sort:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            key:
+                              type: string
+                              description: 扩展 row 字段名
+                            sort:
+                              type: integer
+                              description: 排列顺序
+                      in_review:
+                        type: boolean
+                      big_point:
+                        type: object
+                        description: "大积分信息；详细 API 参考[大积分中心信息](#大积分中心信息)"
+                        properties:
+                          point_info:
+                            type: object
+                            description: 点数信息
+                            properties:
+                              point:
+                                type: integer
+                                description: 当前拥有大积分数量
+                              expire_point:
+                                type: integer
+                                description: 失效积分？；目前为0
+                              expire_time:
+                                type: integer
+                                description: 失效时间？；目前为0
+                              expire_days:
+                                type: integer
+                                description: 失效天数？；目前为0
+                          sign_info:
+                            type: object
+                            description: 签到信息
+                            properties:
+                              sign_remind:
+                                type: boolean
+                                description: "(?)"
+                              benefit:
+                                type: integer
+                                description: 签到收益；单位为积分
+                              bonus_benefit:
+                                type: integer
+                                description: "(?)"
+                              normal_remind:
+                                type: boolean
+                                description: "(?)"
+                              muggle_task:
+                                type: boolean
+                                description: "(?)"
+                          sku_info:
+                            type: object
+                            description: 大积分商品预览
+                            properties:
+                              skus:
+                                type: array
+                                description: 套了个娃
+                                items:
+                                  type: object
+                                  properties:
+                                    base:
+                                      type: string
+                                      nullable: true
+                          tips:
+                            type: boolean
+                          point_switch_off:
+                            type: object
+                      hot_list:
+                        type: object
+                        description: 热门榜单类型信息
+                        properties:
+                          taps:
+                            type: array
+                            description: 套了个娃
+                            items:
+                              type: object
+                              properties:
+                                oid:
+                                  type: string
+                                  description: 分类数据；类似 JSON
+                                rank_id:
+                                  type: integer
+                                  description: 分类 id
+                                rank_title:
+                                  type: string
+                                  description: 分类名称
+              example:
+                code: 0
+                data:
+                  banners: []
+                  big_point:
+                    point_info:
+                      expire_days: 0
+                      expire_point: 0
+                      expire_time: 0
+                      point: 210
+                    point_switch_off: false
+                    sign_info:
+                      benefit: 5
+                      bonus_benefit: 0
+                      muggle_task: true
+                      normal_remind: true
+                      sign_remind: false
+                    sku_info:
+                      skus:
+                        - base:
+                            end_time: 1672502399
+                            exchange_limit_num: 3
+                            exchange_limit_type: 3
+                            inventory:
+                              available_num: 1000000
+                              surplus_num: 292552
+                              used_num: 707448
+                            picture: "https://i0.hdslb.com/bfs/activity-plat/static/20220809/b88c479976ac33162f658d12959a2111/UMsNkcRz1z.png"
+                            price:
+                              origin: 240
+                              promotion:
+                                discount: null
+                                label: null
+                                price: null
+                                type: null
+                            rotation_pictures:
+                              - "https://i0.hdslb.com/bfs/activity-plat/static/20220809/b88c479976ac33162f658d12959a2111/UMsNkcRz1z.png"
+                            start_time: 1658224800
+                            state: 2
+                            title: 大会员1天卡
+                            token: "610208400319545734"
+                            user_type: 2
+                        - base:
+                            end_time: 1672502399
+                            exchange_limit_num: 1
+                            exchange_limit_type: 4
+                            inventory:
+                              available_num: 9734
+                              surplus_num: 4939
+                              used_num: 4795
+                            picture: "https://i0.hdslb.com/bfs/activity-plat/static/20221009/b88c479976ac33162f658d12959a2111/wRI6e4GWZ4.jpg"
+                            price:
+                              origin: 500
+                              promotion:
+                                discount: null
+                                label: null
+                                price: null
+                                type: null
+                            rotation_pictures:
+                              - "https://i0.hdslb.com/bfs/activity-plat/static/20221009/b88c479976ac33162f658d12959a2111/wRI6e4GWZ4.jpg"
+                            start_time: 1664193600
+                            state: 2
+                            title: "克鲁苏手办-会员购7.2折券"
+                            token: "650284831896337625"
+                            user_type: 2
+                        - base:
+                            end_time: 1672502399
+                            exchange_limit_num: 10
+                            exchange_limit_type: 2
+                            inventory:
+                              available_num: 50000
+                              surplus_num: 35935
+                              used_num: 14065
+                            picture: "https://i0.hdslb.com/bfs/activity-plat/static/20220930/b88c479976ac33162f658d12959a2111/d5McccHzaX.jpg"
+                            price:
+                              origin: 500
+                              promotion:
+                                discount: null
+                                label: null
+                                price: null
+                                type: null
+                            rotation_pictures:
+                              - "https://i0.hdslb.com/bfs/activity-plat/static/20220930/b88c479976ac33162f658d12959a2111/d5McccHzaX.jpg"
+                            start_time: 1664522420
+                            state: 2
+                            title: 个性装扮8折券
+                            token: "652569526596107481"
+                            user_type: 2
+                    tips:
+                      - content: 今天的任务还没有做完哦
+                  hot_list:
+                    taps:
+                      - oid: "{season_type:1}"
+                        rank_id: 118
+                        rank_title: 番剧
+                      - oid: "{season_type:2,style_id:0,day:3,rank_type:0}"
+                        rank_id: 174
+                        rank_title: 电影
+                      - oid: "{season_type:4}"
+                        rank_id: 119
+                        rank_title: 国创
+                  in_review: false
+                  other_open_info: null
+                  privileges:
+                    - child_privileges:
+                        - background_image_url: http://i0.hdslb.com/bfs/vip/b8ea804c872fb2b096715f52b87deb0e6cdfd476.png
+                          desc: 会员用户免费看
+                          explain: 需要付费才能观看的影视内容，大会员可以免费观看（播放页面提示“大会员半价”的除外，部分视频仅限在中国大陆观看）。
+                          first_id: 1
+                          hot_type: 1
+                          icon_gray_url: ""
+                          icon_url: http://i0.hdslb.com/bfs/vip/cca929463895f8d2a5d65d41e0f69a608b711539.png
+                          id: 1
+                          image_url: http://i0.hdslb.com/bfs/vip/22c3735f9db313b7be35d87c1b5dd6da81cea48e.jpg
+                          link: "https://big.bilibili.com/mobile/rights?type=free"
+                          name: 免费看
+                          new_type: 0
+                          report_id: freewatch
+                          type: 0
+                        - background_image_url: http://i0.hdslb.com/bfs/vip/20b40771e4bf180a606ddc021dfdfe6a7e56b713.png
+                          desc: 会员用户可以快人一步抢先观看
+                          explain: 连载内容中需要付费抢先看的内容，大会员可以直接观看，不限次数。（部分视频仅限在中国大陆观看）
+                          first_id: 1
+                          hot_type: 0
+                          icon_gray_url: ""
+                          icon_url: http://i0.hdslb.com/bfs/vip/2dac1a2c649407dc8ce5f899f244d3aed557c458.png
+                          id: 2
+                          image_url: http://i0.hdslb.com/bfs/vip/21c0f30302944b694a12f12cbf4ee02733e1e580.png
+                          link: "https://big.bilibili.com/mobile/rights?type=early"
+                          name: 抢先看
+                          new_type: 0
+                          report_id: firstwatch
+                          type: 0
+                        - background_image_url: http://i0.hdslb.com/bfs/vip/3a613880463e01c8f9496f3b571e198a111191e5.png
+                          desc: 付费内容半价即享
+                          explain: 部分付费点播内容，大会员可享受半价购买。购买成功后，48小时内不限次数观看该影片（部分内容仅限在中国大陆观看）。
+                          first_id: 1
+                          hot_type: 1
+                          icon_gray_url: ""
+                          icon_url: http://i0.hdslb.com/bfs/vip/f42c20d25e10700a2bc5e7257abb7fec91634822.png
+                          id: 55
+                          image_url: http://i0.hdslb.com/bfs/vip/07f8b89c6d044723ece8a42f558d1e84041ff991.png
+                          link: ""
+                          name: 半价点播
+                          new_type: 0
+                          report_id: halfprice
+                          type: 0
+                      id: 1
+                      name: 内容特权
+                    - child_privileges:
+                        - background_image_url: http://i0.hdslb.com/bfs/vip/8775308a302014e3bfbfa0dfc69faa2e8faeaa3a.png
+                          desc: 动态卡片装扮
+                          explain: "大会员可以免费使用大会员专属动态卡片装扮，用于装扮自己的动态卡片，彰显不一样的自己！\r\n有效期内随意装扮，有效期结束后动态卡片装扮自动卸下~（当前仅限客户端）"
+                          first_id: 4
+                          hot_type: 0
+                          icon_gray_url: ""
+                          icon_url: http://i0.hdslb.com/bfs/vip/fb9169586bb73dda319d6379440284361f46ff18.png
+                          id: 46
+                          image_url: http://i0.hdslb.com/bfs/vip/21880645864fbdace3d4d0b52eb895551ecd536d.png
+                          link: ""
+                          name: 动态卡片装扮
+                          new_type: 0
+                          report_id: card
+                          type: 0
+                        - background_image_url: http://i0.hdslb.com/bfs/vip/ae16ed0dcf8246a28e45403243bc65eea0e7b4c7.png
+                          desc: 专属挂件免费换
+                          explain: "大会员可免费领取专属挂件，用于装扮自己的头像，展示在评论区、个人空间等等位置。有钱也买不到哦！\r\n有效期内可以随便领，有效期结束后挂件自动卸下~"
+                          first_id: 4
+                          hot_type: 0
+                          icon_gray_url: ""
+                          icon_url: http://i0.hdslb.com/bfs/vip/4198eee83d94539be16f60daac277bce5f8f01dc.png
+                          id: 23
+                          image_url: http://i0.hdslb.com/bfs/vip/1e6799197b0749c263dd8a28067c0e2b6327cab5.png
+                          link: "https://big.bilibili.com/mobile/rights?type=pendant"
+                          name: 专属挂件
+                          new_type: 0
+                          report_id: pendant
+                          type: 0
+                        - background_image_url: http://i0.hdslb.com/bfs/vip/f882182fcbca520194d9047ca4903dc2c1e42372.png
+                          desc: 评论有表情
+                          explain: 会员可在评论中发送图片表情，表情多多，表情包常常更新哦。
+                          first_id: 4
+                          hot_type: 1
+                          icon_gray_url: ""
+                          icon_url: http://i0.hdslb.com/bfs/vip/2080c73b6fa52351111b2830bc50a2a417b55216.png
+                          id: 22
+                          image_url: http://i0.hdslb.com/bfs/vip/bbb74fa3264ef9cc0ae1de15e4989b9473a0d6d3.png
+                          link: "https://big.bilibili.com/mobile/rights?type=emoji"
+                          name: 评论表情
+                          new_type: 0
+                          report_id: emoticon
+                          type: 0
+                      id: 4
+                      name: 装扮特权
+                    - child_privileges:
+                        - background_image_url: http://i0.hdslb.com/bfs/vip/fa946f3c4011c28fe780d0cdd4da279fb996903f.png
+                          desc: 尊享闪亮粉色昵称
+                          explain: 年度大会员的昵称将以粉色高亮显示。
+                          first_id: 2
+                          hot_type: 0
+                          icon_gray_url: http://i0.hdslb.com/bfs/vip/b67288e008a9fdfec0b13a27a527bb8db701c0d4.png
+                          icon_url: http://i0.hdslb.com/bfs/vip/f50ed845a94ac63adaa28f47716965269f9a9bdc.png
+                          id: 18
+                          image_url: http://i0.hdslb.com/bfs/vip/b609d85d3e30450586653b245ac9772740ec184c.png
+                          link: "https://big.bilibili.com/mobile/rights?type=pink"
+                          name: 粉色昵称
+                          new_type: 0
+                          report_id: nickname
+                          type: 1
+                        - background_image_url: http://i0.hdslb.com/bfs/vip/ba0c9df7c41d6c23c3c2470b5dbbbd5cf4d3d9c2.png
+                          desc: 每月赠送漫画阅读券
+                          explain: "开通时长大于等于31天的大会员，会员有效期内，在哔哩哔哩APP“我的”-“卡券包”，及哔哩哔哩漫画APP“我的”-“卡券包”-“大会员特权”，每31天可领取5张漫读券；开通时长大于等于31天的年度大会员，会员有效期内，每31天可领取10张漫读券（可在“哔哩哔哩漫画app”中用于观看付费漫画）；\r\n该特权自开通起每31天可领取一次，当期内未领取则视为作废；\r\n漫读券使用有效期至领取后30天，具体有效期及适用范围详见券面说明；\r\n领取的漫读券可在哔哩哔哩APP“我的”-“卡券包”，及哔哩哔哩漫画APP“我的”-“卡券包”中查看；该大会员特权需将漫画APP升级至3.9版本及以上领取和使用；\r\n该特权有效期至2022年12月31日。"
+                          first_id: 2
+                          hot_type: 0
+                          icon_gray_url: ""
+                          icon_url: http://i0.hdslb.com/bfs/vip/eeabde9fc3b0891558af31c65e23913894324c6f.png
+                          id: 47
+                          image_url: http://i0.hdslb.com/bfs/vip/8a0d392d0d509c4bdff76aa98ccc007cd22b65a9.png
+                          link: ""
+                          name: 漫读券
+                          new_type: 0
+                          report_id: comic
+                          type: 0
+                        - background_image_url: http://i0.hdslb.com/bfs/vip/013b5c7b3ba45c7a0f4b7a4967cf55aca3c92e40.png
+                          desc: 游戏福利礼包
+                          explain: "年度大会员可以在游戏礼包中心领取不同游戏的多款超值礼包，礼包数量和内容常常更新。\r\n\r\n具体使用方法请参照各个礼包的使用详情。"
+                          first_id: 2
+                          hot_type: 0
+                          icon_gray_url: http://i0.hdslb.com/bfs/vip/c1c810d0ad13b325da6f3dbde1adb5f351adc55c.png
+                          icon_url: http://i0.hdslb.com/bfs/vip/77cbead3c0361dc9bb5638a901b89edec5820d0c.png
+                          id: 21
+                          image_url: http://i0.hdslb.com/bfs/vip/80a5e1a19192ae65f2c267f1a672c3aaeb582447.png
+                          link: "https://big.bilibili.com/mobile/rights?type=game"
+                          name: 游戏礼包
+                          new_type: 0
+                          report_id: giftbag
+                          type: 1
+                      id: 2
+                      name: 身份特权
+                  recommend_cards:
+                    jump_url: "https://www.bilibili.com/h5/mall/card/detail?navhide=1&tab_id=5"
+                    list:
+                      - id: 18
+                        image: http://i0.hdslb.com/bfs/vip/ffa3e8c1cf92eb0c01db61abe5741419e9302a70.png
+                        jump_url: "https://www.bilibili.com/h5/mall/preview/feed/18?navhide=1"
+                        name: 阿维
+                      - id: 27
+                        image: http://i0.hdslb.com/bfs/vip/0f733cdfd9cbe4746fb6bc76bcb1a720efdecfc6.png
+                        jump_url: "https://www.bilibili.com/h5/mall/preview/feed/27?navhide=1"
+                        name: 尤里乌斯
+                  recommend_pendants:
+                    jump_url: "https://www.bilibili.com/h5/mall/pendant/home?navhide=1&tab_id=22"
+                    list:
+                      - id: 1758
+                        image: http://i0.hdslb.com/bfs/garb/item/025d07fa04d38236bc2258be2faf2867e2c48fe1.png
+                        jump_url: "https://www.bilibili.com/h5/mall/preview/pendant/1758?navhide=1"
+                        name: 至尊戒
+                      - id: 1759
+                        image: http://i0.hdslb.com/bfs/garb/item/2db4ebcb23656f3a6f68bd3306805cc24a9e1144.png
+                        jump_url: "https://www.bilibili.com/h5/mall/preview/pendant/1759?navhide=1"
+                        name: 精灵王
+                      - id: 1293
+                        image: http://i0.hdslb.com/bfs/face/2508daec59b2aaada2784f26f9c1c28069f28e43.png
+                        jump_url: "https://www.bilibili.com/h5/mall/preview/pendant/1293?navhide=1"
+                        name: 碧蓝航线
+                  sort:
+                    - key: union_vip
+                      sort: 1
+                    - key: other_open_info
+                      sort: 2
+                  union_vip: null
+                  user:
+                    account:
+                      birthday: 1015257600
+                      face: https://i0.hdslb.com/bfs/face/aebb2639a0d47f2ce1fec0631f412eaf53d4a0be.jpg
+                      in_reg_audit: 0
+                      is_deleted: 0
+                      is_fake_account: 0
+                      is_senior_member: 1
+                      mid: 293793435
+                      name: 社会易姐QwQ
+                      rank: 10000
+                      sex: 男
+                      sign: "BAC项目负责人 | 带砖技术宅 | MC 编程 电子 | 车万人&术术人 | 粉丝群1136462265 博客shakaianee.top"
+                    account_exception_text: ""
+                    avatar_pendant:
+                      image: http://i0.hdslb.com/bfs/garb/item/4f8f3f1f2d47f0dad84f66aa57acd4409ea46361.png
+                      image_enhance: http://i0.hdslb.com/bfs/garb/item/fe0b83b53e2342b16646f6e7a9370d8a867decdb.webp
+                      image_enhance_frame: http://i0.hdslb.com/bfs/garb/item/127c507ec8448be30cf5f79500ecc6ef2fd32f2c.png
+                    background_image_big: ""
+                    background_image_small: ""
+                    is_auto_renew: false
+                    is_tv_auto_renew: false
+                    notice:
+                      can_close: false
+                      surplus_seconds: 0
+                      text: ""
+                      tv_surplus_seconds: 0
+                      tv_text: ""
+                      type: 0
+                    panel_sub_title: ""
+                    panel_title: 社会易姐QwQ
+                    renew:
+                      link: ""
+                      text: ""
+                    surplus_seconds: 8287677
+                    tv:
+                      due_date: 1640793600000
+                      status: 0
+                      type: 1
+                      vip_pay_type: 0
+                    tv_overdue_explain: "超级大会员已于 2021-12-30 过期"
+                    vip:
+                      avatar_subscript: 1
+                      avatar_subscript_url: https://i0.hdslb.com/bfs/vip/icon_Certification_big_member_22_3x.png
+                      is_new_user: false
+                      label:
+                        bg_color: "#FB7299"
+                        bg_style: 1
+                        border_color: ""
+                        img_label_uri_hans: ""
+                        img_label_uri_hans_static: https://i0.hdslb.com/bfs/vip/8d4f8bfc713826a5412a0a27eaaac4d6b9ede1d9.png
+                        img_label_uri_hant: ""
+                        img_label_uri_hant_static: "https://i0.hdslb.com/bfs/activity-plat/static/20220614/e369244d0b14644f5e1a06431e22a4d5/VEW8fCC0hg.png"
+                        label_theme: annual_vip
+                        text: 年度大会员
+                        text_color: "#FFFFFF"
+                        use_img_label: true
+                      mid: 293793435
+                      nickname_color: "#FB7299"
+                      theme_type: 0
+                      tip_material: null
+                      vip_due_date: 1675785600000
+                      vip_pay_type: 0
+                      vip_status: 1
+                      vip_type: 2
+                    vip_keep_time: 1562046702
+                    vip_overdue_explain: 年度大会员有效期 2023/02/08
+                  wallet:
+                    coupon: 5
+                    point: 0
+                    privilege_received: false
+                  welfare:
+                    count: 3
+                    list:
+                      - backdrop_uri: https://i2.hdslb.com/bfs/vip/522325bcf86b20fe13d92e0e1cc2872af27abff7.png
+                        homepage_uri: https://i2.hdslb.com/bfs/vip/eacd5f4242034908e46575ee256f013dce6c3d69.png
+                        id: 80
+                        name: 联通首月1分钱2022.11
+                        rank: 2
+                        receive_uri: "https://operation.mige.tv/a/#/23791f7f84db"
+                        tid: 0
+                      - backdrop_uri: https://i0.hdslb.com/bfs/vip/00a0db85f8f43023893e8e9d0dd90f38493624ea.png
+                        homepage_uri: https://i0.hdslb.com/bfs/vip/4dcc85686972f6b9b61468992c2bc03a7e648dbc.png
+                        id: 77
+                        name: 移动随心看2022.11
+                        rank: 3
+                        receive_uri: "https://dev.coc.10086.cn/coc/web/coc2020/package2/?pageId=1541343250813415424&channelId=P00000000451"
+                        tid: 0
+                      - backdrop_uri: https://i2.hdslb.com/bfs/vip/a45bfa461444e231df14bea94ce6d2b738426387.jpg
+                        homepage_uri: https://i2.hdslb.com/bfs/vip/ff8e69b13ac5a560d7ceab7ef07aa9c807880ac4.jpg
+                        id: 79
+                        name: 联通2233卡2022.11
+                        rank: 8
+                        receive_uri: https://b23.tv/ifiFs6e
+                        tid: 0
+                message: "0"
+                ttl: 1
+  "/x/vip_point/homepage/combine":
+    servers:
+      - url: https://api.biliapi.com
+    get:
+      tags:
+        - vip
+      summary: "大积分 - 大积分中心信息"
+      description: |-
+        来源文档: `docs/vip/center.md`
+
+        认证方式：Cookie (SESSDATA) / access_key
+      operationId: vip_get_api_x_vip_point_homepage_combine
+      "x-bili-doc": docs/vip/center.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "响应码；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: "0"
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      vip_info:
+                        type: object
+                        description: 大会员信息
+                        properties:
+                          type:
+                            type: integer
+                            description: 大会员类型；0：无; 1：月大会员; 2：年度及以上大会员
+                          status:
+                            type: integer
+                            description: 大会员状态；0：无; 1：有
+                          due_date:
+                            type: integer
+                            description: 大会员过期时间；毫秒时间戳
+                          vip_pay_type:
+                            type: integer
+                            description: 支付类型；0：未支付（常见于官方账号）; 1：已支付（以正常渠道获取的大会员均为此值）
+                          start_time:
+                            type: integer
+                            description: 首次大会员开通时间；秒时间戳
+                          paid_type:
+                            type: integer
+                            description: "0"
+                          mid:
+                            type: integer
+                            description: 当前用户 mid
+                          role:
+                            type: integer
+                            description: 大会员类型；1：月度大会员; 3：年度大会员; 7：十年大会员; 15：百年大会员
+                          tv_vip_status:
+                            type: integer
+                            description: 电视大会员状态；0：无; 1：有
+                          tv_vip_pay_type:
+                            type: integer
+                            description: 电视大会员支付类型；0：未支付（常见于官方账号）; 1：已支付（以正常渠道获取的大会员均为此值）
+                          tv_due_date:
+                            type: integer
+                            description: 电视大会员过期时间；秒时间戳
+                      content:
+                        type: string
+                        description: 空
+                      point_info:
+                        type: object
+                        description: 点数信息
+                        properties:
+                          point:
+                            type: integer
+                            description: 当前拥有大积分数量
+                          expire_point:
+                            type: integer
+                            description: 失效积分？；目前为0
+                          expire_time:
+                            type: integer
+                            description: 失效时间？；目前为0
+                          expire_days:
+                            type: integer
+                            description: 失效天数？；目前为0
+                      task:
+                        type: object
+                        description: "任务信息；[任务列表](#任务列表)"
+                        properties:
+                          task_item:
+                            type: array
+                            description: 当前页面显示的任务
+                            items:
+                              type: object
+                              properties:
+                                task_code:
+                                  type: string
+                                  description: "任务 id；详见[大积分任务列表](#大积分任务列表)"
+                                state:
+                                  type: integer
+                                  description: 任务状态；0：未领取; 1：未完成;  3：已完成/已领取
+                                title:
+                                  type: string
+                                  description: 任务名称
+                                icon:
+                                  type: string
+                                  description: 任务图标 url
+                                subtitle:
+                                  type: string
+                                  description: 任务副标题
+                                explain:
+                                  type: string
+                                  description: 任务详情说明
+                                link:
+                                  type: string
+                                  description: 任务跳转 url；web方式：目标页面url; APP方式：APP内uri
+                                vip_limit:
+                                  type: integer
+                                  description: 是否为大会员专享任务；0：否; 1：是
+                                complete_times:
+                                  type: integer
+                                  description: 已完成次数
+                                max_times:
+                                  type: integer
+                                  description: 最大完成次数
+                                recall_num:
+                                  type: integer
+                                  description: 重试次数？；目前为0
+                          task_count:
+                            type: integer
+                            description: 任务总数
+                          signed:
+                            type: boolean
+                            description: "false"
+                          score:
+                            type: integer
+                            description: "5"
+                      banner:
+                        type: array
+                        description: banner 卡片列表
+                        items:
+                          type: object
+                          properties:
+                            link:
+                              type: string
+                              description: 跳转 url
+                            image_url:
+                              type: string
+                              description: banner 卡片 url
+                      goods_category:
+                        type: array
+                        description: 商品类型列表
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: "商品类型 id；具体类型见[大积分商品类型](#大积分商品类型)"
+                            name:
+                              type: string
+                              description: 商品类型名称
+                            state:
+                              type: integer
+                              description: 状态；目前为2
+                      goods_skus:
+                        type: array
+                        description: 商品明细列表；包含所有类型的商品
+                        items:
+                          type: object
+                          properties:
+                            base:
+                              type: object
+                              description: 套了个娃
+                              properties:
+                                token:
+                                  type: string
+                                  description: "商品 token；用于购买 & 明细页面"
+                                title:
+                                  type: string
+                                  description: 商品名称
+                                picture:
+                                  type: string
+                                  description: 商品图片 url
+                                rotation_pictures:
+                                  type: array
+                                  description: 商品图片组
+                                  items:
+                                    type: string
+                                price:
+                                  type: object
+                                  description: 价格信息
+                                  properties:
+                                    origin:
+                                      type: integer
+                                      description: 商品原价；单位为积分
+                                    promotion:
+                                      type: object
+                                      nullable: true
+                                      description: 折扣信息
+                                      properties:
+                                        price:
+                                          type: integer
+                                          description: 折后价格；单位为积分
+                                        type:
+                                          type: integer
+                                          description: 折扣类型；1：普通折扣; 2：秒杀
+                                        discount:
+                                          type: integer
+                                          description: 折扣力度
+                                        label:
+                                          type: string
+                                          description: 标签文案；普通折扣：显示为 eg：5折; 秒杀：显示为 eg：秒杀
+                                inventory:
+                                  type: object
+                                  description: 库存信息
+                                  properties:
+                                    available_num:
+                                      type: integer
+                                      description: 库存总量
+                                    used_num:
+                                      type: integer
+                                      description: 已售数量
+                                    surplus_num:
+                                      type: integer
+                                      description: 剩余数量
+                                user_type:
+                                  type: integer
+                                  description: "2"
+                                exchange_limit_type:
+                                  type: integer
+                                  description: 2 3 4
+                                exchange_limit_num:
+                                  type: integer
+                                  description: 限购数量
+                                start_time:
+                                  type: integer
+                                  description: 起售时间；秒时间戳
+                                end_time:
+                                  type: integer
+                                  description: 止售时间；秒时间戳
+                                state:
+                                  type: integer
+                                  description: 状态？；2
+                      current_ts:
+                        type: integer
+                        description: 本次请求时间；秒时间戳
+              example:
+                code: 0
+                data:
+                  banner:
+                    - image_url: "https://i0.hdslb.com/bfs/activity-plat/static/20220819/b88c479976ac33162f658d12959a2111/KS1XfLBuk7.png"
+                      link: "https://www.bilibili.com/blackboard/activity-0sjbGf3IJt.html?msource=jifen_banner"
+                  content: ""
+                  current_ts: 1665149272
+                  goods_category:
+                    - id: 1
+                      name: 大会员
+                      state: 2
+                    - id: 2
+                      name: 会员购
+                      state: 2
+                    - id: 5
+                      name: 装扮
+                      state: 2
+                  goods_skus:
+                    - base:
+                        end_time: 1672502399
+                        exchange_limit_num: 3
+                        exchange_limit_type: 3
+                        inventory:
+                          available_num: 1000000
+                          surplus_num: 447573
+                          used_num: 552427
+                        picture: "https://i0.hdslb.com/bfs/activity-plat/static/20220809/b88c479976ac33162f658d12959a2111/UMsNkcRz1z.png"
+                        price:
+                          origin: 240
+                          promotion:
+                            discount: 5
+                            label: 5折
+                            price: 120
+                            type: 1
+                        rotation_pictures:
+                          - "https://i0.hdslb.com/bfs/activity-plat/static/20220809/b88c479976ac33162f658d12959a2111/UMsNkcRz1z.png"
+                        start_time: 1658224800
+                        state: 2
+                        title: 大会员1天卡
+                        token: "610208400319545734"
+                        user_type: 2
+                    - base:
+                        end_time: 1672502399
+                        exchange_limit_num: 1
+                        exchange_limit_type: 4
+                        inventory:
+                          available_num: 6459
+                          surplus_num: 4797
+                          used_num: 1662
+                        picture: "https://i0.hdslb.com/bfs/activity-plat/static/20220923/b88c479976ac33162f658d12959a2111/W8QR1HfVP2.jpg"
+                        price:
+                          origin: 500
+                          promotion:
+                            discount: 0
+                            label: 秒杀
+                            price: 10
+                            type: 2
+                        rotation_pictures:
+                          - "https://i0.hdslb.com/bfs/activity-plat/static/20220923/b88c479976ac33162f658d12959a2111/W8QR1HfVP2.jpg"
+                        start_time: 1664193600
+                        state: 2
+                        title: "克鲁苏手办-会员购7.2折券"
+                        token: "650284831896337625"
+                        user_type: 2
+                    - base:
+                        end_time: 1667145599
+                        exchange_limit_num: 10
+                        exchange_limit_type: 2
+                        inventory:
+                          available_num: 50000
+                          surplus_num: 45514
+                          used_num: 4486
+                        picture: "https://i0.hdslb.com/bfs/activity-plat/static/20220930/b88c479976ac33162f658d12959a2111/d5McccHzaX.jpg"
+                        price:
+                          origin: 500
+                          promotion:
+                            discount: 0
+                            label: 秒杀
+                            price: 10
+                            type: 2
+                        rotation_pictures:
+                          - "https://i0.hdslb.com/bfs/activity-plat/static/20220930/b88c479976ac33162f658d12959a2111/d5McccHzaX.jpg"
+                        start_time: 1664522420
+                        state: 2
+                        title: 个性装扮8折券
+                        token: "652569526596107481"
+                        user_type: 2
+                  point_info:
+                    expire_days: 0
+                    expire_point: 0
+                    expire_time: 0
+                    point: 355
+                  task:
+                    score: 5
+                    signed: false
+                    task_count: 8
+                    task_item:
+                      - complete_times: 0
+                        explain: 从本任务入口跳转至追番频道页，并连续浏览页面达10秒可得10大积分，每天可完成1次。如浏览过程中离开追番频道页则中断计时，任务判定失败，需重新从本任务入口再次跳转。
+                        icon: "https://i0.hdslb.com/bfs/activity-plat/static/20220607/b66bfe4ccfd6bed05bdb54008ff5c7aa/uOwc1tuJwm.png"
+                        link: "bilibili://home?bottom_tab_name=首页&tab_name=追番&tab_id=bangumi&vip_task_countdown=10000"
+                        max_times: 1
+                        recall_num: 0
+                        state: 1
+                        subtitle: "<span class=\"active\">+10大积分</span>"
+                        task_code: animatetab
+                        title: 浏览追番频道页10秒
+                        vip_limit: 1
+                      - complete_times: 0
+                        explain: 从本任务入口跳转至影视频道页，并连续浏览页面达10秒可得10大积分，每天可完成1次。如浏览过程中离开影视频道页则中断计时，任务判定失败，需重新从本任务入口再次跳转。
+                        icon: "https://i0.hdslb.com/bfs/activity-plat/static/20220607/b66bfe4ccfd6bed05bdb54008ff5c7aa/bWPJRBuMh3.png"
+                        link: "bilibili://home?bottom_tab_name=首页&tab_name=影视&tab_id=film&vip_task_countdown=10000"
+                        max_times: 1
+                        recall_num: 0
+                        state: 1
+                        subtitle: "<span class=\"active\">+10大积分</span>"
+                        task_code: filmtab
+                        title: 浏览影视频道页10秒
+                        vip_limit: 1
+                  vip_info:
+                    due_date: 1678723200000
+                    mid: 10086
+                    paid_type: 0
+                    role: 3
+                    start_time: 1475986259
+                    status: 1
+                    tv_due_date: 0
+                    tv_vip_pay_type: 0
+                    tv_vip_status: 0
+                    type: 2
+                    vip_pay_type: 0
+                message: "0"
+                ttl: 1
+  "/x/vip_point/list":
+    get:
+      tags:
+        - vip
+      summary: "大积分 - 大积分改变记录"
+      description: |-
+        来源文档: `docs/vip/center.md`
+
+        认证方式：Cookie (SESSDATA) / access_key
+      operationId: vip_get_x_vip_point_list
+      "x-bili-doc": docs/vip/center.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP 登录 Token；必要性: APP 方式必要"
+          schema:
+            type: string
+        - name: change_type
+          in: query
+          required: false
+          description: "改变类型；必要性: 非必要；默认 0 ;  0：所有类型; 1：获取记录; 2：消耗记录"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: false
+          description: "分页页数；必要性: 非必要；默认 1"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "分页大小；必要性: 非必要；默认 20"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "响应码；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: "0"
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      total:
+                        type: integer
+                        description: 总记录数
+                      big_point_list:
+                        type: array
+                        description: 积分记录数组；不存在时为 null，而不是空数组
+                        items:
+                          type: object
+                          properties:
+                            point:
+                              type: integer
+                              description: 改变的积分数；消耗为负数
+                            change_time:
+                              type: integer
+                              description: 改变时间戳；秒
+                            remark:
+                              type: string
+                              description: 批注，积分改变的原因
+                            order_no:
+                              type: string
+                              description: 编号
+                            image_url:
+                              type: string
+                              description: 商品图片；消耗时存在，获取时为空
+              example:
+                code: 0
+                data:
+                  big_point_list:
+                    - change_time: 1669782576
+                      image_url: ""
+                      order_no: "t-s-c-5228025310"
+                      point: 40
+                      remark: 观看任意正片内容
+                  total: 1
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

@@ -1,0 +1,191 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - customerservice"
+  version: 1.0.0
+  description: 客服中心消息接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: customerservice
+    description: 客服中心消息接口
+paths:
+  "/x/custom/msg_svr/v1/upload":
+    servers:
+      - url: https://customerservice.bilibili.com
+    post:
+      tags:
+        - customerservice
+      summary: 上传文件
+      description: |-
+        来源文档: `docs/customerservice/msg.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: customerservice_post_customerservice_x_custom_msg_svr_v1_upload
+      "x-bili-doc": docs/customerservice/msg.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "multipart/form-data":
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: "文件内容；必要性: 必要"
+                filename:
+                  type: string
+                  description: "文件名；必要性: 必要"
+                mid:
+                  type: integer
+                  description: "用户 mid；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token (位于 Cookie 中 bili_jct)；必要性: 必要"
+              required:
+                - file
+                - filename
+                - mid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 1000011: 仅支持上传300M内的文件; 1200201: 获取用户信息失败"
+                  message:
+                    type: string
+                    description: 错误信息；成功时为 ok
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 上传结果
+                    properties:
+                      key:
+                        type: string
+                        description: 文件名
+                      url:
+                        type: string
+                        description: 文件 URL；注意转义
+              example:
+                code: 0
+                data:
+                  key: 1a0c88d240852155a111e4cc6893be39.xcf
+                  url: "https://jssz-boss.hdslb.com/customer-video-upload/1a0c88d240852155a111e4cc6893be39.xcf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=f9TxwsagojnE1DWM%2F20240803%2Fjssz%2Fs3%2Faws4_request&X-Amz-Date=20240803T115447Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=cef962c8e503c6ff564fd485bdef1079df1b4a7e38f4fbd9c21a5667207f406e"
+                message: ok
+                ttl: 1
+  "/x/custom/session_svr/v1/heart_beat":
+    servers:
+      - url: https://customerservice.bilibili.com
+    get:
+      tags:
+        - customerservice
+      summary: 心跳
+      description: |-
+        来源文档: `docs/customerservice/msg.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: customerservice_get_customerservice_x_custom_session_svr_v1_heart_beat
+      "x-bili-doc": docs/customerservice/msg.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: shop_id
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: shop_father_id
+          in: query
+          required: false
+          description: "0；必要性: 非必要"
+          schema:
+            type: integer
+        - name: build
+          in: query
+          required: false
+          description: "客户端版本；必要性: 非必要；web: 0"
+          schema:
+            type: integer
+        - name: mobi_app
+          in: query
+          required: false
+          description: "客户端类型；必要性: 非必要；如 web"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  message:
+                    type: string
+                  msg:
+                    type: string
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                message: ok
+                msg: ok
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

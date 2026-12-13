@@ -1,0 +1,1771 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - album"
+  version: 1.0.0
+  description: 相簿（已下线）相关接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: album
+    description: 相簿（已下线）相关接口
+paths:
+  "/link_draw/v1/doc/detail":
+    servers:
+      - url: https://api.vc.bilibili.com
+    get:
+      tags:
+        - album
+      summary: 获取相簿详细信息
+      description: |-
+        来源文档: `docs/album/info.md`
+
+        认证方式：Cookie（SESSDSTA）
+      operationId: album_get_api_link_draw_v1_doc_detail
+      deprecated: true
+      "x-bili-doc": docs/album/info.md
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: doc_id
+          in: query
+          required: true
+          description: "目标相簿id；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 110001：找不到目标相簿
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      user:
+                        type: object
+                        description: 作者信息
+                        properties:
+                          uid:
+                            type: integer
+                            description: 作者mid
+                          head_url:
+                            type: string
+                            description: 头像url
+                          name:
+                            type: string
+                            description: 昵称
+                          vip:
+                            type: object
+                            description: 会员信息
+                            properties:
+                              vipType:
+                                type: integer
+                                description: 会员类型；0：无; 1：月度大会员; 2：年度及以上大会员
+                              vipDueDate:
+                                type: integer
+                                description: 会员到期时间；毫秒 时间戳
+                              dueRemark:
+                                type: string
+                                description: 空；作用尚不明确
+                              accessStatus:
+                                type: integer
+                                description: 0；作用尚不明确
+                              vipStatus:
+                                type: integer
+                                description: 会员开通状态；0：无; 1：有
+                              vipStatusWarn:
+                                type: string
+                                description: 空；作用尚不明确
+                              themeType:
+                                type: integer
+                                description: 0；作用尚不明确
+                              label:
+                                type: object
+                                description: ？；作用尚不明确
+                                properties:
+                                  path:
+                                    type: string
+                                    description: 空；作用尚不明确
+                          upload_count:
+                            type: string
+                            description: 相簿投稿数
+                      item:
+                        type: object
+                        description: 相簿信息
+                        properties:
+                          biz:
+                            type: integer
+                            description: 相簿分区；1：画友; 2：摄影; 3：日常
+                          doc_id:
+                            type: integer
+                            description: 相簿id
+                          poster_uid:
+                            type: integer
+                            description: 作者mid
+                          category:
+                            type: string
+                            description: 子分区标识；cos：cosplay; daily：日常; illustration：插画; comic：漫画; draw：其他; sifu：私服
+                          type:
+                            type: integer
+                            description: 相簿类型；0：原创; 1：同人
+                          title:
+                            type: string
+                            description: 标题
+                          tags:
+                            type: array
+                            description: 相簿TAG
+                            items:
+                              type: object
+                              properties:
+                                tag:
+                                  type: string
+                                  description: TAG名
+                                type:
+                                  type: integer
+                                  description: 类型？
+                                category:
+                                  type: string
+                                  description: TAG所属子分区名
+                                link:
+                                  type: string
+                                  description: 活动页面url；是活动TAG有此项
+                                text:
+                                  type: string
+                                  description: TAG名
+                                name:
+                                  type: string
+                                  description: TAG名
+                          pictures:
+                            type: array
+                            description: 相簿图片
+                            items:
+                              type: object
+                              properties:
+                                img_src:
+                                  type: string
+                                  description: 图片url
+                                img_width:
+                                  type: integer
+                                  description: 图片宽度
+                                img_height:
+                                  type: integer
+                                  description: 图片高度
+                                img_size:
+                                  type: integer
+                                  description: 图片大小；单位为KByte
+                          source:
+                            type: string
+                            nullable: true
+                            description: 作用尚不明确
+                          upload_time:
+                            type: string
+                            description: "投稿时间（时间码）；YYYY-MM-DD hh:mm:ss"
+                          upload_timestamp:
+                            type: integer
+                            description: 投稿时间（时间戳）
+                          upload_time_text:
+                            type: string
+                            description: 投稿时间（文本）
+                          description:
+                            type: string
+                            description: 简介
+                          role:
+                            type: string
+                            nullable: true
+                            description: 作用尚不明确
+                          settings:
+                            type: object
+                            description: 权限配置
+                            properties:
+                              copy_forbidden:
+                                type: integer
+                                description: "禁止转载标志；0：不设置转载权限; 1：开放授权-署名-非商用转载; 2：作者授权-署名-非商用转载; 3：禁止转载"
+                          already_collected:
+                            type: integer
+                            description: 是否已收藏；需要登录（Cookie）; 否则恒为0
+                          already_liked:
+                            type: integer
+                            description: 0；作用尚不明确
+                          user_status:
+                            type: integer
+                            description: 0；作用尚不明确
+                          at_control:
+                            type: string
+                            description: 空；作用尚不明确
+                          view_count:
+                            type: integer
+                            description: 观看数
+                          like_count:
+                            type: integer
+                            description: 0；作用尚不明确
+                          collect_count:
+                            type: integer
+                            description: 收藏数
+                          verify_status:
+                            type: integer
+                            description: 1；作用尚不明确
+                          already_voted:
+                            type: integer
+                            description: 是否已点赞；需要登录（Cookie）; 否则恒为0
+                          vote_count:
+                            type: integer
+                            description: 点赞数
+                          comment_count:
+                            type: integer
+                            description: 评论数
+              example:
+                code: 0
+                data:
+                  item:
+                    already_collected: 0
+                    already_liked: 0
+                    already_voted: 0
+                    at_control: ""
+                    biz: 1
+                    category: illustration
+                    collect_count: 54
+                    comment_count: 98
+                    description: 伊蕾娜世界第一~！
+                    doc_id: 99184721
+                    like_count: 0
+                    pictures:
+                      - img_height: 1600
+                        img_size: 508
+                        img_src: https://i0.hdslb.com/bfs/album/d531e3dae34ef65b44ecdb2914d4cc4f5a4da998.jpg
+                        img_width: 1236
+                    poster_uid: 813818
+                    role: null
+                    settings:
+                      copy_forbidden: 0
+                    source: null
+                    tags:
+                      - category: illustration
+                        name: 魔女之旅
+                        tag: 魔女之旅
+                        text: 魔女之旅
+                        type: 4
+                      - category: illustration
+                        name: 伊蕾娜
+                        tag: 伊蕾娜
+                        text: 伊蕾娜
+                        type: 3
+                      - category: illustration
+                        name: 旅行
+                        tag: 旅行
+                        text: 旅行
+                        type: 3
+                    title: 旅行
+                    type: 1
+                    upload_time: "2020-11-23 23:03:12"
+                    upload_time_text: 3天前
+                    upload_timestamp: 1606143792
+                    user_status: 0
+                    verify_status: 1
+                    view_count: 143699
+                    vote_count: 2258
+                  user:
+                    head_url: https://i2.hdslb.com/bfs/face/26b12390399f3e82fb913922938f8a6662d28665.jpg
+                    name: QYS3
+                    uid: 813818
+                    upload_count: "171"
+                    vip:
+                      accessStatus: 0
+                      dueRemark: ""
+                      label:
+                        path: ""
+                      themeType: 0
+                      vipDueDate: 1613750400000
+                      vipStatus: 1
+                      vipStatusWarn: ""
+                      vipType: 2
+                message: success
+                msg: success
+  "/link_draw/v1/doc/others":
+    servers:
+      - url: https://api.vc.bilibili.com
+    get:
+      tags:
+        - album
+      summary: 获取指定用户的相簿列表
+      description: |-
+        来源文档: `docs/album/list.md`
+
+        认证方式：Cookie（SESSDSTA）
+      operationId: album_get_api_link_draw_v1_doc_others
+      deprecated: true
+      "x-bili-doc": docs/album/list.md
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: biz
+          in: query
+          required: false
+          description: "分区；必要性: 非必要；0：全部; 1：画友; 2：摄影; 默认为0"
+          schema:
+            type: integer
+        - name: poster_uid
+          in: query
+          required: true
+          description: "作者mid；必要性: 必要；默认为20"
+          schema:
+            type: integer
+        - name: page_num
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: page_size
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要；默认为45"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 1：参数错误
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      total_count:
+                        type: string
+                        description: 总计相簿数
+                      user:
+                        type: object
+                        description: 作者信息
+                        properties:
+                          uid:
+                            type: string
+                            description: 作者mid
+                          head_url:
+                            type: string
+                            description: 头像url
+                          name:
+                            type: string
+                            description: 昵称
+                      items:
+                        type: array
+                        description: 相簿列表
+                        items:
+                          type: object
+                          properties:
+                            already_collected:
+                              type: integer
+                            already_liked:
+                              type: integer
+                            at_control:
+                              type: string
+                            biz:
+                              type: integer
+                            category:
+                              type: string
+                            collect_count:
+                              type: integer
+                            description:
+                              type: string
+                            doc_id:
+                              type: integer
+                            like_count:
+                              type: integer
+                            pictures:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  img_height:
+                                    type: string
+                                    nullable: true
+                                  img_size:
+                                    type: string
+                                    nullable: true
+                                  img_src:
+                                    type: string
+                                    nullable: true
+                                  img_width:
+                                    type: string
+                                    nullable: true
+                            poster_uid:
+                              type: integer
+                            role:
+                              type: string
+                              nullable: true
+                            settings:
+                              type: object
+                              properties:
+                                copy_forbidden:
+                                  type: integer
+                            source:
+                              type: string
+                              nullable: true
+                            tags:
+                              type: array
+                              items:
+                                type: object
+                            title:
+                              type: string
+                            type:
+                              type: integer
+                            upload_time:
+                              type: string
+                            upload_time_text:
+                              type: string
+                            upload_timestamp:
+                              type: integer
+                            user_status:
+                              type: integer
+                            verify_status:
+                              type: integer
+                            view_count:
+                              type: integer
+              example:
+                code: 0
+                data:
+                  items:
+                    - already_collected: 0
+                      already_liked: 0
+                      at_control: ""
+                      biz: 3
+                      category: daily
+                      collect_count: 40
+                      description: |-
+                        “绝望吧～！”
+                        #江之岛盾子#弹丸论破# 
+                        黑历史重刷，终于又出了盾子 ​​​
+                      doc_id: 85097979
+                      like_count: 0
+                      pictures:
+                        - img_height: 1792
+                          img_size: 363
+                          img_src: https://i0.hdslb.com/bfs/album/65604d9697a644686c6ad811f9663a9fe308b164.jpg
+                          img_width: 1347
+                        - img_height: 1792
+                          img_size: 506
+                          img_src: https://i0.hdslb.com/bfs/album/3f4448059ddaa8cbcd9094851ecfb84b184b0dc9.jpg
+                          img_width: 1347
+                        - img_height: 1792
+                          img_size: 424
+                          img_src: https://i0.hdslb.com/bfs/album/edd1b6b424c078ba6a5b267db355cf7e8522f27a.jpg
+                          img_width: 1347
+                      poster_uid: 1360010
+                      role: null
+                      settings:
+                        copy_forbidden: 0
+                      source: null
+                      tags: []
+                      title: ""
+                      type: 0
+                      upload_time: "2020-08-03 16:48:30"
+                      upload_time_text: 3月前
+                      upload_timestamp: 1596444510
+                      user_status: 0
+                      verify_status: 1
+                      view_count: 53822
+                    - already_collected: 0
+                      already_liked: 0
+                      at_control: ""
+                      biz: 3
+                      category: daily
+                      collect_count: 6
+                      description: 莫西莫西？
+                      doc_id: 84200785
+                      like_count: 0
+                      pictures:
+                        - img_height: 3280
+                          img_size: 2059
+                          img_src: https://i0.hdslb.com/bfs/album/8aa4ad3fc7b9f01a21f4c398565788bbe92cff2d.jpg
+                          img_width: 2464
+                      poster_uid: 1360010
+                      role: null
+                      settings:
+                        copy_forbidden: 0
+                      source: null
+                      tags: []
+                      title: ""
+                      type: 0
+                      upload_time: "2020-07-29 18:06:52"
+                      upload_time_text: 4月前
+                      upload_timestamp: 1596017212
+                      user_status: 0
+                      verify_status: 1
+                      view_count: 49659
+                    - already_collected: 0
+                      already_liked: 0
+                      at_control: "[{\"type\":1,\"location\":86,\"length\":7,\"data\":\"44500220\"}]"
+                      biz: 3
+                      category: daily
+                      collect_count: 18
+                      description: |-
+                        CP26第一天的集邮#CP26#
+                        p1@流一_喵喵喵喵喵喵 流一爸爸太好看呜呜
+                        p2@星之迟迟 我迟哥天仙下凡 新本太可了推荐
+                        p3@紅吸式咖啡 师姐是俺永远的珍宝！
+                        p4@伏笔小哥哥 我家儿子人间导弹杀伤力巨大[doge]
+                        p5@鹤祈W 我家鹅鹅[喜极而泣]老色批又偷偷亲我
+                        p6@拉花一哥虚年gg 虚虚今天也是又白又可口
+                        p7@沐阳_阳阳阳阳羊哞 又御又有气场爱了
+                        P8战利品？
+                      doc_id: 83943309
+                      like_count: 0
+                      pictures:
+                        - img_height: 3280
+                          img_size: 2432
+                          img_src: https://i0.hdslb.com/bfs/album/4f4321bec1ddc55a3ed98b63a40175ec90820b4a.jpg
+                          img_width: 2464
+                        - img_height: 3280
+                          img_size: 1949
+                          img_src: https://i0.hdslb.com/bfs/album/e2ed6aecfa713e109867198a1b0292eb9180aec9.jpg
+                          img_width: 2464
+                        - img_height: 3280
+                          img_size: 1978
+                          img_src: https://i0.hdslb.com/bfs/album/92694ea7db527663a8c97a6747125e12c6300bc4.jpg
+                          img_width: 2464
+                      poster_uid: 1360010
+                      role: null
+                      settings:
+                        copy_forbidden: 0
+                      source: null
+                      tags: []
+                      title: ""
+                      type: 0
+                      upload_time: "2020-07-28 02:18:39"
+                      upload_time_text: 4月前
+                      upload_timestamp: 1595873919
+                      user_status: 0
+                      verify_status: 1
+                      view_count: 67546
+                  total_count: "290"
+                  user:
+                    head_url: https://i2.hdslb.com/bfs/face/865c7b03575a69822e503ef291ac26199c6a540a.jpg
+                    name: 楚楚子
+                    uid: "1360010"
+                message: success
+                msg: success
+  "/link_draw/v2/Doc/drawer":
+    servers:
+      - url: https://api.vc.bilibili.com
+    get:
+      tags:
+        - album
+      summary: 获取画友推荐作者
+      description: "来源文档: `docs/album/recommend_author.md`"
+      operationId: album_get_api_link_draw_v2_Doc_drawer
+      deprecated: true
+      "x-bili-doc": docs/album/recommend_author.md
+      "x-bili-status": deprecated
+      parameters:
+        - name: num
+          in: query
+          required: false
+          description: "请求数量；必要性: 非必要；默认为6"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        head_url:
+                          type: string
+                        is_followed:
+                          type: integer
+                        name:
+                          type: string
+                        uid:
+                          type: integer
+                  message:
+                    type: string
+                  msg:
+                    type: string
+              example:
+                code: 0
+                data:
+                  - head_url: http://i1.hdslb.com/bfs/face/d4765fd020e8b96e331861cb4d6a3afde4e70d1d.jpg
+                    is_followed: 0
+                    name: 我真的是离城
+                    uid: 7905675
+                  - head_url: http://i0.hdslb.com/bfs/face/0686141506894df969832d7dda91f2a0c4cdc24b.jpg
+                    is_followed: 0
+                    name: "ZM-PANDA"
+                    uid: 20356494
+                  - head_url: http://i1.hdslb.com/bfs/face/48822c5aa7aeae9d3dd2010388baa2b0e1c5cc0a.jpg
+                    is_followed: 0
+                    name: 六六子w
+                    uid: 4836885
+                message: success
+                msg: success
+  "/link_draw/v2/Doc/index":
+    servers:
+      - url: https://api.vc.bilibili.com
+    get:
+      tags:
+        - album
+      summary: 获取画友首页列表
+      description: |-
+        来源文档: `docs/album/list.md`
+
+        认证方式：Cookie（SESSDSTA）
+      operationId: album_get_api_link_draw_v2_Doc_index
+      deprecated: true
+      "x-bili-doc": docs/album/list.md
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "排序方式；必要性: 必要；recommend：推荐; hot：最热; new：最新"
+          schema:
+            type: string
+        - name: page_num
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: page_size
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要；默认为45"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 1：参数错误
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      items:
+                        type: array
+                        description: 相簿列表
+                        items:
+                          type: object
+                          properties:
+                            user:
+                              type: object
+                              description: 作者信息
+                              properties:
+                                uid:
+                                  type: integer
+                                  description: 作者mid
+                                head_url:
+                                  type: string
+                                  description: 头像url
+                                name:
+                                  type: string
+                                  description: 昵称
+                            item:
+                              type: object
+                              description: 相簿信息
+                              properties:
+                                doc_id:
+                                  type: integer
+                                  description: 相簿id
+                                poster_uid:
+                                  type: integer
+                                  description: 作者mid
+                                pictures:
+                                  type: array
+                                  description: 相簿图片
+                                  items:
+                                    type: object
+                                    properties:
+                                      img_src:
+                                        type: string
+                                        description: 图片url
+                                      img_width:
+                                        type: integer
+                                        description: 图片宽度
+                                      img_height:
+                                        type: integer
+                                        description: 图片高度
+                                title:
+                                  type: string
+                                  description: 标题
+                                category:
+                                  type: string
+                                  description: 子分区名
+                                upload_time:
+                                  type: integer
+                                  description: 投稿时间；时间戳
+                                already_liked:
+                                  type: integer
+                                  description: 0；作用尚不明确
+                                already_voted:
+                                  type: integer
+                                  description: 是否已点赞；需要登录（Cookie）; 否则恒为0
+                      total_count:
+                        type: integer
+                        description: 总计条目数
+              example:
+                code: 0
+                data:
+                  items:
+                    - item:
+                        already_liked: 0
+                        already_voted: 1
+                        category: illustration
+                        doc_id: 99184721
+                        pictures:
+                          - img_height: 1600
+                            img_size: 508
+                            img_src: http://i0.hdslb.com/bfs/album/d531e3dae34ef65b44ecdb2914d4cc4f5a4da998.jpg
+                            img_width: 1236
+                        poster_uid: 813818
+                        title: 旅行
+                        upload_time: 1606143792
+                      user:
+                        head_url: http://i2.hdslb.com/bfs/face/26b12390399f3e82fb913922938f8a6662d28665.jpg
+                        name: QYS3
+                        uid: 813818
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: illustration
+                        doc_id: 99456663
+                        pictures:
+                          - img_height: 1200
+                            img_size: 513
+                            img_src: http://i0.hdslb.com/bfs/album/cb202244684de733f026240b60ac28bb32ba39fd.jpg
+                            img_width: 849
+                          - img_height: 1200
+                            img_size: 513
+                            img_src: http://i0.hdslb.com/bfs/album/30b8fb29d4ab3237018be7aeddc678fff9860885.jpg
+                            img_width: 849
+                        poster_uid: 813818
+                        title: 大头
+                        upload_time: 1606405574
+                      user:
+                        head_url: http://i2.hdslb.com/bfs/face/26b12390399f3e82fb913922938f8a6662d28665.jpg
+                        name: QYS3
+                        uid: 813818
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: illustration
+                        doc_id: 186801
+                        pictures:
+                          - img_height: 2841
+                            img_size: 1824
+                            img_src: http://i0.hdslb.com/bfs/vc/cd9443a37ce08ec5b3df65166107f7cae23172e3.jpg
+                            img_width: 1939
+                          - img_height: 2902
+                            img_size: 1996
+                            img_src: http://i0.hdslb.com/bfs/vc/8c282a9d76372c4ff3cc27b92fbeb2feb6b45767.jpg
+                            img_width: 1954
+                          - img_height: 5728
+                            img_size: 6070
+                            img_src: http://i0.hdslb.com/bfs/vc/a9e0163001ce17f996b205f95627ea550b5793db.jpg
+                            img_width: 3778
+                        poster_uid: 2244861
+                        title: 边边封面
+                        upload_time: 1504255746
+                      user:
+                        head_url: http://i2.hdslb.com/bfs/face/7fd263548d587465b9f2ad5797e483b6c9182941.jpg
+                        name: Slancx
+                        uid: 2244861
+                message: success
+                msg: success
+  "/link_draw/v2/Doc/list":
+    servers:
+      - url: https://api.vc.bilibili.com
+    get:
+      tags:
+        - album
+      summary: 获取画友列表
+      description: |-
+        来源文档: `docs/album/list.md`
+
+        认证方式：Cookie（SESSDSTA）
+      operationId: album_get_api_link_draw_v2_Doc_list
+      deprecated: true
+      "x-bili-doc": docs/album/list.md
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: category
+          in: query
+          required: true
+          description: "类型；必要性: 必要；all：全部; illustration：插画; comic：漫画; draw：其他"
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: true
+          description: "排序方式；必要性: 必要；hot：最热; new：最新"
+          schema:
+            type: string
+        - name: page_num
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: page_size
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要；默认为45"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            item:
+                              type: object
+                              properties:
+                                already_liked:
+                                  type: integer
+                                already_voted:
+                                  type: integer
+                                category:
+                                  type: string
+                                doc_id:
+                                  type: integer
+                                pictures:
+                                  type: array
+                                  items:
+                                    type: string
+                                    nullable: true
+                                poster_uid:
+                                  type: integer
+                                title:
+                                  type: string
+                                upload_time:
+                                  type: integer
+                            user:
+                              type: object
+                              properties:
+                                head_url:
+                                  type: string
+                                name:
+                                  type: string
+                                uid:
+                                  type: integer
+                      total_count:
+                        type: integer
+                  message:
+                    type: string
+                  msg:
+                    type: string
+              example:
+                code: 0
+                data:
+                  items:
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: draw
+                        doc_id: 99421434
+                        pictures:
+                          - img_height: 1760
+                            img_size: 4147
+                            img_src: https://i0.hdslb.com/bfs/album/5191163a4f1a2e567adda32f4dd6d4c024455d8d.png
+                            img_width: 2286
+                          - img_height: 1218
+                            img_size: 885
+                            img_src: https://i0.hdslb.com/bfs/album/74943ba725ee352d95e8356d9c7f823b329e51bf.png
+                            img_width: 812
+                          - img_height: 1218
+                            img_size: 892
+                            img_src: https://i0.hdslb.com/bfs/album/c0b17e496963203fb966ea046bddcc0d26dee066.png
+                            img_width: 812
+                        poster_uid: 1403138
+                        title: ufotable 剧场版
+                        upload_time: 1606386642
+                      user:
+                        head_url: https://i0.hdslb.com/bfs/face/member/noface.jpg
+                        name: 莉莎娜
+                        uid: 1403138
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: illustration
+                        doc_id: 3674543
+                        pictures:
+                          - img_height: 4724
+                            img_size: 5314
+                            img_src: https://i0.hdslb.com/bfs/album/c52e9b3a1fa307095cac0e82f5932baba4f0a286.png
+                            img_width: 6142
+                        poster_uid: 5030761
+                        title: 小02
+                        upload_time: 1524970836
+                      user:
+                        head_url: https://i0.hdslb.com/bfs/face/2feef28d962b0e5c8bbd573cffe84d5e13277747.jpg
+                        name: 深井玑
+                        uid: 5030761
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: illustration
+                        doc_id: 979620
+                        pictures:
+                          - img_height: 1051
+                            img_size: 549
+                            img_src: https://i0.hdslb.com/bfs/vc/8f5342382b5c92a14cd37f93e887124813ba2163.jpg
+                            img_width: 1920
+                        poster_uid: 401154
+                        title: 八云家的早晨
+                        upload_time: 1510916676
+                      user:
+                        head_url: https://i1.hdslb.com/bfs/face/4c57866c6c8f21ff2fc8577369a613ed8397fae8.jpg
+                        name: oO大黄Oo
+                        uid: 401154
+                  total_count: 500
+                message: success
+                msg: success
+  "/link_draw/v2/Photo/index":
+    servers:
+      - url: https://api.vc.bilibili.com
+    get:
+      tags:
+        - album
+      summary: 获取摄影首页列表
+      description: |-
+        来源文档: `docs/album/list.md`
+
+        认证方式：Cookie（SESSDSTA）
+      operationId: album_get_api_link_draw_v2_Photo_index
+      deprecated: true
+      "x-bili-doc": docs/album/list.md
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "排序方式；必要性: 必要；recommend：推荐"
+          schema:
+            type: string
+        - name: page_num
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: page_size
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要；默认为45"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            item:
+                              type: object
+                              properties:
+                                already_liked:
+                                  type: integer
+                                already_voted:
+                                  type: integer
+                                category:
+                                  type: string
+                                doc_id:
+                                  type: integer
+                                pictures:
+                                  type: array
+                                  items:
+                                    type: string
+                                    nullable: true
+                                poster_uid:
+                                  type: integer
+                                title:
+                                  type: string
+                                upload_time:
+                                  type: integer
+                            user:
+                              type: object
+                              properties:
+                                head_url:
+                                  type: string
+                                name:
+                                  type: string
+                                uid:
+                                  type: integer
+                      total_count:
+                        type: integer
+                  message:
+                    type: string
+                  msg:
+                    type: string
+              example:
+                code: 0
+                data:
+                  items:
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: cos
+                        doc_id: 1164937
+                        pictures:
+                          - img_height: 3623
+                            img_size: 3501
+                            img_src: https://i0.hdslb.com/bfs/album/07019ac09fa0bc63a6403eb28db1222792ab4768.jpg
+                            img_width: 2048
+                          - img_height: 3072
+                            img_size: 3173
+                            img_src: https://i0.hdslb.com/bfs/album/469cdb91f88822cbaf9639b2fa12b0a481e3ac60.jpg
+                            img_width: 2048
+                          - img_height: 1365
+                            img_size: 1788
+                            img_src: https://i0.hdslb.com/bfs/album/61d5a369f93debbc3187026fd35df8f994156f3b.jpg
+                            img_width: 2048
+                        poster_uid: 2487587
+                        title: COS 明日香
+                        upload_time: 1512184831
+                      user:
+                        head_url: https://i0.hdslb.com/bfs/face/4cd0d05708c4826737eef2cf3c5cb3c5361a2a2a.jpg
+                        name: 是茶茶茶茶子呀
+                        uid: 2487587
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: cos
+                        doc_id: 1225984
+                        pictures:
+                          - img_height: 1080
+                            img_size: 315
+                            img_src: https://i0.hdslb.com/bfs/album/6ba1d9a136566c21a3950c8707a6c3b3121b81bb.jpg
+                            img_width: 1728
+                          - img_height: 1620
+                            img_size: 348
+                            img_src: https://i0.hdslb.com/bfs/album/be5d659cde3b17c8ec60db503e33769a6a0183ae.jpg
+                            img_width: 1080
+                          - img_height: 1620
+                            img_size: 256
+                            img_src: https://i0.hdslb.com/bfs/album/14676962db356877a81b175024da24230305688e.jpg
+                            img_width: 1080
+                        poster_uid: 13104471
+                        title: 清月之辉——阎魔
+                        upload_time: 1512472775
+                      user:
+                        head_url: https://i1.hdslb.com/bfs/face/af36442eafccc5b743cc1aff7922d84fd9279005.jpg
+                        name: Shika小鹿鹿鹿
+                        uid: 13104471
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: cos
+                        doc_id: 1161521
+                        pictures:
+                          - img_height: 4000
+                            img_size: 7063
+                            img_src: https://i0.hdslb.com/bfs/album/41b7f22f31faedf0e6fb7ea694e5cd460ed01744.jpg
+                            img_width: 2667
+                          - img_height: 2667
+                            img_size: 5164
+                            img_src: https://i0.hdslb.com/bfs/album/66af6e9685516820a92aa959caf47776afd95899.jpg
+                            img_width: 4000
+                          - img_height: 2667
+                            img_size: 6863
+                            img_src: https://i0.hdslb.com/bfs/album/f69af7f3802aec88616e3d0567930eb74a0c0b49.jpg
+                            img_width: 4000
+                        poster_uid: 2651372
+                        title: "奥雅之光-异梦守护者"
+                        upload_time: 1512168749
+                      user:
+                        head_url: https://i1.hdslb.com/bfs/face/06285d510887ab8f08f3639de021273d31aa6e9f.jpg
+                        name: 假酒澡堂
+                        uid: 2651372
+                  total_count: 200
+                message: success
+                msg: success
+  "/link_draw/v2/Photo/list":
+    servers:
+      - url: https://api.vc.bilibili.com
+    get:
+      tags:
+        - album
+      summary: 获取摄影列表
+      description: |-
+        来源文档: `docs/album/list.md`
+
+        认证方式：Cookie（SESSDSTA）
+      operationId: album_get_api_link_draw_v2_Photo_list
+      deprecated: true
+      "x-bili-doc": docs/album/list.md
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: category
+          in: query
+          required: true
+          description: "类型；必要性: 必要；cos：Cosplay; sifu：私服"
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: true
+          description: "排序方式；必要性: 必要；hot：最热; new：最新"
+          schema:
+            type: string
+        - name: page_num
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: page_size
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要；默认为45"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            item:
+                              type: object
+                              properties:
+                                already_liked:
+                                  type: integer
+                                already_voted:
+                                  type: integer
+                                category:
+                                  type: string
+                                doc_id:
+                                  type: integer
+                                pictures:
+                                  type: array
+                                  items:
+                                    type: string
+                                    nullable: true
+                                poster_uid:
+                                  type: integer
+                                title:
+                                  type: string
+                                upload_time:
+                                  type: integer
+                            user:
+                              type: object
+                              properties:
+                                head_url:
+                                  type: string
+                                name:
+                                  type: string
+                                uid:
+                                  type: integer
+                      total_count:
+                        type: integer
+                  message:
+                    type: string
+                  msg:
+                    type: string
+              example:
+                code: 0
+                data:
+                  items:
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: cos
+                        doc_id: 1207334
+                        pictures:
+                          - img_height: 599
+                            img_size: 210
+                            img_src: http://i0.hdslb.com/bfs/album/323049c9389d31525ab301e22915a3343172216e.jpg
+                            img_width: 969
+                          - img_height: 2880
+                            img_size: 1369
+                            img_src: http://i0.hdslb.com/bfs/album/3e2fb000f8865092f378a480ab454fea3aa09380.jpg
+                            img_width: 1920
+                          - img_height: 2880
+                            img_size: 520
+                            img_src: http://i0.hdslb.com/bfs/album/b3aa55a8529935692be9a2d9e0ccf65e9bae6d87.jpg
+                            img_width: 1920
+                        poster_uid: 639050
+                        title: 式雪鸟
+                        upload_time: 1512360622
+                      user:
+                        head_url: http://i0.hdslb.com/bfs/face/cb5ea5f15e4503cc26598bd307faa2a5413f914f.jpg
+                        name: Mayuri阮陌
+                        uid: 639050
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: cos
+                        doc_id: 99103637
+                        pictures:
+                          - img_height: 2048
+                            img_size: 395
+                            img_src: http://i0.hdslb.com/bfs/album/99cfb9601146d85622d0950b4689e2016e827ca6.jpg
+                            img_width: 1366
+                        poster_uid: 55183010
+                        title: 雨波 cos少女前线 OTS14 cos
+                        upload_time: 1606070733
+                      user:
+                        head_url: http://i0.hdslb.com/bfs/face/9484cb85e2f3acc4fcc953deab4090424b5a5aa3.jpg
+                        name: HaneAme雨波
+                        uid: 55183010
+                    - item:
+                        already_liked: 0
+                        already_voted: 0
+                        category: cos
+                        doc_id: 99103785
+                        pictures:
+                          - img_height: 2048
+                            img_size: 601
+                            img_src: http://i0.hdslb.com/bfs/album/bfb54c1ef7b9891ab458f2171fb1c115b8c94147.jpg
+                            img_width: 1366
+                          - img_height: 2048
+                            img_size: 383
+                            img_src: http://i0.hdslb.com/bfs/album/2e8fd0d327cabc6ff9aa3fdc7f21d12949cd3774.jpg
+                            img_width: 1366
+                          - img_height: 1366
+                            img_size: 445
+                            img_src: http://i0.hdslb.com/bfs/album/82050a1badfd2cce0e3888b0de501da8d0052285.jpg
+                            img_width: 2048
+                        poster_uid: 55183010
+                        title: 雨波 cos 英雄联盟阿狸KDA cos
+                        upload_time: 1606071173
+                      user:
+                        head_url: http://i0.hdslb.com/bfs/face/9484cb85e2f3acc4fcc953deab4090424b5a5aa3.jpg
+                        name: HaneAme雨波
+                        uid: 55183010
+                  total_count: 500
+                message: success
+                msg: success
+  "/link_draw/v2/Photo/uper":
+    servers:
+      - url: https://api.vc.bilibili.com
+    get:
+      tags:
+        - album
+      summary: 获取摄影推荐作者
+      description: "来源文档: `docs/album/recommend_author.md`"
+      operationId: album_get_api_link_draw_v2_Photo_uper
+      deprecated: true
+      "x-bili-doc": docs/album/recommend_author.md
+      "x-bili-status": deprecated
+      parameters:
+        - name: num
+          in: query
+          required: false
+          description: "请求数量；必要性: 非必要；默认为6"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: array
+                    description: 信息本体
+                    items:
+                      type: object
+                      properties:
+                        uid:
+                          type: integer
+                          description: 作者mid
+                        head_url:
+                          type: string
+                          description: 头像url
+                        name:
+                          type: string
+                          description: 昵称
+                        is_followed:
+                          type: integer
+                          description: 0；作用尚不明确
+              example:
+                code: 0
+                data:
+                  - head_url: https://i2.hdslb.com/bfs/face/fa7ef3a5124e2ebfd2094e0bc2f42c752c1abd21.jpg
+                    is_followed: 0
+                    name: 幹物小幺
+                    uid: 36974706
+                  - head_url: https://i0.hdslb.com/bfs/face/c5400d25eb7700cd41d88dff5b800bd55ec27cfe.jpg
+                    is_followed: 0
+                    name: 您算哪根葱
+                    uid: 3223860
+                  - head_url: https://i2.hdslb.com/bfs/face/f38f000d4df21e9bea96d3573efdf81ae02f4ddf.jpg
+                    is_followed: 0
+                    name: 碳酸熊卡
+                    uid: 941228
+                message: success
+                msg: success
+  "/link_draw/v2/Vote/operate":
+    servers:
+      - url: https://api.vc.bilibili.com
+    post:
+      tags:
+        - album
+      summary: 点赞相簿
+      description: |-
+        来源文档: `docs/album/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: album_post_api_link_draw_v2_Vote_operate
+      deprecated: true
+      "x-bili-doc": docs/album/action.md
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                doc_id:
+                  type: integer
+                  description: "相簿id；必要性: 必要"
+                type:
+                  type: integer
+                  description: "操作方式；必要性: 必要；1：点赞; 2：取消赞"
+                csrf_token:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 非必要"
+              required:
+                - doc_id
+                - type
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 1：参数错误; 3：未登录; 110022：已经操作过了
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      type:
+                        type: integer
+                        description: 操作方式；1：点赞; 2：取消赞
+              example:
+                code: 0
+                data:
+                  type: 1
+                message: success
+                msg: success
+  "/photo_activity/v2/Activity/list":
+    servers:
+      - url: https://api.vc.bilibili.com
+    get:
+      tags:
+        - album
+      summary: 获取相簿热门活动列表
+      description: "来源文档: `docs/album/activity_list.md`"
+      operationId: album_get_api_photo_activity_v2_Activity_list
+      deprecated: true
+      "x-bili-doc": docs/album/activity_list.md
+      "x-bili-status": deprecated
+      parameters:
+        - name: type
+          in: query
+          required: false
+          description: "活动类型；必要性: 非必要；0：全部; 1：展示类; 2：比赛类"
+          schema:
+            type: integer
+        - name: biz
+          in: query
+          required: false
+          description: "分区；必要性: 非必要；0：全部; 1：画友; 2：摄影; 默认为0"
+          schema:
+            type: integer
+        - name: page_num
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为4"
+          schema:
+            type: integer
+        - name: page_size
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要；默认为0"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 1：参数错误
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      total_count:
+                        type: string
+                        description: 总计活动数
+                      items:
+                        type: array
+                        description: 活动列表
+                        items:
+                          type: object
+                          properties:
+                            cover:
+                              type: string
+                              description: 活动图片url
+                            title:
+                              type: string
+                              description: 活动标题
+                            link:
+                              type: string
+                              description: 活动页面url
+                            type:
+                              type: integer
+                              description: 活动类型；1：展示类; 2：比赛类
+                            biz:
+                              type: integer
+                              description: 所属分区；1：画友; 2：摄影
+                            tag:
+                              type: string
+                              description: 活动关联的TAG
+                            start_time:
+                              type: integer
+                              description: 开始时间；时间戳
+                            end_time:
+                              type: integer
+                              description: 结束时间；时间戳
+                            desc:
+                              type: string
+                              description: 备注
+                            desc_type:
+                              type: integer
+                              description: 活动状态；1：已结束; 2：进行中
+              example:
+                code: 0
+                data:
+                  items:
+                    - biz: 1
+                      cover: http://i0.hdslb.com/bfs/vc/344d175cf88f217ce8bd0f004a2c5e770eff2e03.png
+                      desc: 已结束
+                      desc_type: 1
+                      end_time: 1540915200
+                      link: https://www.bilibili.com/read/cv1102416
+                      start_time: 1535817600
+                      tag: ""
+                      title: "#月饼拟人#创作大赛！丰厚奖励等你来拿！"
+                      type: 1
+                    - biz: 1
+                      cover: http://i0.hdslb.com/bfs/vc/63d48fbc37f0142a9c72e06ebc950d4089f881d6.png
+                      desc: 已结束
+                      desc_type: 1
+                      end_time: 1534435200
+                      link: "https://www.bilibili.com/blackboard/activity-rkOlNomMQ.html"
+                      start_time: 1530720000
+                      tag: ISLAND同人绘画
+                      title: 「ISLAND」同人绘画大赛
+                      type: 2
+                    - biz: 1
+                      cover: http://i0.hdslb.com/bfs/vc/08d20bc6c10e1e310946ebaaf56c2c90c921644d.jpg
+                      desc: 已结束
+                      desc_type: 1
+                      end_time: 1528473600
+                      link: "https://www.bilibili.com/blackboard/activity-S1lV0Ot6M.html"
+                      start_time: 1525449600
+                      tag: 兄坑同人绘画大赛
+                      title: 我家大师兄脑子有坑同人绘画大赛
+                      type: 2
+                  total_count: 21
+                message: success
+                msg: success
+  "/user_plus/v1/Fav/add":
+    servers:
+      - url: https://api.vc.bilibili.com
+    post:
+      tags:
+        - album
+      summary: 收藏相簿
+      description: |-
+        来源文档: `docs/album/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: album_post_api_user_plus_v1_Fav_add
+      deprecated: true
+      "x-bili-doc": docs/album/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                fav_id:
+                  type: integer
+                  description: "相簿id；必要性: 必要"
+                biz_type:
+                  type: integer
+                  description: "2；必要性: 必要；作用尚不明确"
+                csrf_token:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 非必要"
+              required:
+                - fav_id
+                - biz_type
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：参数错误; -500：未登录; -507：已收藏"
+                  msg:
+                    type: string
+                    description: 错误信息；默认为OK
+                  message:
+                    type: string
+                    description: 错误信息；默认为OK
+                  data:
+                    type: array
+                    description: 空
+                    items:
+                      type: object
+              example:
+                code: 0
+                data: []
+                message: OK
+                msg: OK
+  "/user_plus/v1/Fav/delete":
+    servers:
+      - url: https://api.vc.bilibili.com
+    post:
+      tags:
+        - album
+      summary: 取消收藏相簿
+      description: |-
+        来源文档: `docs/album/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: album_post_api_user_plus_v1_Fav_delete
+      deprecated: true
+      "x-bili-doc": docs/album/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                fav_id:
+                  type: integer
+                  description: "相簿id；必要性: 必要"
+                biz_type:
+                  type: integer
+                  description: "2；必要性: 必要；作用尚不明确"
+                csrf_token:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 非必要"
+              required:
+                - fav_id
+                - biz_type
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：参数错误; -500：未登录"
+                  msg:
+                    type: string
+                    description: 错误信息；默认为OK
+                  message:
+                    type: string
+                    description: 错误信息；默认为OK
+                  data:
+                    type: array
+                    description: 空
+                    items:
+                      type: object
+              example:
+                code: 0
+                data: []
+                message: OK
+                msg: OK
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

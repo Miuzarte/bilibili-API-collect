@@ -185,15 +185,14 @@
 
 **示例：**
 
-查询互动视频`av73267982`下剧情图`155446`模块`5556092`的信息
+查询互动视频`av73267982`（`BV1UE411y7Wy`）当前剧情图`1762245`起始模块的信息（原示例剧情图`155446`已失效，返回`99003`）
 
 avid方式：
 
 ```shell
 curl -G 'https://api.bilibili.com/x/stein/edgeinfo_v2' \
 --data-urlencode 'aid=73267982' \
---data-urlencode 'graph_version=155446' \
---data-urlencode 'edge_id=5556092' \
+--data-urlencode 'graph_version=1762245' \
 -b 'SESSDATA=xxx'
 ```
 
@@ -202,8 +201,7 @@ bvid方式：
 ```shell
 curl -G 'https://api.bilibili.com/x/stein/edgeinfo_v2' \
 --data-urlencode 'bvid=BV1UE411y7Wy' \
---data-urlencode 'graph_version=155446' \
---data-urlencode 'edge_id=5556092' \
+--data-urlencode 'graph_version=1762245' \
 -b 'SESSDATA=xxx'
 ```
 

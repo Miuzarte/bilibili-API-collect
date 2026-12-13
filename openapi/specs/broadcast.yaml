@@ -1,0 +1,147 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - broadcast"
+  version: 1.0.0
+  description: 实时广播与视频内广播协议接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: broadcast
+    description: 实时广播与视频内广播协议接口
+paths:
+  "/x/web-interface/broadcast/servers":
+    get:
+      tags:
+        - broadcast
+      summary: 获取广播服务器地址
+      description: "来源文档: `docs/broadcast/readme.md`"
+      operationId: broadcast_get_x_web_interface_broadcast_servers
+      "x-bili-doc": docs/broadcast/readme.md
+      "x-bili-status": verified
+      parameters:
+        - name: platform
+          in: query
+          required: true
+          description: "平台选择；必要性: 必要；为web时输出域名; 其他时输出ip"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      domain:
+                        type: string
+                        description: 广播服务器url
+                      tcp_port:
+                        type: integer
+                        description: tcp端口
+                      ws_port:
+                        type: integer
+                        description: websocket端口
+                      wss_port:
+                        type: integer
+                        description: websocket ssl端口
+                      heartbeat:
+                        type: integer
+                        description: 最大心跳包间隔时间
+                      nodes:
+                        type: array
+                        description: 服务节点地址列表
+                        items:
+                          type: string
+                      backoff:
+                        type: object
+                        description: ？？？
+                        properties:
+                          max_delay:
+                            type: integer
+                            description: ？？？
+                          base_delay:
+                            type: integer
+                            description: ？？？
+                          factor:
+                            type: integer
+                            description: ？？？
+                          jitter:
+                            type: integer
+                            description: ？？？
+                      heartbeat_max:
+                        type: integer
+                        description: ？？？
+              example:
+                code: 0
+                data:
+                  backoff:
+                    base_delay: 3
+                    factor: 1.8
+                    jitter: 0.3
+                    max_delay: 300
+                  domain: broadcast.chat.bilibili.com
+                  heartbeat: 30
+                  heartbeat_max: 3
+                  nodes:
+                    - broadcast.chat.bilibili.com
+                  tcp_port: 7821
+                  ws_port: 7822
+                  wss_port: 7823
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体
