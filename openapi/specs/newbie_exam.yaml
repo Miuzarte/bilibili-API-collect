@@ -1,0 +1,1132 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - newbie_exam"
+  version: 1.0.0
+  description: 转正答题信息、拉取题目与提交操作接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: newbie_exam
+    description: 转正答题信息、拉取题目与提交操作接口
+paths:
+  "/x/answer/v4/base":
+    get:
+      tags:
+        - newbie_exam
+      summary: 拉取基础题
+      description: |-
+        来源文档: `docs/newbie_exam/fetch.md`
+
+        认证方式：Cookie或APP
+      operationId: newbie_exam_get_x_answer_v4_base
+      "x-bili-doc": docs/newbie_exam/fetch.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; 41014：答题过快或错误太多; 41020：用户基础题已通过; 41023：用户答题记录不存在"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      question:
+                        type: object
+                        description: 题目内容
+                        properties:
+                          id:
+                            type: integer
+                            description: "问题id；**问题id不代表题图，因为选项是打乱的**"
+                          number:
+                            type: integer
+                            description: 当前题号
+                          q_height:
+                            type: integer
+                            description: 问题部分总高度
+                          q_coord_y:
+                            type: integer
+                            description: 问题部分Y裁剪起始；当然是0
+                          image:
+                            type: string
+                            description: 题图url；题目文字+所有的选项文字排版成一张图，存储在bfs中
+                          from:
+                            type: string
+                            description: 问题来源页面url；如：“xx弹幕是否违规”所在的视频页
+                          options:
+                            type: array
+                            description: 选项列表
+                            items:
+                              type: object
+                              properties:
+                                number:
+                                  type: integer
+                                  description: 选项序号；如：1为A 2为B
+                                high:
+                                  type: integer
+                                  description: 选项部分总高度
+                                coord_y:
+                                  type: integer
+                                  description: 选项部分Y裁剪起始
+                                hash:
+                                  type: string
+                                  description: 选项hash；作为提交对应选项时应传参
+                          type_id:
+                            type: integer
+                            description: "题目父类型id；见[查询自选题分类](info.md#查询自选题分类); **注：36为基础题**"
+                          type_name:
+                            type: string
+                            description: 分院小电视提示文案；如：xx小电视
+                          type_image:
+                            type: string
+                            description: 分院小电视图标url
+              example:
+                code: 0
+                data:
+                  question:
+                    from: ""
+                    id: 6511
+                    image: https://i0.hdslb.com/bfs/member/9d7f1f1f0b7478a621d1b998a5a98982.png
+                    number: 1
+                    options:
+                      - coord_y: 38.4
+                        hash: f7619d6c2040d44f39dc87a7aa34fb9e
+                        high: 42
+                        number: 1
+                      - coord_y: 80.4
+                        hash: dce5140040f40ca4030783585684369d
+                        high: 42
+                        number: 2
+                    q_coord_y: 0
+                    q_height: 38.4
+                    type_id: 36
+                    type_image: https://i0.hdslb.com/bfs/face/7b67c0c0da64a6ab059ff49bb0d4b92988b91806.png
+                    type_name: 小电视校长
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/base/check":
+    post:
+      tags:
+        - newbie_exam
+      summary: "提交答题 - 提交基础题"
+      description: |-
+        来源文档: `docs/newbie_exam/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: newbie_exam_post_x_answer_v4_base_check
+      "x-bili-doc": docs/newbie_exam/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                question_id:
+                  type: integer
+                  description: "题目id；必要性: 必要；从[拉取基础题api](fetch.md#拉取基础题)获得"
+                ans_hash:
+                  type: string
+                  description: "选项hash；必要性: 必要；从[拉取基础题api](fetch.md#拉取基础题)获得"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - question_id
+                - ans_hash
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误; 41014：答题过快或错误太多; 41012：用户答题提交题目id不合法; 41020：用户基础题已通过; 41023：用户答题记录不存在"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      passed:
+                        type: boolean
+                        description: 选项是否正确；true：选项正确; false：选项错误
+              example:
+                code: 0
+                data:
+                  passed: true
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/captcha":
+    get:
+      tags:
+        - newbie_exam
+      summary: 获取验证码
+      description: |-
+        来源文档: `docs/newbie_exam/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: newbie_exam_get_x_answer_v4_captcha
+      "x-bili-doc": docs/newbie_exam/action.md
+      "x-bili-sign": app
+      "x-bili-status": "role-gated"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误; 41010：用户答题非法访问; 41014：答题过快或错误太多; 41020：用户基础题已通过; 41021：用户基础题未通过"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      type:
+                        type: string
+                        description: "验证码类型?；geetest：极验"
+                      gt:
+                        type: string
+                        description: 极验id
+                      challenge:
+                        type: string
+                        description: 极验key
+                      token:
+                        type: string
+                        description: "(?)"
+                      url:
+                        type: string
+                        description: "(?)"
+              example:
+                code: 0
+                data:
+                  challenge: 90a6e03e626e13ee186ddae0107c3ae2
+                  gt: abc55d1fb914cb110cfb4c232a4b4c35
+                  token: ""
+                  type: geetest
+                  url: ""
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/captcha/check":
+    post:
+      tags:
+        - newbie_exam
+      summary: 提交验证码
+      description: |-
+        来源文档: `docs/newbie_exam/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: newbie_exam_post_x_answer_v4_captcha_check
+      "x-bili-doc": docs/newbie_exam/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                types:
+                  type: integer
+                  description: "自选题分类(旧版)；必要性: 非必要；新版不需要此字段"
+                type:
+                  type: string
+                  description: "验证码类型；必要性: 非必要"
+                bilibili_token:
+                  type: string
+                  description: "必要性: 非必要"
+                bilibili_code:
+                  type: string
+                  description: "必要性: 非必要"
+                geetest_challenge:
+                  type: string
+                  description: "极验key；必要性: 非必要"
+                geetest_seccode:
+                  type: string
+                  description: "极验结果+\\；必要性: jordan；非必要"
+                geetest_validate:
+                  type: string
+                  description: "极验结果；必要性: 非必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token(位于cookie)；必要性: Cookie方式必要"
+              required:
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -105：验证码错误; -400：请求错误; 41010：用户答题非法访问; 41014：答题过快或错误太多; 41021：用户基础题未通过; 41031：自选题未通过"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/extra":
+    get:
+      tags:
+        - newbie_exam
+      summary: 拉取附加题
+      description: |-
+        来源文档: `docs/newbie_exam/fetch.md`
+
+        认证方式：Cookie或APP
+      operationId: newbie_exam_get_x_answer_v4_extra
+      "x-bili-doc": docs/newbie_exam/fetch.md
+      "x-bili-sign": app
+      "x-bili-status": "role-gated"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; 41014：答题过快或错误太多; 41021：用户基础题未通过; 41023：用户答题记录不存在; 41054：用户附加题已通过"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      question:
+                        type: object
+                        properties:
+                          from:
+                            type: string
+                          id:
+                            type: integer
+                          image:
+                            type: string
+                          number:
+                            type: integer
+                          options:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                coord_y:
+                                  type: number
+                                hash:
+                                  type: string
+                                high:
+                                  type: integer
+                                number:
+                                  type: integer
+                          q_coord_y:
+                            type: integer
+                          q_height:
+                            type: number
+                          type_id:
+                            type: integer
+                          type_image:
+                            type: string
+                          type_name:
+                            type: string
+              example:
+                code: 0
+                data:
+                  question:
+                    from: https://www.bilibili.com/video/av14659093
+                    id: 11492
+                    image: https://i0.hdslb.com/bfs/member/b6c846613bd0b44cd7c8af1d83e3f0c2.png
+                    number: 44
+                    options:
+                      - coord_y: 76.8
+                        hash: ca15e6009047cf82358c50ab90fd8d9e
+                        high: 42
+                        number: 1
+                      - coord_y: 118.8
+                        hash: 60e86a1c736c68da3462f66377e4e8ca
+                        high: 42
+                        number: 2
+                    q_coord_y: 0
+                    q_height: 76.8
+                    type_id: 36
+                    type_image: https://i0.hdslb.com/bfs/face/7b67c0c0da64a6ab059ff49bb0d4b92988b91806.png
+                    type_name: 小电视校长
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/pro":
+    get:
+      tags:
+        - newbie_exam
+      summary: 拉取自选题
+      description: |-
+        来源文档: `docs/newbie_exam/fetch.md`
+
+        认证方式：Cookie或APP
+      operationId: newbie_exam_get_x_answer_v4_pro
+      "x-bili-doc": docs/newbie_exam/fetch.md
+      "x-bili-sign": app
+      "x-bili-status": "role-gated"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; 41014：答题过快或错误太多; 41021：用户基础题未通过; 41023：用户答题记录不存在; 41051：用户答题验证码未通过; 41055：基础附加题未通过"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      question:
+                        type: object
+                        properties:
+                          from:
+                            type: string
+                          id:
+                            type: integer
+                          image:
+                            type: string
+                          number:
+                            type: integer
+                          options:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                coord_y:
+                                  type: number
+                                hash:
+                                  type: string
+                                high:
+                                  type: integer
+                                number:
+                                  type: integer
+                          q_coord_y:
+                            type: integer
+                          q_height:
+                            type: number
+                          type_id:
+                            type: integer
+                          type_image:
+                            type: string
+                          type_name:
+                            type: string
+              example:
+                code: 0
+                data:
+                  question:
+                    from: ""
+                    id: 824
+                    image: https://i0.hdslb.com/bfs/member/417e02be5652f79d0312fa2fcee28869.png
+                    number: 54
+                    options:
+                      - coord_y: 38.4
+                        hash: c4574c23cf728c19abeab3e7525258d4
+                        high: 42
+                        number: 1
+                      - coord_y: 80.4
+                        hash: ffd48760758fbb8a2c183d1d04f692f8
+                        high: 42
+                        number: 2
+                      - coord_y: 122.4
+                        hash: 898d414dff49fe20c4a1da1e148fadb2
+                        high: 42
+                        number: 3
+                    q_coord_y: 0
+                    q_height: 38.4
+                    type_id: 1
+                    type_image: https://i0.hdslb.com/bfs/face/6590bee26086fed66ee7cc5bac26a32d2f733037.png
+                    type_name: 游戏小电视
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/pro/check":
+    post:
+      tags:
+        - newbie_exam
+      summary: "提交答题 - 提交自选题"
+      description: |-
+        来源文档: `docs/newbie_exam/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: newbie_exam_post_x_answer_v4_pro_check
+      "x-bili-doc": docs/newbie_exam/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                question_id:
+                  type: integer
+                  description: "题目id；必要性: 必要；从[拉取基础题api](fetch.md#拉取基础题)获得"
+                ans_hash:
+                  type: string
+                  description: "选项hash；必要性: 必要；从[拉取基础题api](fetch.md#拉取基础题)获得"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - question_id
+                - ans_hash
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误; 41014：答题过快或错误太多; 41012：用户答题提交题目id不合法; 41023：用户答题记录不存在; 41026：获取用户DB题目信息异常"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      passed:
+                        type: boolean
+                        description: true；恒为true
+              example:
+                code: 0
+                data:
+                  passed: true
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/pro/type":
+    get:
+      tags:
+        - newbie_exam
+      summary: 查询自选题分类
+      description: |-
+        来源文档: `docs/newbie_exam/info.md`
+
+        认证方式：Cookie或APP
+      operationId: newbie_exam_get_x_answer_v4_pro_type
+      "x-bili-doc": docs/newbie_exam/info.md
+      "x-bili-sign": app
+      "x-bili-status": "role-gated"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        fields:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              id:
+                                type: integer
+                              name:
+                                type: string
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                  message:
+                    type: string
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  - fields:
+                      - id: 8
+                        name: 动作射击
+                      - id: 9
+                        name: 冒险格斗
+                      - id: 12
+                        name: "策略模拟 "
+                    id: 1
+                    name: 游戏
+                  - fields:
+                      - id: 15
+                        name: "纪录片 "
+                      - id: 16
+                        name: "电影 "
+                      - id: 17
+                        name: "电视剧 "
+                    id: 2
+                    name: 影视
+                  - fields:
+                      - id: 18
+                        name: "军事 "
+                      - id: 19
+                        name: "地理 "
+                      - id: 20
+                        name: "历史 "
+                    id: 3
+                    name: 科技
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/pro/type/check":
+    post:
+      tags:
+        - newbie_exam
+      summary: 提交自选题分类
+      description: |-
+        来源文档: `docs/newbie_exam/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: newbie_exam_post_x_answer_v4_pro_type_check
+      "x-bili-doc": docs/newbie_exam/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                types:
+                  type: integer
+                  description: "自选题分类(新版)；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token(位于cookie)；必要性: Cookie方式必要"
+              required:
+                - types
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误; 41010：用户答题非法访问; 41014：答题过快或错误太多; 41021：用户基础题未通过; 41031：自选题未通过; 41052：用户题目类型不合法; 41055：基础附加题未通过"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/result":
+    get:
+      tags:
+        - newbie_exam
+      summary: 查询答题结果
+      description: |-
+        来源文档: `docs/newbie_exam/info.md`
+
+        认证方式：无
+      operationId: newbie_exam_get_x_answer_v4_result
+      "x-bili-doc": docs/newbie_exam/info.md
+      "x-bili-status": verified
+      parameters:
+        - name: hid
+          in: query
+          required: true
+          description: "答题会话id；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      can_show_rank_btn:
+                        type: boolean
+                      face:
+                        type: string
+                      first_pass:
+                        type: integer
+                      hid:
+                        type: integer
+                      is_same_user:
+                        type: boolean
+                      level:
+                        type: integer
+                      main_tids:
+                        type: array
+                        items:
+                          type: object
+                      member:
+                        type: integer
+                      mid:
+                        type: integer
+                      permission:
+                        type: object
+                        properties:
+                          color_dm:
+                            type: boolean
+                          reply:
+                            type: boolean
+                      power:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            score:
+                              type: integer
+                      power_result:
+                        type: string
+                        nullable: true
+                      question_types:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            name:
+                              type: string
+                      score:
+                        type: integer
+                      score_rate:
+                        type: integer
+                      share:
+                        type: object
+                        properties:
+                          content:
+                            type: string
+                          short_content:
+                            type: string
+                      start_time:
+                        type: integer
+                      status:
+                        type: string
+                      sub_tids:
+                        type: array
+                        items:
+                          type: object
+                      uname:
+                        type: string
+                      video_info:
+                        type: object
+                        properties:
+                          img:
+                            type: string
+                          name:
+                            type: string
+                          up_num:
+                            type: string
+                          url:
+                            type: string
+                          watch_num:
+                            type: string
+                      view_more:
+                        type: string
+                  message:
+                    type: string
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  can_show_rank_btn: false
+                  face: http://i0.hdslb.com/bfs/face/cd83d4cdbfb521455c168eaa181915b40cb664d1.jpg
+                  first_pass: 0
+                  hid: 1615088061307609
+                  is_same_user: true
+                  level: 0
+                  main_tids: []
+                  member: 0
+                  mid: 1386643599
+                  permission:
+                    color_dm: true
+                    reply: true
+                  power:
+                    - name: 动画
+                      score: 0
+                    - name: 艺术
+                      score: 0
+                    - name: 游戏
+                      score: 5
+                  power_result: null
+                  question_types:
+                    - id: 12
+                      name: "策略模拟 "
+                    - id: 13
+                      name: "角色扮演 "
+                    - id: 14
+                      name: "音乐体育 "
+                  score: 70
+                  score_rate: 84
+                  share:
+                    content: ""
+                    short_content: ""
+                  start_time: 1615088061
+                  status: succeed
+                  sub_tids: []
+                  uname: 眉凭铱ひ前非
+                  video_info:
+                    img: ""
+                    name: ""
+                    up_num: ""
+                    url: ""
+                    watch_num: ""
+                  view_more: ""
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/status":
+    get:
+      tags:
+        - newbie_exam
+      summary: 查询答题状态
+      description: |-
+        来源文档: `docs/newbie_exam/info.md`
+
+        认证方式：Cookie或APP
+      operationId: newbie_exam_get_x_answer_v4_status
+      "x-bili-doc": docs/newbie_exam/info.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      edition:
+                        type: integer
+                      first_answer:
+                        type: integer
+                      hid:
+                        type: integer
+                      in_reg_audit:
+                        type: boolean
+                      mid:
+                        type: integer
+                      number:
+                        type: integer
+                      progress:
+                        type: string
+                      result:
+                        type: string
+                      rewards:
+                        type: string
+                        nullable: true
+                      score:
+                        type: integer
+                      stage:
+                        type: string
+                      start_time:
+                        type: integer
+                      status:
+                        type: integer
+                      text:
+                        type: string
+                      url:
+                        type: string
+                      version:
+                        type: string
+                  message:
+                    type: string
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  edition: 0
+                  first_answer: 2
+                  hid: 1623207905520705
+                  in_reg_audit: false
+                  mid: 293793435
+                  number: 2
+                  progress: "3"
+                  result: failed
+                  rewards: null
+                  score: 2
+                  stage: base
+                  start_time: 1623207905
+                  status: 2
+                  text: 继续答题
+                  url: "https://www.bilibili.com/h5/newbie/entry?navhide=1"
+                  version: v4
+                message: "0"
+                ttl: 1
+  "/x/answer/v4/submit":
+    post:
+      tags:
+        - newbie_exam
+      summary: 提前交卷
+      description: |-
+        来源文档: `docs/newbie_exam/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: newbie_exam_post_x_answer_v4_submit
+      "x-bili-doc": docs/newbie_exam/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                csrf:
+                  type: string
+                  description: "CSRF Token(位于cookie)；必要性: Cookie方式必要"
+              required:
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误; 41014：答题过快或错误太多; 41023：用户答题记录不存在; 41031：自选题未通过"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      hid:
+                        type: integer
+                        description: 答题会话id
+                      mid:
+                        type: integer
+                        description: 答题用户mid
+                      score:
+                        type: integer
+                        description: 得分
+                      status:
+                        type: integer
+                        description: "0"
+                      number:
+                        type: integer
+                        description: "0"
+                      result:
+                        type: string
+                        description: succeed
+                      stage:
+                        type: string
+                        description: result
+                      version:
+                        type: string
+                        description: 版本；目前为v4
+                      start_time:
+                        type: integer
+                        description: 本次答题开始时间；时间戳
+                      first_answer:
+                        type: integer
+                        description: "0"
+                      progress:
+                        type: string
+                      text:
+                        type: string
+                      url:
+                        type: string
+                      in_reg_audit:
+                        type: boolean
+                      edition:
+                        type: integer
+                        description: 答题版本；0：旧版（40+10+50）; 2：新版（40+30+30）
+                      rewards:
+                        type: string
+                        nullable: true
+                      captcha:
+                        type: integer
+                        description: "1"
+              example:
+                code: 0
+                data:
+                  captcha: 1
+                  edition: 0
+                  first_answer: 0
+                  hid: 1623207905520705
+                  in_reg_audit: false
+                  mid: 293793435
+                  number: 0
+                  progress: ""
+                  result: succeed
+                  rewards: null
+                  score: 63
+                  stage: result
+                  start_time: 1636889218
+                  status: 3
+                  text: ""
+                  url: ""
+                  version: v4
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

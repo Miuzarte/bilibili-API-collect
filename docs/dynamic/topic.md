@@ -5516,7 +5516,7 @@ curl -G 'https://app.bilibili.com/x/topic/web/dynamic/rcmd?page_size=9'
 **示例:**
 
 ```shell
--curl -G 'https://api.bilibili.com/x/topic/pub/is_existed' \
+curl -G 'https://api.bilibili.com/x/topic/pub/is_existed' \
 --url-query 'topic=BW2025' \
 -b 'SESSDATA=xxx'
 ```

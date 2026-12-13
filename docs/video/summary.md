@@ -159,9 +159,9 @@ curl -G 'https://api.bilibili.com/x/web-interface/view/conclusion/get' \
 
 </details>
 
-## 点赞&点踩摘要
+## 点赞&点踩摘要（已失效）
 
-> https://api.bilibili.com/x/web-interface/view/conclusion/set
+> ~~https://api.bilibili.com/x/web-interface/view/conclusion/set~~（已失效，HTTP 404）
 
 *请求方式：POST*
 

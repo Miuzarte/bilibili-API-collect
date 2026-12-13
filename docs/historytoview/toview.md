@@ -65,9 +65,9 @@ curl 'https://api.bilibili.com/x/v2/history/toview/add' \
 
 </details>
 
-## 添加频道中所有视频到稍后再看
+## 添加频道中所有视频到稍后再看（已失效）
 
-> https://space.bilibili.com/ajax/channel/addAllToView
+> ~~https://space.bilibili.com/ajax/channel/addAllToView~~（已失效，HTTP 404）
 
 *请求方式：POST*
 

@@ -1,0 +1,2329 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - article"
+  version: 1.0.0
+  description: 专栏文章、文集与互动操作接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: article
+    description: 专栏文章、文集与互动操作接口
+paths:
+  "/x/article/cards":
+    get:
+      tags:
+        - article
+      summary: 获取专栏显示卡片信息
+      description: |-
+        来源文档: `docs/article/card.md`
+
+        鉴权方式: 请求头 `Referer` 在 `.bilibili.com` 下
+
+        Referer 说明: 鉴权方式: 请求头 `Referer` 在 `.bilibili.com` 下
+      operationId: article_get_x_article_cards
+      "x-bili-doc": docs/article/card.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - WbiSign: []
+      parameters:
+        - name: ids
+          in: query
+          required: true
+          description: "被查询的 id 列表；必要性: 不必要；以 , 分隔, 可填视频完整 AV/BV 号, 专栏 CV 号, 直播间长短 lv 号 (可能会合并同类项)"
+          schema:
+            type: string
+        - name: web_location
+          in: query
+          required: true
+          description: "333.1305；必要性: 不必要"
+          schema:
+            type: string
+        - name: w_rid
+          in: query
+          required: true
+          description: "WBI 签名；必要性: 不必要；参见 [WBI 签名](../misc/sign/wbi.md)"
+          schema:
+            type: string
+        - name: wts
+          in: query
+          required: true
+          description: "UNIX 秒级时间戳；必要性: 不必要；参见 [WBI 签名](../misc/sign/wbi.md)"
+          schema:
+            type: number
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: number
+                    description: "返回值；0: 成功"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      area_v2_name:
+                        type: string
+                        description: 分区完整名称
+                      cover:
+                        type: string
+                        description: 直播封面
+                      face:
+                        type: string
+                        description: 主播头像
+                      live_status:
+                        type: number
+                        description: 直播状态
+                      online:
+                        type: number
+                        description: 在线人数
+                      pendent_ru:
+                        type: string
+                      pendent_ru_color:
+                        type: string
+                      pendent_ru_pic:
+                        type: string
+                      role:
+                        type: number
+                      room_id:
+                        type: number
+                        description: 直播间长 id
+                      title:
+                        type: string
+                        description: 直播间标题
+                      uid:
+                        type: number
+                        description: 主播 UID (mid)
+                      uname:
+                        type: string
+                        description: 主播用户名
+                      av2:
+                        type: object
+                        properties:
+                          aid:
+                            type: integer
+                          bvid:
+                            type: string
+                          cid:
+                            type: integer
+                          copyright:
+                            type: integer
+                          cover43:
+                            type: string
+                          ctime:
+                            type: integer
+                          desc:
+                            type: string
+                          dimension:
+                            type: object
+                            properties:
+                              height:
+                                type: integer
+                              rotate:
+                                type: integer
+                              width:
+                                type: integer
+                          duration:
+                            type: integer
+                          dynamic:
+                            type: string
+                          owner:
+                            type: object
+                            properties:
+                              face:
+                                type: string
+                              mid:
+                                type: integer
+                              name:
+                                type: string
+                          pic:
+                            type: string
+                          pubdate:
+                            type: integer
+                          rights:
+                            type: object
+                            properties:
+                              arc_pay:
+                                type: integer
+                              autoplay:
+                                type: integer
+                              bp:
+                                type: integer
+                              download:
+                                type: integer
+                              elec:
+                                type: integer
+                              hd5:
+                                type: integer
+                              is_cooperation:
+                                type: integer
+                              movie:
+                                type: integer
+                              no_background:
+                                type: integer
+                              no_reprint:
+                                type: integer
+                              pay:
+                                type: integer
+                              pay_free_watch:
+                                type: integer
+                              ugc_pay:
+                                type: integer
+                              ugc_pay_preview:
+                                type: integer
+                          short_link_v2:
+                            type: string
+                          stat:
+                            type: object
+                            properties:
+                              aid:
+                                type: integer
+                              coin:
+                                type: integer
+                              danmaku:
+                                type: integer
+                              dislike:
+                                type: integer
+                              favorite:
+                                type: integer
+                              his_rank:
+                                type: integer
+                              like:
+                                type: integer
+                              now_rank:
+                                type: integer
+                              reply:
+                                type: integer
+                              share:
+                                type: integer
+                              view:
+                                type: integer
+                              vt:
+                                type: integer
+                              vv:
+                                type: integer
+                          state:
+                            type: integer
+                          tid:
+                            type: integer
+                          title:
+                            type: string
+                          tname:
+                            type: string
+                          videos:
+                            type: integer
+                          vt_switch:
+                            type: boolean
+                      cv1:
+                        type: object
+                        properties:
+                          act_id:
+                            type: integer
+                          apply_time:
+                            type: string
+                          attributes:
+                            type: integer
+                          authenMark:
+                            type: string
+                            nullable: true
+                          author:
+                            type: object
+                            properties:
+                              face:
+                                type: string
+                              fans:
+                                type: integer
+                              level:
+                                type: integer
+                              mid:
+                                type: integer
+                              name:
+                                type: string
+                              nameplate:
+                                type: object
+                                properties:
+                                  condition:
+                                    type: string
+                                  image:
+                                    type: string
+                                  image_small:
+                                    type: string
+                                  level:
+                                    type: string
+                                  name:
+                                    type: string
+                                  nid:
+                                    type: integer
+                              official_verify:
+                                type: object
+                                properties:
+                                  desc:
+                                    type: string
+                                  type:
+                                    type: integer
+                              pendant:
+                                type: object
+                                properties:
+                                  expire:
+                                    type: integer
+                                  image:
+                                    type: string
+                                  name:
+                                    type: string
+                                  pid:
+                                    type: integer
+                              vip:
+                                type: object
+                                properties:
+                                  avatar_subscript:
+                                    type: integer
+                                  due_date:
+                                    type: integer
+                                  label:
+                                    type: object
+                                    properties:
+                                      label_theme:
+                                        type: string
+                                        nullable: true
+                                      path:
+                                        type: string
+                                        nullable: true
+                                      text:
+                                        type: string
+                                        nullable: true
+                                  nickname_color:
+                                    type: string
+                                  status:
+                                    type: integer
+                                  theme_type:
+                                    type: integer
+                                  type:
+                                    type: integer
+                                  vip_pay_type:
+                                    type: integer
+                          banner_url:
+                            type: string
+                          categories:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                name:
+                                  type: string
+                                parent_id:
+                                  type: integer
+                          category:
+                            type: object
+                            properties:
+                              id:
+                                type: integer
+                              name:
+                                type: string
+                              parent_id:
+                                type: integer
+                          check_state:
+                            type: integer
+                          check_time:
+                            type: string
+                          content_pic_list:
+                            type: string
+                            nullable: true
+                          cover_avid:
+                            type: integer
+                          ctime:
+                            type: integer
+                          dispute:
+                            type: string
+                            nullable: true
+                          dynamic:
+                            type: string
+                          id:
+                            type: integer
+                          image_urls:
+                            type: array
+                            items:
+                              type: string
+                          is_like:
+                            type: boolean
+                          list:
+                            type: object
+                            properties:
+                              apply_time:
+                                type: string
+                              articles_count:
+                                type: integer
+                              check_time:
+                                type: string
+                              ctime:
+                                type: integer
+                              id:
+                                type: integer
+                              image_url:
+                                type: string
+                              mid:
+                                type: integer
+                              name:
+                                type: string
+                              publish_time:
+                                type: integer
+                              read:
+                                type: integer
+                              reason:
+                                type: string
+                              state:
+                                type: integer
+                              summary:
+                                type: string
+                              update_time:
+                                type: integer
+                              words:
+                                type: integer
+                          media:
+                            type: object
+                            properties:
+                              area:
+                                type: string
+                              cover:
+                                type: string
+                              media_id:
+                                type: integer
+                              score:
+                                type: integer
+                              season_id:
+                                type: integer
+                              spoiler:
+                                type: integer
+                              title:
+                                type: string
+                              type_id:
+                                type: integer
+                              type_name:
+                                type: string
+                          mtime:
+                            type: integer
+                          origin_image_urls:
+                            type: array
+                            items:
+                              type: string
+                          origin_template_id:
+                            type: integer
+                          original:
+                            type: integer
+                          private_pub:
+                            type: integer
+                          publish_time:
+                            type: integer
+                          reprint:
+                            type: integer
+                          state:
+                            type: integer
+                          stats:
+                            type: object
+                            properties:
+                              coin:
+                                type: integer
+                              dislike:
+                                type: integer
+                              dynamic:
+                                type: integer
+                              favorite:
+                                type: integer
+                              like:
+                                type: integer
+                              reply:
+                                type: integer
+                              share:
+                                type: integer
+                              view:
+                                type: integer
+                          summary:
+                            type: string
+                          template_id:
+                            type: integer
+                          title:
+                            type: string
+                          top_video_info:
+                            type: string
+                            nullable: true
+                          type:
+                            type: integer
+                          words:
+                            type: integer
+                      cv2:
+                        type: object
+                        properties:
+                          act_id:
+                            type: integer
+                          apply_time:
+                            type: string
+                          authenMark:
+                            type: string
+                            nullable: true
+                          author:
+                            type: object
+                            properties:
+                              face:
+                                type: string
+                              fans:
+                                type: integer
+                              level:
+                                type: integer
+                              mid:
+                                type: integer
+                              name:
+                                type: string
+                              nameplate:
+                                type: object
+                                properties:
+                                  condition:
+                                    type: string
+                                  image:
+                                    type: string
+                                  image_small:
+                                    type: string
+                                  level:
+                                    type: string
+                                  name:
+                                    type: string
+                                  nid:
+                                    type: integer
+                              official_verify:
+                                type: object
+                                properties:
+                                  desc:
+                                    type: string
+                                  type:
+                                    type: integer
+                              pendant:
+                                type: object
+                                properties:
+                                  expire:
+                                    type: integer
+                                  image:
+                                    type: string
+                                  name:
+                                    type: string
+                                  pid:
+                                    type: integer
+                              vip:
+                                type: object
+                                properties:
+                                  avatar_subscript:
+                                    type: integer
+                                  due_date:
+                                    type: integer
+                                  label:
+                                    type: object
+                                    properties:
+                                      label_theme:
+                                        type: string
+                                        nullable: true
+                                      path:
+                                        type: string
+                                        nullable: true
+                                      text:
+                                        type: string
+                                        nullable: true
+                                  nickname_color:
+                                    type: string
+                                  status:
+                                    type: integer
+                                  theme_type:
+                                    type: integer
+                                  type:
+                                    type: integer
+                                  vip_pay_type:
+                                    type: integer
+                          banner_url:
+                            type: string
+                          categories:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                id:
+                                  type: integer
+                                name:
+                                  type: string
+                                parent_id:
+                                  type: integer
+                          category:
+                            type: object
+                            properties:
+                              id:
+                                type: integer
+                              name:
+                                type: string
+                              parent_id:
+                                type: integer
+                          check_state:
+                            type: integer
+                          check_time:
+                            type: string
+                          content_pic_list:
+                            type: string
+                            nullable: true
+                          cover_avid:
+                            type: integer
+                          ctime:
+                            type: integer
+                          dispute:
+                            type: string
+                            nullable: true
+                          id:
+                            type: integer
+                          image_urls:
+                            type: array
+                            items:
+                              type: string
+                          is_like:
+                            type: boolean
+                          list:
+                            type: string
+                            nullable: true
+                          media:
+                            type: object
+                            properties:
+                              area:
+                                type: string
+                              cover:
+                                type: string
+                              media_id:
+                                type: integer
+                              score:
+                                type: integer
+                              season_id:
+                                type: integer
+                              spoiler:
+                                type: integer
+                              title:
+                                type: string
+                              type_id:
+                                type: integer
+                              type_name:
+                                type: string
+                          mtime:
+                            type: integer
+                          origin_image_urls:
+                            type: array
+                            items:
+                              type: string
+                          origin_template_id:
+                            type: integer
+                          original:
+                            type: integer
+                          private_pub:
+                            type: integer
+                          publish_time:
+                            type: integer
+                          reprint:
+                            type: integer
+                          state:
+                            type: integer
+                          stats:
+                            type: object
+                            properties:
+                              coin:
+                                type: integer
+                              dislike:
+                                type: integer
+                              dynamic:
+                                type: integer
+                              favorite:
+                                type: integer
+                              like:
+                                type: integer
+                              reply:
+                                type: integer
+                              share:
+                                type: integer
+                              view:
+                                type: integer
+                          summary:
+                            type: string
+                          template_id:
+                            type: integer
+                          title:
+                            type: string
+                          top_video_info:
+                            type: string
+                            nullable: true
+                          type:
+                            type: integer
+                          words:
+                            type: integer
+                      lv5440:
+                        type: object
+                        properties:
+                          area_v2_name:
+                            type: string
+                          cover:
+                            type: string
+                          face:
+                            type: string
+                          live_status:
+                            type: integer
+                          online:
+                            type: integer
+                          pendent_ru:
+                            type: string
+                          pendent_ru_color:
+                            type: string
+                          pendent_ru_pic:
+                            type: string
+                          role:
+                            type: integer
+                          room_id:
+                            type: integer
+                          title:
+                            type: string
+                          uid:
+                            type: integer
+                          uname:
+                            type: string
+                  message:
+                    type: string
+                    description: 错误信息；成功时为 0
+                  ttl:
+                    type: number
+                    description: "1"
+              example:
+                code: 0
+                data:
+                  av2:
+                    aid: 2
+                    bvid: BV1xx411c7mD
+                    cid: 62131
+                    copyright: 2
+                    cover43: ""
+                    ctime: 1497344798
+                    desc: www
+                    dimension:
+                      height: 360
+                      rotate: 0
+                      width: 480
+                    duration: 2055
+                    dynamic: ""
+                    owner:
+                      face: https://i2.hdslb.com/bfs/face/ef0457addb24141e15dfac6fbf45293ccf1e32ab.jpg
+                      mid: 2
+                      name: 碧诗
+                    pic: http://static.hdslb.com/images/transparent.gif
+                    pubdate: 1252458549
+                    rights:
+                      arc_pay: 0
+                      autoplay: 1
+                      bp: 0
+                      download: 0
+                      elec: 0
+                      hd5: 0
+                      is_cooperation: 0
+                      movie: 0
+                      no_background: 0
+                      no_reprint: 0
+                      pay: 0
+                      pay_free_watch: 0
+                      ugc_pay: 0
+                      ugc_pay_preview: 0
+                    short_link_v2: https://b23.tv/BV1xx411c7mD
+                    stat:
+                      aid: 2
+                      coin: 38042
+                      danmaku: 121342
+                      dislike: 0
+                      favorite: 107375
+                      his_rank: 0
+                      like: 261036
+                      now_rank: 0
+                      reply: 86021
+                      share: 20052
+                      view: 4983587
+                      vt: 0
+                      vv: 0
+                    state: 0
+                    tid: 130
+                    title: 字幕君交流场所
+                    tname: 音乐综合
+                    videos: 1
+                    vt_switch: false
+                  cv1:
+                    act_id: 0
+                    apply_time: ""
+                    attributes: 24
+                    authenMark: null
+                    author:
+                      face: https://i1.hdslb.com/bfs/face/89fe260a17891fdadc3365a9698fee52796c7765.jpg
+                      fans: 0
+                      level: 0
+                      mid: 91221505
+                      name: 健行见远渐忘
+                      nameplate:
+                        condition: "2018.6.26-7.8某一天是年度大会员"
+                        image: https://i2.hdslb.com/bfs/face/421179426c929dfeaed4117461c83f5d07ffb148.png
+                        image_small: https://i1.hdslb.com/bfs/face/682001c2e1c2ae887bdf2a0e18eef61180c48f84.png
+                        level: 稀有勋章
+                        name: 大会员2018年度勋章
+                        nid: 74
+                      official_verify:
+                        desc: ""
+                        type: -1
+                      pendant:
+                        expire: 0
+                        image: https://i1.hdslb.com/bfs/face/7ae15f06f8c912435206a2578509d6bc77c12353.png
+                        name: 作文鬼才
+                        pid: 255
+                      vip:
+                        avatar_subscript: 1
+                        due_date: 0
+                        label:
+                          label_theme: annual_vip
+                          path: http://i0.hdslb.com/bfs/vip/label_annual.png
+                          text: 年度大会员
+                        nickname_color: "#FB7299"
+                        status: 1
+                        theme_type: 0
+                        type: 2
+                        vip_pay_type: 0
+                    banner_url: https://i0.hdslb.com/bfs/article/b1e1029c08d8ad1bb06460d736839a7741dd7925.jpg
+                    categories:
+                      - id: 3
+                        name: 生活
+                        parent_id: 0
+                      - id: 15
+                        name: 日常
+                        parent_id: 3
+                    category:
+                      id: 15
+                      name: 日常
+                      parent_id: 3
+                    check_state: 0
+                    check_time: ""
+                    content_pic_list: null
+                    cover_avid: 0
+                    ctime: 1497973729
+                    dispute: null
+                    dynamic: "It's now or never !"
+                    id: 1
+                    image_urls:
+                      - https://i0.hdslb.com/bfs/article/d2eedf1fd338bceca10099e2f7b33fa9017c859b.jpg
+                    is_like: false
+                    list:
+                      apply_time: ""
+                      articles_count: 0
+                      check_time: ""
+                      ctime: 1588601669
+                      id: 253534
+                      image_url: ""
+                      mid: 91221505
+                      name: 静夜思
+                      publish_time: 1625900652
+                      read: 0
+                      reason: ""
+                      state: 1
+                      summary: ""
+                      update_time: 1625900518
+                      words: 3059
+                    media:
+                      area: ""
+                      cover: ""
+                      media_id: 0
+                      score: 0
+                      season_id: 0
+                      spoiler: 0
+                      title: ""
+                      type_id: 0
+                      type_name: ""
+                    mtime: 1589209079
+                    origin_image_urls:
+                      - https://i0.hdslb.com/bfs/article/b1e1029c08d8ad1bb06460d736839a7741dd7925.jpg
+                    origin_template_id: 4
+                    original: 0
+                    private_pub: 0
+                    publish_time: 1519913233
+                    reprint: 0
+                    state: 0
+                    stats:
+                      coin: 2545
+                      dislike: 1
+                      dynamic: 0
+                      favorite: 17524
+                      like: 32489
+                      reply: 14399
+                      share: 616
+                      view: 1631442
+                    summary: 天空像是倾倒出的墨水，黑得静谧而深邃。黎明还远，光亮全无。夜不能寐。披衣，起床。茶香的弥漫，一盏灯的相伴。夜，你是我久别重逢的朋友，那一刹那的相见，带给了我久违的安思。如果不是梦魇的皮闹，我本不该投入
+                    template_id: 4
+                    title: 未知的光
+                    top_video_info: null
+                    type: 0
+                    words: 1190
+                  cv2:
+                    act_id: 0
+                    apply_time: ""
+                    authenMark: null
+                    author:
+                      face: http://i0.hdslb.com/bfs/face/ff6b51c3b339dae5f341d1693f52132ab11c86b6.jpg
+                      fans: 0
+                      level: 0
+                      mid: 144900660
+                      name: 专栏小天使
+                      nameplate:
+                        condition: ""
+                        image: ""
+                        image_small: ""
+                        level: ""
+                        name: ""
+                        nid: 0
+                      official_verify:
+                        desc: 专栏小天使 官方账号
+                        type: 0
+                      pendant:
+                        expire: 0
+                        image: ""
+                        name: ""
+                        pid: 0
+                      vip:
+                        avatar_subscript: 0
+                        due_date: 0
+                        label:
+                          label_theme: ""
+                          path: ""
+                          text: ""
+                        nickname_color: ""
+                        status: 0
+                        theme_type: 0
+                        type: 0
+                        vip_pay_type: 0
+                    banner_url: "https://i0.hdslb.com/bfs/article/131b1d41b857d5308f5bff36591d117bddc48d96.jpg@90p.webp"
+                    categories:
+                      - id: 3
+                        name: 生活
+                        parent_id: 0
+                      - id: 15
+                        name: 日常
+                        parent_id: 3
+                    category:
+                      id: 15
+                      name: 日常
+                      parent_id: 3
+                    check_state: 0
+                    check_time: ""
+                    content_pic_list: null
+                    cover_avid: 0
+                    ctime: 1497973871
+                    dispute: null
+                    id: 2
+                    image_urls:
+                      - https://i0.hdslb.com/bfs/article/0a72422ce8e77d8512f010d93b1b7f9bc4e64e52.jpg
+                    is_like: false
+                    list: null
+                    media:
+                      area: ""
+                      cover: ""
+                      media_id: 0
+                      score: 0
+                      season_id: 0
+                      spoiler: 0
+                      title: ""
+                      type_id: 0
+                      type_name: ""
+                    mtime: 1640696950
+                    origin_image_urls:
+                      - https://i0.hdslb.com/bfs/article/131b1d41b857d5308f5bff36591d117bddc48d96.jpg
+                    origin_template_id: 4
+                    original: 0
+                    private_pub: 0
+                    publish_time: 1509517123
+                    reprint: 1
+                    state: 0
+                    stats:
+                      coin: 3590
+                      dislike: 0
+                      dynamic: 0
+                      favorite: 5614
+                      like: 16956
+                      reply: 1944
+                      share: 371
+                      view: 1184187
+                    summary: |-
+                      欢迎各位使用Bilibili专栏，为了保证Bilibili专栏的内容质量，维护专栏的内容生态，让创作者和读者都拥有良好的使用体验和阅读体验，请各位谨遵以下规范条例：
+
+                      严令禁止条例
+                      bilibili严
+                    template_id: 4
+                    title: "专栏行为准则  "
+                    top_video_info: null
+                    type: 0
+                    words: 3711
+                  lv5440:
+                    area_v2_name: 历史·人文·综合
+                    cover: https://i0.hdslb.com/bfs/live/9fe50921ab9b49e80dcb398f65135191d1b8252c.jpg
+                    face: https://i0.hdslb.com/bfs/face/8f6a614a48a3813d90da7a11894ae56a59396fcd.jpg
+                    live_status: 2
+                    online: 0
+                    pendent_ru: ""
+                    pendent_ru_color: ""
+                    pendent_ru_pic: ""
+                    role: 0
+                    room_id: 5440
+                    title: 一场穿越20年的直播｜梦回千禧文学
+                    uid: 9617619
+                    uname: 哔哩哔哩直播
+                message: "0"
+                ttl: 1
+  "/x/article/favorites/add":
+    post:
+      tags:
+        - article
+      summary: 收藏文章
+      description: |-
+        来源文档: `docs/article/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: article_post_x_article_favorites_add
+      "x-bili-doc": docs/article/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  description: "文章cvid；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - id
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误; -404：无此项"
+                  message:
+                    type: string
+                    description: 错误信息；正确为success
+                  data:
+                    type: object
+                    description: 信息本体
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/article/like":
+    post:
+      tags:
+        - article
+      summary: 点赞文章
+      description: |-
+        来源文档: `docs/article/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: article_post_x_article_like
+      "x-bili-doc": docs/article/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  description: "文章cvid；必要性: 必要"
+                type:
+                  type: integer
+                  description: "操作方式；必要性: 必要；1：点赞; 2：取消赞"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - id
+                - type
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功 ; -101：账号未登录; -111：csrf校验失败; -400：请求错误; 10003：不存在该稿件; 65006：已赞过; 65004：取消点赞失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/article/list/web/articles":
+    get:
+      tags:
+        - article
+      summary: 获取文集基本信息
+      description: |-
+        来源文档: `docs/article/articles.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: article_get_x_article_list_web_articles
+      "x-bili-doc": docs/article/articles.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: "文集rlid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -404：无此信息"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: object
+                        description: 文集概览
+                        properties:
+                          id:
+                            type: integer
+                            description: 文集rlid
+                          mid:
+                            type: integer
+                            description: 文集作者mid
+                          name:
+                            type: string
+                            description: 文集名称
+                          image_url:
+                            type: string
+                            description: 文集封面图片url
+                          update_time:
+                            type: integer
+                            description: 文集更新时间；时间戳
+                          ctime:
+                            type: integer
+                            description: 文集创建时间；时间戳
+                          publish_time:
+                            type: integer
+                            description: 文集发布时间；时间戳
+                          summary:
+                            type: string
+                            description: 文集简介
+                          words:
+                            type: integer
+                            description: 文集字数
+                          read:
+                            type: integer
+                            description: 文集阅读量
+                          articles_count:
+                            type: integer
+                            description: 文集内文章数量
+                          state:
+                            type: integer
+                            description: 1或3；作用尚不明确
+                          reason:
+                            type: string
+                            description: 空；作用尚不明确
+                          apply_time:
+                            type: string
+                            description: 空；作用尚不明确
+                          check_time:
+                            type: string
+                            description: 空；作用尚不明确
+                      articles:
+                        type: array
+                        description: 文集内的文章列表
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 专栏cvid
+                            title:
+                              type: string
+                              description: 文章标题
+                            state:
+                              type: integer
+                              description: 0；作用尚不明确
+                            publish_time:
+                              type: integer
+                              description: 发布时间；秒时间戳
+                            words:
+                              type: integer
+                              description: 文章字数
+                            image_urls:
+                              type: array
+                              description: 文章封面
+                              items:
+                                type: object
+                            category:
+                              type: object
+                              description: 文章标签
+                              properties:
+                                id:
+                                  type: integer
+                                name:
+                                  type: string
+                                parent_id:
+                                  type: integer
+                            categories:
+                              type: array
+                              description: 文章标签列表
+                              items:
+                                type: object
+                                properties:
+                                  id:
+                                    type: string
+                                    nullable: true
+                                  name:
+                                    type: string
+                                    nullable: true
+                                  parent_id:
+                                    type: string
+                                    nullable: true
+                            summary:
+                              type: string
+                              description: 文章摘要
+                            stats:
+                              type: object
+                              description: 文章状态数信息
+                              properties:
+                                view:
+                                  type: integer
+                                  description: 阅读数
+                                favorite:
+                                  type: integer
+                                  description: 收藏数
+                                like:
+                                  type: integer
+                                  description: 点赞数
+                                dislike:
+                                  type: integer
+                                  description: 点踩数
+                                reply:
+                                  type: integer
+                                  description: 评论数
+                                share:
+                                  type: integer
+                                  description: 分享数
+                                coin:
+                                  type: integer
+                                  description: 投币数
+                                dynamic:
+                                  type: integer
+                                  description: 动态转发数
+                            like_state:
+                              type: integer
+                              description: 是否点赞；0：未点赞; 1：已点赞; 需要登录(Cookie) ; 未登录为0
+                      author:
+                        type: object
+                        description: 文集作者信息
+                        properties:
+                          mid:
+                            type: integer
+                            description: 作者mid
+                          name:
+                            type: string
+                            description: 作者昵称
+                          face:
+                            type: string
+                            description: 作者头像url
+                          official_verify:
+                            type: object
+                            description: 作者认证信息
+                            properties:
+                              desc:
+                                type: string
+                              type:
+                                type: integer
+                          nameplate:
+                            type: object
+                            description: 作者勋章
+                            properties:
+                              condition:
+                                type: string
+                              image:
+                                type: string
+                              image_small:
+                                type: string
+                              level:
+                                type: string
+                              name:
+                                type: string
+                              nid:
+                                type: integer
+                          vip:
+                            type: object
+                            description: 作者大会员状态
+                            properties:
+                              due_date:
+                                type: integer
+                              label:
+                                type: string
+                                nullable: true
+                              status:
+                                type: integer
+                              theme_type:
+                                type: integer
+                              type:
+                                type: integer
+                              vip_pay_type:
+                                type: integer
+                          pendant:
+                            type: object
+                            properties:
+                              expire:
+                                type: integer
+                              image:
+                                type: string
+                              name:
+                                type: string
+                              pid:
+                                type: integer
+                      last:
+                        type: object
+                        description: "-；作用尚不明确; 结构与data.articles[]中相似"
+                        properties:
+                          categories:
+                            type: array
+                            items:
+                              type: object
+                          category:
+                            type: object
+                            properties:
+                              id:
+                                type: integer
+                              name:
+                                type: string
+                              parent_id:
+                                type: integer
+                          id:
+                            type: integer
+                          image_urls:
+                            type: array
+                            items:
+                              type: object
+                          publish_time:
+                            type: integer
+                          state:
+                            type: integer
+                          summary:
+                            type: string
+                          title:
+                            type: string
+                          words:
+                            type: integer
+                      attention:
+                        type: boolean
+                        description: 是否关注文集作者；false：未关注; true：已关注; 需要登录(Cookie) ; 未登录为false
+              example:
+                code: 0
+                data:
+                  articles:
+                    - categories:
+                        - id: 17
+                          name: 科技
+                          parent_id: 0
+                        - id: 26
+                          name: 数码
+                          parent_id: 17
+                      category:
+                        id: 26
+                        name: 数码
+                        parent_id: 17
+                      id: 4815593
+                      image_urls:
+                        - https://i0.hdslb.com/bfs/article/00497c8df7130f22e5b953694b8931a22d32f133.jpg
+                      like_state: 0
+                      publish_time: 1582643908
+                      state: 0
+                      stats:
+                        coin: 10
+                        dislike: 0
+                        dynamic: 0
+                        favorite: 19
+                        like: 26
+                        reply: 19
+                        share: 6
+                        view: 578
+                      summary: 各位小可爱们大家好啊，终于可以结束我长达一年的咕咕了.........在这蝠想联翩的日子里也闲的没事，除了上课就是睡觉，还不如搞点事情哪个猿不想拥有自己的B站爬虫呢（误），当然自制一个B站的综合信息台也是可以的，比如显示粉丝数  获赞数（掉粉警告）于是就萌生了这个研究B站api的想法，以后也会继续不定期分享我的主体思路是利用Chrome中的F12工具进行分析，再用curl进行验证先从视频下手吧qwq我们以av2075941为例network检测下，有各种图片、视频、网页、js。。。。。的传输记录
+                      title: "【B站API】api研究笔记ep1-视频基本信息"
+                      words: 2906
+                    - categories:
+                        - id: 17
+                          name: 科技
+                          parent_id: 0
+                        - id: 26
+                          name: 数码
+                          parent_id: 17
+                      category:
+                        id: 26
+                        name: 数码
+                        parent_id: 17
+                      id: 4820548
+                      image_urls:
+                        - https://i0.hdslb.com/bfs/article/2416ee72759a5c2c8bba0f10d42e789fc0c0ae2b.jpg
+                      like_state: 0
+                      publish_time: 1582688189
+                      state: 0
+                      stats:
+                        coin: 1
+                        dislike: 0
+                        dynamic: 0
+                        favorite: 14
+                        like: 18
+                        reply: 14
+                        share: 1
+                        view: 737
+                      summary: "大家中午好鸭昨天我们研究了B站api的获取方法和使用方法 这一期我们继续分享另一个从网页中寻找api的方法以及研究视频的其他api接口以av170001为例首先打开视频，在F12的network下的监控中加载页面筛选XHR对象用搜索法的效率较低，不如我们直接进行筛选&观察通过对资源路径的观察可以猜到某些有关的项比如playurl有可能是播放的地址，pagelist可能是分P列表，view不就是昨天研究的『视频基本信息』吗通过继续分析我总结出了以下api这个可以在只想获取简介时应用，而不用处理多余"
+                      title: "【B站API】api研究笔记ep2-视频其他信息"
+                      words: 4319
+                    - categories:
+                        - id: 17
+                          name: 科技
+                          parent_id: 0
+                        - id: 26
+                          name: 数码
+                          parent_id: 17
+                      category:
+                        id: 26
+                        name: 数码
+                        parent_id: 17
+                      id: 5263184
+                      image_urls:
+                        - https://i0.hdslb.com/bfs/article/b520939046899303cfcac1511308eb87ede760d7.jpg
+                      like_state: 0
+                      publish_time: 1585045493
+                      state: 0
+                      stats:
+                        coin: 2
+                        dislike: 0
+                        dynamic: 0
+                        favorite: 9
+                        like: 13
+                        reply: 9
+                        share: 0
+                        view: 343
+                      summary: 昨天视频新编号BV上线了，所有视频的编号默认都变成了BVxxx，不再是avxxx，兼容在链接和搜索中输入av号，评论区和动态av和bv都可以一键传送显然日益增长的投稿量对于编号是个问题，int是有上限的，但一串“乱码”缺少了灵魂，还会让我们想到磁力链接或者熊掌盘的链接（手动狗头）看到av170001，我会想到“法克儿~~”，但看到BV17x411w7KC，我？？？？？其实av号并没有消失，只不过它已经隐藏于大众的视野里了，av和bv本质上是可以双向转换的方法一（电脑版推荐）：打开一个视频，会发现
+                      title: "【B站API】api研究笔记Special-AV与BV互转"
+                      words: 1472
+                  attention: true
+                  author:
+                    face: http://i1.hdslb.com/bfs/face/aebb2639a0d47f2ce1fec0631f412eaf53d4a0be.jpg
+                    mid: 293793435
+                    name: 社会易姐QwQ
+                    nameplate:
+                      condition: "单个自制视频总播放数>=1万"
+                      image: http://i1.hdslb.com/bfs/face/2879cd5fb8518f7c6da75887994c1b2a7fe670bd.png
+                      image_small: http://i1.hdslb.com/bfs/face/6707c120e00a3445933308fd9b7bd9fad99e9ec4.png
+                      level: 普通勋章
+                      name: 青铜殿堂
+                      nid: 4
+                    official_verify:
+                      desc: ""
+                      type: -1
+                    pendant:
+                      expire: 0
+                      image: ""
+                      name: ""
+                      pid: 0
+                    vip:
+                      due_date: 0
+                      label: null
+                      status: 1
+                      theme_type: 0
+                      type: 2
+                      vip_pay_type: 0
+                  last:
+                    categories: []
+                    category:
+                      id: 0
+                      name: ""
+                      parent_id: 0
+                    id: 0
+                    image_urls: []
+                    publish_time: 0
+                    state: 0
+                    summary: ""
+                    title: ""
+                    words: 0
+                  list:
+                    apply_time: ""
+                    articles_count: 3
+                    check_time: ""
+                    ctime: 1582718126
+                    id: 207146
+                    image_url: https://i0.hdslb.com/bfs/article/96d2b3d2a72e6497a011c885ab9245c51507ce18.png
+                    mid: 293793435
+                    name: B站api研究笔记
+                    publish_time: 1585045493
+                    read: 1654
+                    reason: ""
+                    state: 1
+                    summary: ""
+                    update_time: 1585036952
+                    words: 8697
+                message: "0"
+                ttl: 1
+  "/x/article/view":
+    get:
+      tags:
+        - article
+      summary: 获取专栏正文内容
+      description: |-
+        来源文档: `docs/article/view.md`
+
+        鉴权方式: 请求头 `User-Agent`
+      operationId: article_get_x_article_view
+      "x-bili-doc": docs/article/view.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - WbiSign: []
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: "专栏文章 ID；必要性: 必要"
+          schema:
+            type: number
+        - name: gaia_source
+          in: query
+          required: true
+          description: "main_web；必要性: 不必要"
+          schema:
+            type: string
+        - name: w_rid
+          in: query
+          required: true
+          description: "WBI 签名；必要性: 不必要；参见 [WBI 签名](../misc/sign/wbi.md)"
+          schema:
+            type: string
+        - name: wts
+          in: query
+          required: true
+          description: "UNIX 秒级时间戳；必要性: 不必要；参见 [WBI 签名](../misc/sign/wbi.md)"
+          schema:
+            type: number
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: number
+                    description: "返回值；0: 成功; -352: 请求被风控; -400: 请求错误; -404: 啥都木有"
+                  data:
+                    type: object
+                    description: 数据本体；见下
+                    properties:
+                      act_id:
+                        type: number
+                        description: "操作 ID?"
+                      apply_time:
+                        type: string
+                        description: "应用时间?"
+                      attributes:
+                        type: number
+                        description: "属性位?；可能不存在"
+                      authenMark:
+                        type: string
+                        nullable: true
+                        description: "授权码?"
+                      author:
+                        type: object
+                        description: "作者信息；参考 [用户基本信息](../user/info.md)"
+                        properties:
+                          face:
+                            type: string
+                          fans:
+                            type: integer
+                          level:
+                            type: integer
+                          mid:
+                            type: integer
+                          name:
+                            type: string
+                          nameplate:
+                            type: object
+                            properties:
+                              condition:
+                                type: string
+                              image:
+                                type: string
+                              image_small:
+                                type: string
+                              level:
+                                type: string
+                              name:
+                                type: string
+                              nid:
+                                type: integer
+                          official_verify:
+                            type: object
+                            properties:
+                              desc:
+                                type: string
+                              type:
+                                type: integer
+                          pendant:
+                            type: object
+                            properties:
+                              expire:
+                                type: integer
+                              image:
+                                type: string
+                              name:
+                                type: string
+                              pid:
+                                type: integer
+                          vip:
+                            type: object
+                            properties:
+                              avatar_subscript:
+                                type: integer
+                              due_date:
+                                type: integer
+                              label:
+                                type: object
+                                properties:
+                                  label_theme:
+                                    type: string
+                                  path:
+                                    type: string
+                                  text:
+                                    type: string
+                              nickname_color:
+                                type: string
+                              status:
+                                type: integer
+                              theme_type:
+                                type: integer
+                              type:
+                                type: integer
+                              vip_pay_type:
+                                type: integer
+                      banner_url:
+                        type: string
+                        description: 文章头图 URL；空则为无
+                      categories:
+                        type: array
+                        description: "专栏分类信息；首项为主分区, 第二项为子分区"
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: number
+                              description: 分类 ID
+                            name:
+                              type: string
+                              description: 分类名称
+                            parent_id:
+                              type: number
+                              description: 父分类 ID
+                      category:
+                        type: object
+                        description: 专栏分类信息；子分区
+                        properties:
+                          id:
+                            type: integer
+                          name:
+                            type: string
+                          parent_id:
+                            type: integer
+                      check_state:
+                        type: number
+                        description: "检查状态?"
+                      check_time:
+                        type: string
+                        description: "检查时间?"
+                      content:
+                        type: string
+                        description: "文章内容；type 字段为 0 为 HTML, 3 为 JSON"
+                      content_pic_list:
+                        type: string
+                        description: "内容图片列表?"
+                      cover_avid:
+                        type: number
+                        description: 封面视频 AV 号；0 为无视频
+                      ctime:
+                        type: number
+                        description: 创建时间；UNIX 秒级时间戳
+                      dispute:
+                        type: string
+                        description: "争议信息?"
+                      dyn_id_str:
+                        type: string
+                        description: 动态 opus id
+                      dynamic:
+                        type: string
+                        description: "动态信息?；可能不存在"
+                      id:
+                        type: number
+                        description: 专栏文章 ID
+                      image_urls:
+                        type: array
+                        description: 图片 URL
+                        items:
+                          type: string
+                      is_like:
+                        type: boolean
+                        description: "是否喜欢?"
+                      keywords:
+                        type: string
+                        description: "关键词；以 , 分隔"
+                      list:
+                        type: object
+                        description: 文集信息；见下
+                        properties:
+                          apply_time:
+                            type: string
+                            description: 空
+                          articles_count:
+                            type: number
+                            description: "0"
+                          check_time:
+                            type: string
+                            description: 空
+                          ctime:
+                            type: number
+                            description: 创建时间；UNIX 秒级时间戳
+                          id:
+                            type: number
+                            description: 文集 ID
+                          image_url:
+                            type: string
+                            description: 文集封面 URL
+                          mid:
+                            type: number
+                            description: 作者 mid
+                          name:
+                            type: string
+                            description: 文集名称
+                          publish_time:
+                            type: number
+                            description: 最新发布时间；UNIX 秒级时间戳
+                          read:
+                            type: number
+                            description: "0"
+                          reason:
+                            type: string
+                            description: "审核不通过理由?"
+                          state:
+                            type: number
+                            description: 文集状态
+                          summary:
+                            type: string
+                            description: 文集描述
+                          update_time:
+                            type: number
+                            description: 文集更新时间；UNIX 秒级时间戳
+                          words:
+                            type: number
+                            description: 文集总词数
+                      media:
+                        type: object
+                        description: "媒体信息?"
+                        properties:
+                          area:
+                            type: string
+                          cover:
+                            type: string
+                          media_id:
+                            type: number
+                          score:
+                            type: number
+                          season_id:
+                            type: number
+                          spoiler:
+                            type: number
+                          title:
+                            type: string
+                          type_id:
+                            type: number
+                          type_name:
+                            type: string
+                      mtime:
+                        type: number
+                        description: 修改时间；UNIX 秒级时间戳
+                      opus:
+                        type: object
+                        description: "opus 信息；当 type 字段为 3 时存在, 包含了更加详细的富文本信息"
+                      origin_image_urls:
+                        type: array
+                        description: 原始图片 URL
+                        items:
+                          type: string
+                      origin_template_id:
+                        type: number
+                        description: "原始模板 ID?"
+                      original:
+                        type: number
+                        description: "是否原创；0: 非原创; 1: 原创"
+                      private_pub:
+                        type: number
+                        description: 仅自己可见
+                      publish_time:
+                        type: number
+                        description: 发布时间；UNIX 秒级时间戳
+                      reprint:
+                        type: number
+                        description: "是否允许转载；0: 不允许; 1: 允许规范转载"
+                      state:
+                        type: number
+                        description: 专栏状态
+                      stats:
+                        type: object
+                        description: 统计数据
+                        properties:
+                          coin:
+                            type: number
+                            description: 硬币数
+                          dislike:
+                            type: number
+                            description: 点踩数；0
+                          dynamic:
+                            type: number
+                            description: "动态数?"
+                          favorite:
+                            type: number
+                            description: 收藏数
+                          like:
+                            type: number
+                            description: 点赞数
+                          reply:
+                            type: number
+                            description: 回复数
+                          share:
+                            type: number
+                            description: 分享数
+                          view:
+                            type: number
+                            description: 查看数
+                      summary:
+                        type: string
+                        description: 专栏开头部分内容；纯文本
+                      tags:
+                        type: array
+                        description: 专栏标签
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                              description: 标签名
+                            tid:
+                              type: number
+                              description: 标签 ID
+                      template_id:
+                        type: number
+                        description: "模板 ID?"
+                      title:
+                        type: string
+                        description: 专栏标题
+                      top_video_info:
+                        type: string
+                        description: "封面食品信息?"
+                      total_art_num:
+                        type: number
+                        description: 作者总文章数
+                      type:
+                        type: number
+                        description: "类型?"
+                      version_id:
+                        type: number
+                        description: "版本 ID?"
+                      words:
+                        type: number
+                        description: 文章总词数
+                  message:
+                    type: string
+                    description: 错误信息；成功时为 0
+                  ttl:
+                    type: number
+                    description: "1"
+              example:
+                code: 0
+                data:
+                  act_id: 0
+                  apply_time: ""
+                  attributes: 24
+                  authenMark: null
+                  author:
+                    face: https://i1.hdslb.com/bfs/face/89fe260a17891fdadc3365a9698fee52796c7765.jpg
+                    fans: 3051
+                    level: 6
+                    mid: 91221505
+                    name: 健行见远渐忘
+                    nameplate:
+                      condition: "2018.6.26-7.8某一天是年度大会员"
+                      image: https://i0.hdslb.com/bfs/face/421179426c929dfeaed4117461c83f5d07ffb148.png
+                      image_small: https://i0.hdslb.com/bfs/face/682001c2e1c2ae887bdf2a0e18eef61180c48f84.png
+                      level: 稀有勋章
+                      name: 大会员2018年度勋章
+                      nid: 74
+                    official_verify:
+                      desc: ""
+                      type: -1
+                    pendant:
+                      expire: 0
+                      image: https://i1.hdslb.com/bfs/face/7ae15f06f8c912435206a2578509d6bc77c12353.png
+                      name: 作文鬼才
+                      pid: 255
+                    vip:
+                      avatar_subscript: 1
+                      due_date: 0
+                      label:
+                        label_theme: annual_vip
+                        path: http://i0.hdslb.com/bfs/vip/label_annual.png
+                        text: 年度大会员
+                      nickname_color: "#FB7299"
+                      status: 1
+                      theme_type: 0
+                      type: 2
+                      vip_pay_type: 0
+                  banner_url: https://i0.hdslb.com/bfs/article/b1e1029c08d8ad1bb06460d736839a7741dd7925.jpg
+                  categories:
+                    - id: 3
+                      name: 生活
+                      parent_id: 0
+                    - id: 15
+                      name: 日常
+                      parent_id: 3
+                  category:
+                    id: 15
+                    name: 日常
+                    parent_id: 3
+                  check_state: 0
+                  check_time: ""
+                  content: "<p>天空像是倾倒出的墨水，黑得静谧而深邃。黎明还远，光亮全无。</p><p>夜不能寐。披衣，起床。茶香的弥漫，一盏灯的相伴。夜，你是我久别重逢的朋友，那一刹那的相见，带给了我久违的安思。如果不是梦魇的皮闹，我本不该投入你的怀抱，此时此刻，万念侵扰，思绪咆哮。</p><p>台灯在角落里静静注视着我，不稳定的电流偶尔会吱吱作响。一切都像打在海绵上的水，渐渐消失，慢慢隐身于黑夜，独独留下我自己。一盏灯就可以把夜撕出个伤口，我似乎听到夜逃离光亮的脚步声，窸窸窣窣。它在蔓延，吞噬的野心已越过了窗沿。</p><p>我捧着茶杯，仿佛是在捧着一整个空间，凝重而诡异。茶香绕过茶杯脱落的瓷层向四周扩散，空气闻到了茶香，于是身边的气息似乎活跃了起来。转念一想，人生如茶。器皿的束缚不是茶香的归宿，所以人生的低谷也不是生命的全部。黑暗是光明的束缚，但光明却是黑暗的归宿。</p><p>灯光下，书架上一本金色题字的书的书名熠熠发光，我起身取下书，发现是海伦写的《假如给我三天光明》，我内心一热，忽然间有些感动。一个身体残疾的孩子，孱弱的身躯却支撑起了刚劲的灵魂。她的眼前一片漆黑，但内心世界却是光彩艳丽的。她的心中永远都有一抹无形的光，指引着她踏遍人生的路途。</p><p>时钟告诉我现在是凌晨四点。我舒展下筋骨，刚要起身，一只飞虫不偏不斜恰好闯入我的视线。灯光是它唯一的追寻。我不敢有任何的动作，只好也只能静静看着这只可爱的生灵。它好像不知道我是它的伙伴，也许它真的以为光亮是它唯一的追寻。但是我却欣慰于这突如其来的伙伴。光明可以带来很多东西，有时候也包括一份黑暗中的灵魂的一份安慰。我不忍打扰它与光明的约会，于是悄悄起身慢慢摸索着到了阳台。</p><p>阳台和我沉入了外面黑暗的梦乡。隐约可以听到一些不知名的昆虫在开着它们的舞会，我猜它们都端着无形的酒杯。它们在黑暗中买醉，因为明天的天明将是它们的散会。我有些感怀，也有些悲哀。</p><p>夜风股股咆哮着，我昂首顶住风头，仰望着漆黑的四周。很远很远处，灯塔若隐若现。它向来就是一头巨大的野兽，而此时它却空荡的像杯将尽的酒。它散发出柔弱的灯光在风中摇曳，忽明忽暗，像是一场与黑暗的决斗，随时都可能葬身在这黎明的前奏。</p><p>不忍心这惨烈的一幕，我踱步来到窗前。窗子很旧了，旧到已经无法再承受住时间的践踏了。可无论它多么陈旧，此时的它是神奇的——窗外黑暗窗内光。人心不也是一扇窗户吗？一半明媚一半伤。窗户把光亮的一面给了光明，人心是不是也应该把明媚的一半朝向世界呢？</p><p>屋内的灯倏忽闪了闪，我晃过神来，发现天边已经有抹淡红色了。黎明的脚步已经迈出了一半。那只与台灯约会的虫子似乎很满意，兴高采烈的向着呼之欲出的朝阳的方向窜去了。我望着它的背影，轻轻挥了挥手，心中暗念：“亲爱的朋友，恭喜你找到了属于自己的方向和追求，希望你能在光和热中接受生命的升华。”</p><p>天空见亮了，有点空灵，光晕中泛着感动。第一缕曙光穿透了云层，是的，我看到了，那一抹光，越来越近，越来越亮……</p>"
+                  content_pic_list: null
+                  cover_avid: 0
+                  ctime: 1497973729
+                  dispute: null
+                  dyn_id_str: "38554821905721204"
+                  dynamic: "It's now or never !"
+                  id: 1
+                  image_urls:
+                    - https://i0.hdslb.com/bfs/article/d2eedf1fd338bceca10099e2f7b33fa9017c859b.jpg
+                  is_like: false
+                  keywords: 天空像是倾倒出的墨水，黑得静谧而深邃。黎明还远，光亮全无。夜不能寐。披衣，起床。茶香的弥漫，一盏灯的相伴。夜，你是我久别重逢的朋友，那一刹那的相见，带给了我久违的安思。如果不是梦魇的皮闹，我本不该投入
+                  list:
+                    apply_time: ""
+                    articles_count: 0
+                    check_time: ""
+                    ctime: 1588601669
+                    id: 253534
+                    image_url: ""
+                    mid: 91221505
+                    name: 静夜思
+                    publish_time: 1625900652
+                    read: 0
+                    reason: ""
+                    state: 1
+                    summary: ""
+                    update_time: 1625900518
+                    words: 3059
+                  media:
+                    area: ""
+                    cover: ""
+                    media_id: 0
+                    score: 0
+                    season_id: 0
+                    spoiler: 0
+                    title: ""
+                    type_id: 0
+                    type_name: ""
+                  mtime: 1589209079
+                  origin_image_urls:
+                    - https://i0.hdslb.com/bfs/article/b1e1029c08d8ad1bb06460d736839a7741dd7925.jpg
+                  origin_template_id: 4
+                  original: 0
+                  private_pub: 0
+                  publish_time: 1519913233
+                  reprint: 0
+                  state: 0
+                  stats:
+                    coin: 2543
+                    dislike: 1
+                    dynamic: 0
+                    favorite: 17520
+                    like: 32484
+                    reply: 14399
+                    share: 616
+                    view: 1631212
+                  summary: 天空像是倾倒出的墨水，黑得静谧而深邃。黎明还远，光亮全无。夜不能寐。披衣，起床。茶香的弥漫，一盏灯的相伴。夜，你是我久别重逢的朋友，那一刹那的相见，带给了我久违的安思。如果不是梦魇的皮闹，我本不该投入
+                  tags:
+                    - name: 静夜思
+                      tid: 239416
+                  template_id: 4
+                  title: 未知的光
+                  top_video_info: null
+                  total_art_num: 5
+                  type: 0
+                  version_id: 0
+                  words: 1190
+                message: "0"
+                ttl: 1
+  "/x/article/viewinfo":
+    get:
+      tags:
+        - article
+      summary: 获取专栏文章基本信息
+      description: |-
+        来源文档: `docs/article/info.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: article_get_x_article_viewinfo
+      "x-bili-doc": docs/article/info.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: "专栏cvid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -404：无此信息"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      like:
+                        type: integer
+                        description: 是否点赞；0：未点赞; 1：已点赞; 需要登录(Cookie) ; 未登录为0
+                      attention:
+                        type: boolean
+                        description: 是否关注文章作者；false：未关注; true：已关注; 需要登录(Cookie) ; 未登录为false
+                      favorite:
+                        type: boolean
+                        description: 是否收藏；false：未收藏; true：已收藏; 需要登录(Cookie) ; 未登录为false
+                      coin:
+                        type: integer
+                        description: 为文章投币数
+                      stats:
+                        type: object
+                        description: 状态数信息
+                        properties:
+                          view:
+                            type: integer
+                            description: 阅读数
+                          favorite:
+                            type: integer
+                            description: 收藏数
+                          like:
+                            type: integer
+                            description: 点赞数
+                          dislike:
+                            type: integer
+                            description: 点踩数
+                          reply:
+                            type: integer
+                            description: 评论数
+                          share:
+                            type: integer
+                            description: 分享数
+                          coin:
+                            type: integer
+                            description: 投币数
+                          dynamic:
+                            type: integer
+                            description: 动态转发数
+                      title:
+                        type: string
+                        description: 文章标题
+                      banner_url:
+                        type: string
+                        description: 文章头图url
+                      mid:
+                        type: integer
+                        description: 文章作者mid
+                      author_name:
+                        type: string
+                        description: 文章作者昵称
+                      is_author:
+                        type: boolean
+                        description: true；作用尚不明确
+                      image_urls:
+                        type: array
+                        description: 动态封面
+                        items:
+                          type: string
+                      origin_image_urls:
+                        type: array
+                        description: 封面图片
+                        items:
+                          type: string
+                      shareable:
+                        type: boolean
+                        description: true；作用尚不明确
+                      show_later_watch:
+                        type: boolean
+                        description: true；作用尚不明确
+                      show_small_window:
+                        type: boolean
+                        description: true；作用尚不明确
+                      in_list:
+                        type: boolean
+                        description: 是否收于文集；false：否; true：是
+                      pre:
+                        type: integer
+                        description: 上一篇文章cvid；无为0
+                      next:
+                        type: integer
+                        description: 下一篇文章cvid；无为0
+                      share_channels:
+                        type: array
+                        description: 分享方式列表
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                              description: 分享名称
+                            picture:
+                              type: string
+                              description: 分享图片url
+                            share_channel:
+                              type: string
+                              description: 分享代号
+                      type:
+                        type: integer
+                        description: 文章类别；0：文章; 2：笔记
+                      disable_share:
+                        type: boolean
+                      location:
+                        type: string
+                      video_url:
+                        type: string
+              example:
+                code: 0
+                data:
+                  attention: false
+                  author_name: 专栏小天使
+                  banner_url: "https://i0.hdslb.com/bfs/article/131b1d41b857d5308f5bff36591d117bddc48d96.jpg@90p.webp"
+                  coin: 0
+                  disable_share: false
+                  favorite: false
+                  image_urls:
+                    - https://i0.hdslb.com/bfs/article/0a72422ce8e77d8512f010d93b1b7f9bc4e64e52.jpg
+                  in_list: false
+                  is_author: true
+                  like: 0
+                  location: ""
+                  mid: 144900660
+                  next: 38575
+                  origin_image_urls:
+                    - https://i0.hdslb.com/bfs/article/131b1d41b857d5308f5bff36591d117bddc48d96.jpg
+                  pre: 115914
+                  share_channels:
+                    - name: QQ
+                      picture: https://i0.hdslb.com/bfs/album/114ccfb3a999df9c4d11f274c8c61a804c8f8803.png
+                      share_channel: QQ
+                    - name: QQ空间
+                      picture: https://i0.hdslb.com/bfs/album/30e9608bbce725bca45b5910866f60ab4d5e18b3.png
+                      share_channel: QZONE
+                    - name: 微信
+                      picture: https://i0.hdslb.com/bfs/album/658af3c22431cd78bb7c50be3394f7c032eba12c.png
+                      share_channel: WEIXIN
+                  shareable: true
+                  show_later_watch: true
+                  show_small_window: true
+                  stats:
+                    coin: 3436
+                    dislike: 0
+                    dynamic: 37
+                    favorite: 5481
+                    like: 16465
+                    reply: 1865
+                    share: 351
+                    view: 1072619
+                  title: "专栏行为准则  "
+                  type: 0
+                  video_url: ""
+                message: "0"
+                ttl: 1
+  "/x/web-interface/coin/add":
+    post:
+      tags:
+        - article
+      summary: 投币文章
+      description: |-
+        来源文档: `docs/article/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: article_post_x_web_interface_coin_add
+      "x-bili-doc": docs/article/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                aid:
+                  type: integer
+                  description: "文章cvid；必要性: 必要"
+                upid:
+                  type: integer
+                  description: "文章作者mid；必要性: 必要"
+                multiply:
+                  type: integer
+                  description: "投币数量；必要性: 必要；上限为2"
+                avtype:
+                  type: integer
+                  description: "2；必要性: 必要；必须为2"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - aid
+                - upid
+                - multiply
+                - avtype
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -102：账号被封停; -104：硬币不足; -111：csrf校验失败; -400：请求错误; 10003：不存在该稿件; 34002：不能给自己投币; 34003：非法的投币数量; 34005：超过投币上限"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      like:
+                        type: boolean
+                        description: 是否点赞成功；true：成功; false：失败; 已赞过则附加点赞失败
+              example:
+                code: 0
+                data:
+                  like: false
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

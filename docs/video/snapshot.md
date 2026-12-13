@@ -187,9 +187,9 @@ curl -G 'https://app.bilibili.com/x/v2/view/video/shot' \
 
 </details>
 
-## 获取视频快照（web端）（用于封面预览）
+## 获取视频快照（web端）（用于封面预览）（已失效）
 
-> https://api.bilibili.com/pvideo
+> ~~https://api.bilibili.com/pvideo~~（已失效，HTTP 404，请改用 `https://api.bilibili.com/x/player/videoshot`）
 
 *请求方式：GET*
 

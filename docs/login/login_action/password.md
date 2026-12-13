@@ -216,10 +216,10 @@ curl 'https://passport.bilibili.com/login?act=getkey'
 
 </details>
 
-### 登录操作(web端-旧版)
+### 登录操作(web端-旧版)（已失效）
 
 
-> https://passport.bilibili.com/web/login/v2
+> ~~https://passport.bilibili.com/web/login/v2~~（已失效，HTTP 502，请改用 `/x/passport-login/web/login`）
 
 *请求方式：POST*
 

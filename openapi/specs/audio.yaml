@@ -1,0 +1,2314 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - audio"
+  version: 1.0.0
+  description: 音频、歌单、音频流与榜单接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: audio
+    description: 音频、歌单、音频流与榜单接口
+paths:
+  "/audio/music-service-c/url":
+    get:
+      tags:
+        - audio
+      summary: 获取音频流URL（可获取付费音频）
+      description: |-
+        来源文档: `docs/audio/musicstream_url.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: audio_get_audio_music_service_c_url
+      "x-bili-doc": docs/audio/musicstream_url.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+        - name: songid
+          in: query
+          required: true
+          description: "音频auid；必要性: 必要"
+          schema:
+            type: integer
+        - name: quality
+          in: query
+          required: true
+          description: "音质代码；必要性: 必要；**详情见上表**"
+          schema:
+            type: integer
+        - name: privilege
+          in: query
+          required: true
+          description: "必须为2；必要性: 必要"
+          schema:
+            type: integer
+        - name: mid
+          in: query
+          required: true
+          description: "当前用户mid；必要性: 必要；可为任意值"
+          schema:
+            type: integer
+        - name: platform
+          in: query
+          required: true
+          description: "平台标识；必要性: 必要；可为任意值"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0:成功; 7201006：未找到或已下架; 72000000：请求错误
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      sid:
+                        type: integer
+                        description: 音频auid
+                      type:
+                        type: integer
+                        description: "音质标识；-1：试听片段（192K）; 0：128K; 1：192K; 2：320K; 3：FLAC"
+                      info:
+                        type: string
+                        description: "空；**作用尚不明确**"
+                      timeout:
+                        type: integer
+                        description: 有效时长；单位为秒; 一般为3h
+                      size:
+                        type: integer
+                        description: "文件大小；单位为字节; 当type为-1时size为0"
+                      cdns:
+                        type: array
+                        description: 音频流url
+                        items:
+                          type: string
+                      qualities:
+                        type: array
+                        description: 音质列表
+                        items:
+                          type: object
+                          properties:
+                            type:
+                              type: integer
+                              description: "音质代码；**详情见上表**"
+                            desc:
+                              type: string
+                              description: 音质名称
+                            size:
+                              type: integer
+                              description: 该音质的文件大小；单位为字节
+                            bps:
+                              type: string
+                              description: 比特率标签
+                            tag:
+                              type: string
+                              description: 音质标签
+                            require:
+                              type: integer
+                              description: 是否需要会员权限；0：不需要; 1：需要
+                            requiredesc:
+                              type: string
+                              description: 会员权限标签
+                      title:
+                        type: string
+                        description: 音频标题
+                      cover:
+                        type: string
+                        description: 音频封面url
+              example:
+                code: 0
+                data:
+                  cdns:
+                    - "https://upos-sz-mirrorkodo.bilivideo.com/ugaxcode/m190102ws2pzf6jitbem841vq2x0du5x-flac.flac?deadline=1595332269&gen=uga&os=kodobv&uparams=deadline,gen,os&upsig=ac2284d97a61ef8758681eccf621c56d"
+                    - "https://upos-sz-mirrorks3.bilivideo.com/ugaxcode/m190102ws2pzf6jitbem841vq2x0du5x-flac.flac?deadline=1595332269&gen=uga&os=ks3bv&uparams=deadline,gen,os&upsig=3ac7d94dda5664f6f95dbfffeb289744"
+                  cover: http://i0.hdslb.com/bfs/music/61d3f8cfdce14d2d1b006af59559c9bd22a2d21b.jpg
+                  info: ""
+                  qualities:
+                    - bps: ""
+                      desc: 无损音质
+                      require: 1
+                      requiredesc: 付费享受
+                      size: 34456494
+                      tag: SQ
+                      type: 3
+                    - bps: 320kbit/s
+                      desc: 高品质
+                      require: 0
+                      requiredesc: ""
+                      size: 10788682
+                      tag: HQ
+                      type: 2
+                    - bps: 192kbit/s
+                      desc: 标准
+                      require: 0
+                      requiredesc: ""
+                      size: 6491973
+                      tag: ""
+                      type: 1
+                  sid: 682118
+                  size: 34456494
+                  timeout: 10800
+                  title: aLIEz
+                  type: 3
+                msg: success
+  "/audio/music-service-c/web/coin/add":
+    servers:
+      - url: https://www.bilibili.com
+    post:
+      tags:
+        - audio
+      summary: 投币音频
+      description: |-
+        来源文档: `docs/audio/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: audio_post_www_audio_music_service_c_web_coin_add
+      "x-bili-doc": docs/audio/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "音频 auid；必要性: 必要"
+          schema:
+            type: integer
+        - name: multiply
+          in: query
+          required: true
+          description: "投币数量（最大为 2）；必要性: 必要"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: true
+          description: "CSRF Token（位于 cookie）；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 72000000：参数错误; 72010002：账号未登陆; 7201006：该音频不存在或已被下架
+                  msg:
+                    type: string
+                    description: 错误信息；默认为 0
+                  data:
+                    type: string
+                    description: 当前投币数量；0 为未投币，上限为 2
+              example:
+                code: 0
+                data: "1"
+                msg: "0"
+  "/audio/music-service-c/web/coin/audio":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 查询音频投币数
+      description: |-
+        来源文档: `docs/audio/action.md`
+
+        认证方式：Cookie（SESSDATA）
+        鉴权方式：Cookie中`DedeUserID`存在且不为0
+      operationId: audio_get_www_audio_music_service_c_web_coin_audio
+      "x-bili-doc": docs/audio/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "音频auid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 72000000：参数错误; 72010002：账号未登陆; 7201006：该音频不存在或已被下架
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: integer
+                    description: 投币数量；0为未投币，上限为2
+              example:
+                code: 0
+                data: 1
+                msg: success
+  "/audio/music-service-c/web/collections/info":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 查询音频收藏夹（默认歌单）信息
+      description: |-
+        来源文档: `docs/audio/music_list.md`
+
+        认证方式：Cookie（SESSDATA）
+        鉴权方式：Cookie中`DedeUserID`存在且不为0
+      operationId: audio_get_www_audio_music_service_c_web_collections_info
+      "x-bili-doc": docs/audio/music_list.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "音频收藏夹mlid；必要性: 必要；必须为默认收藏夹mlid"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 72000000：参数错误; 72010002：未登录
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 音频收藏夹mlid
+                      uid:
+                        type: integer
+                        description: 创建用户mid
+                      uname:
+                        type: string
+                        description: 创建用户昵称
+                      title:
+                        type: string
+                        description: 默认歌单；恒为默认歌单
+                      type:
+                        type: integer
+                        description: 1；恒为1
+                      published:
+                        type: integer
+                        description: 是否公开；0：不公开; 1：公开
+                      cover:
+                        type: string
+                        description: 歌单封面图片url
+                      ctime:
+                        type: integer
+                        description: 歌单创建时间；时间戳
+                      song:
+                        type: integer
+                        description: 歌单中的音乐数量
+                      desc:
+                        type: string
+                        description: 空；恒为空
+                      sids:
+                        type: array
+                        description: 歌单中的音乐
+                        items:
+                          type: integer
+                      menuId:
+                        type: integer
+                        description: 音频收藏夹对应的歌单amid；与普通歌单不同通用
+                      statistic:
+                        type: object
+                        description: 歌单状态数信息
+                        properties:
+                          sid:
+                            type: integer
+                            description: 音频收藏夹对应的歌单amid
+                          play:
+                            type: integer
+                            description: "0"
+                          collect:
+                            type: integer
+                            description: "0"
+                          comment:
+                            type: string
+                            nullable: true
+                            description: "-"
+                          share:
+                            type: integer
+                            description: "0"
+              example:
+                code: 0
+                data:
+                  cover: http://i0.hdslb.com/bfs/music/1e079693701d2f525850c288fcc48fa4259a73f6.jpg
+                  ctime: 1519295502
+                  desc: ""
+                  id: 15967839
+                  menuId: 15958713
+                  published: 1
+                  sids:
+                    - 11673
+                    - 276404
+                    - 15664
+                  song: 13
+                  statistic:
+                    collect: 0
+                    comment: null
+                    play: 0
+                    share: 0
+                    sid: 15958713
+                  title: 默认歌单
+                  type: 1
+                  uid: 293793435
+                  uname: 社会易姐QwQ
+                msg: success
+  "/audio/music-service-c/web/collections/list":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 查询自己创建的歌单
+      description: |-
+        来源文档: `docs/audio/music_list.md`
+
+        认证方式：Cookie（SESSDATA）
+        鉴权方式：Cookie中`DedeUserID`存在且不为0
+      operationId: audio_get_www_audio_music_service_c_web_collections_list
+      "x-bili-doc": docs/audio/music_list.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: true
+          description: "每页项数；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 72000000：参数错误; 72010002：未登录
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 音频收藏夹mlid
+                      uid:
+                        type: integer
+                        description: 创建用户mid
+                      uname:
+                        type: string
+                        description: 创建用户昵称
+                      title:
+                        type: string
+                        description: 歌单标题
+                      type:
+                        type: integer
+                        description: 收藏夹属性；0：普通收藏夹; 1：默认收藏夹
+                      published:
+                        type: integer
+                        description: 是否公开；0：不公开; 1：公开
+                      cover:
+                        type: string
+                        description: 歌单封面图片url
+                      ctime:
+                        type: integer
+                        description: 歌单创建时间；时间戳
+                      song:
+                        type: integer
+                        description: 歌单中的音乐数量
+                      desc:
+                        type: string
+                        description: 歌单备注信息
+                      sids:
+                        type: array
+                        description: 歌单中的音乐
+                        items:
+                          type: integer
+                      menuId:
+                        type: integer
+                        description: 音频收藏夹对应的歌单amid
+                      statistic:
+                        type: object
+                        description: 歌单状态数信息
+                        properties:
+                          sid:
+                            type: integer
+                            description: 音频收藏夹对应的歌单amid
+                          play:
+                            type: integer
+                            description: 播放数
+                          collect:
+                            type: integer
+                            description: 收藏数
+                          comment:
+                            type: string
+                            nullable: true
+                            description: 评论数
+                          share:
+                            type: integer
+                            description: 分享数
+                      curPage:
+                        type: integer
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            cover:
+                              type: string
+                            ctime:
+                              type: integer
+                            desc:
+                              type: string
+                            id:
+                              type: integer
+                            menuId:
+                              type: integer
+                            published:
+                              type: integer
+                            sids:
+                              type: array
+                              items:
+                                type: integer
+                            song:
+                              type: integer
+                            statistic:
+                              type: object
+                              properties:
+                                collect:
+                                  type: integer
+                                comment:
+                                  type: string
+                                  nullable: true
+                                play:
+                                  type: integer
+                                share:
+                                  type: integer
+                                sid:
+                                  type: integer
+                            title:
+                              type: string
+                            type:
+                              type: integer
+                            uid:
+                              type: integer
+                            uname:
+                              type: string
+                      pageCount:
+                        type: integer
+                      pageSize:
+                        type: integer
+                      totalSize:
+                        type: integer
+              example:
+                code: 0
+                data:
+                  curPage: 1
+                  data:
+                    - cover: http://i0.hdslb.com/bfs/music/1e079693701d2f525850c288fcc48fa4259a73f6.jpg
+                      ctime: 1519295502
+                      desc: ""
+                      id: 15967839
+                      menuId: 15958713
+                      published: 1
+                      sids:
+                        - 11673
+                        - 276404
+                        - 15664
+                      song: 13
+                      statistic:
+                        collect: 0
+                        comment: null
+                        play: 0
+                        share: 0
+                        sid: 15958713
+                      title: 默认歌单
+                      type: 1
+                      uid: 293793435
+                      uname: 社会易姐QwQ
+                    - cover: ""
+                      ctime: 1590154346
+                      desc: test1
+                      id: 30894022
+                      menuId: 30866686
+                      published: 1
+                      sids: []
+                      song: 0
+                      statistic:
+                        collect: 0
+                        comment: 0
+                        play: 0
+                        share: 0
+                        sid: 30866686
+                      title: test
+                      type: 0
+                      uid: 293793435
+                      uname: 社会易姐QwQ
+                  pageCount: 1
+                  pageSize: 2
+                  totalSize: 2
+                msg: success
+  "/audio/music-service-c/web/collections/songs-coll":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 查询音频收藏状态
+      description: |-
+        来源文档: `docs/audio/action.md`
+
+        认证方式：Cookie（SESSDATA）
+        鉴权方式：Cookie中`DedeUserID`存在且不为0
+      operationId: audio_get_www_audio_music_service_c_web_collections_songs_coll
+      "x-bili-doc": docs/audio/action.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "音频auid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 72000000：参数错误; 72010002：账号未登陆; 7201006：该音频不存在或已被下架
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: boolean
+                    description: 是否收藏；false：未收藏; true：已收藏
+              example:
+                code: 0
+                data: true
+                msg: success
+  "/audio/music-service-c/web/member/song":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 查询歌曲创作成员列表
+      description: "来源文档: `docs/audio/info.md`"
+      operationId: audio_get_www_audio_music_service_c_web_member_song
+      "x-bili-doc": docs/audio/info.md
+      "x-bili-status": verified
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "音频auid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: array
+                    description: 成员类型列表；无为空
+                    items:
+                      type: object
+                      properties:
+                        list:
+                          type: array
+                          description: 成员列表
+                          items:
+                            type: object
+                            properties:
+                              mid:
+                                type: integer
+                                description: "0；**作用尚不明确**"
+                              name:
+                                type: string
+                                description: 成员名
+                              member_id:
+                                type: integer
+                                description: "成员id？？；**作用尚不明确**"
+                        type:
+                          type: integer
+                          description: 成员类型代码；1：歌手; 2：作词; 3：作曲; 4：编曲; 5：后期/混音; 7：封面制作; 8：音源; 9：调音; 10：演奏; 11：乐器; 127：UP主
+              example:
+                code: 0
+                data:
+                  - list:
+                      - member_id: 164341
+                        mid: 0
+                        name: 匀子Cyrena
+                    type: 1
+                  - list:
+                      - member_id: 12349
+                        mid: 0
+                        name: "圣月樱泪 "
+                    type: 2
+                  - list:
+                      - member_id: 13777
+                        mid: 0
+                        name: Days的Wing翼
+                    type: 3
+                msg: success
+  "/audio/music-service-c/web/menu/hit":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 查询热门歌单
+      description: "来源文档: `docs/audio/music_list.md`"
+      operationId: audio_get_www_audio_music_service_c_web_menu_hit
+      "x-bili-doc": docs/audio/music_list.md
+      "x-bili-status": verified
+      parameters:
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: true
+          description: "每页项数；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 72000000：参数错误; 72010002：未登录
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      menuId:
+                        type: integer
+                        description: 音频收藏夹对应的歌单amid
+                      uid:
+                        type: integer
+                        description: 创建用户mid
+                      uname:
+                        type: string
+                        description: 创建用户昵称
+                      title:
+                        type: string
+                        description: 歌单标题
+                      cover:
+                        type: string
+                        description: 歌单封面图片url
+                      intro:
+                        type: string
+                        description: 歌单介绍
+                      type:
+                        type: integer
+                        description: 歌单属性；1：普通歌单; 2：置顶歌单; 5：PGC歌单
+                      "off":
+                        type: integer
+                        description: 歌单是否公开；0：公开; 1：私密
+                      ctime:
+                        type: integer
+                        description: 歌单创建时间；时间戳
+                      curtime:
+                        type: integer
+                        description: 当前时间；时间戳
+                      statistic:
+                        type: object
+                        description: 歌单状态数信息
+                        properties:
+                          sid:
+                            type: integer
+                            description: 音频收藏夹对应的歌单amid
+                          play:
+                            type: integer
+                            description: 播放数
+                          collect:
+                            type: integer
+                            description: 收藏数
+                          comment:
+                            type: integer
+                            description: 评论数
+                          share:
+                            type: integer
+                            description: 分享数
+                      snum:
+                        type: integer
+                        description: 歌单包含歌曲个数
+                      curPage:
+                        type: integer
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            attr:
+                              type: integer
+                            collectionId:
+                              type: integer
+                            cover:
+                              type: string
+                            ctime:
+                              type: integer
+                            curtime:
+                              type: integer
+                            intro:
+                              type: string
+                            isDefault:
+                              type: integer
+                            menuId:
+                              type: integer
+                            "off":
+                              type: integer
+                            snum:
+                              type: integer
+                            statistic:
+                              type: object
+                              properties:
+                                collect:
+                                  type: integer
+                                comment:
+                                  type: integer
+                                play:
+                                  type: integer
+                                share:
+                                  type: integer
+                                sid:
+                                  type: integer
+                            title:
+                              type: string
+                            type:
+                              type: integer
+                            uid:
+                              type: integer
+                            uname:
+                              type: string
+                      pageCount:
+                        type: integer
+                      pageSize:
+                        type: integer
+                      totalSize:
+                        type: integer
+              example:
+                code: 0
+                data:
+                  curPage: 1
+                  data:
+                    - attr: 0
+                      collectionId: 0
+                      cover: http://i0.hdslb.com/bfs/music/a32c1ed4f6ec3f74f8240f4486a750dda3a509e5.jpg
+                      ctime: 1501209433
+                      curtime: 1655712354
+                      intro: 每天11:00更新，为你推送最新音乐
+                      isDefault: 0
+                      menuId: 10624
+                      "off": 0
+                      snum: 16
+                      statistic:
+                        collect: 20565
+                        comment: 1104
+                        play: 2366255
+                        share: 622
+                        sid: 10624
+                      title: 新曲推荐
+                      type: 2
+                      uid: 32708543
+                      uname: 大家的音乐姬
+                    - attr: 0
+                      collectionId: 0
+                      cover: http://i0.hdslb.com/bfs/music/04f6c29ed094368253bc05fecb7bf990cee2d3a3.jpg
+                      ctime: 1533298738
+                      curtime: 1655712354
+                      intro: "这个化学反应是怦然心动?"
+                      isDefault: 0
+                      menuId: 125312
+                      "off": 0
+                      snum: 19
+                      statistic:
+                        collect: 9928
+                        comment: 89
+                        play: 298018
+                        share: 239
+                        sid: 125312
+                      title: "丧甜可口?你意想不到的软萌电音"
+                      type: 1
+                      uid: 32708543
+                      uname: 大家的音乐姬
+                    - attr: 0
+                      collectionId: 0
+                      cover: http://i0.hdslb.com/bfs/music/006832318fc85fdf287667d51d83dba3b78be808.jpg
+                      ctime: 1509608572
+                      curtime: 1655712354
+                      intro: 那些年陪伴我们的动漫歌曲，你还记得吗？
+                      isDefault: 0
+                      menuId: 26241
+                      "off": 0
+                      snum: 12
+                      statistic:
+                        collect: 8390
+                        comment: 110
+                        play: 370120
+                        share: 131
+                        sid: 26241
+                      title: 那些听了会泪目的动漫歌曲
+                      type: 1
+                      uid: 32708543
+                      uname: 大家的音乐姬
+                  pageCount: 1
+                  pageSize: 3
+                  totalSize: 11
+                msg: success
+  "/audio/music-service-c/web/menu/rank":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 查询热门榜单
+      description: "来源文档: `docs/audio/music_list.md`"
+      operationId: audio_get_www_audio_music_service_c_web_menu_rank
+      "x-bili-doc": docs/audio/music_list.md
+      "x-bili-status": verified
+      parameters:
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: true
+          description: "每页项数；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 72000000：参数错误; 72010002：未登录
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      menuId:
+                        type: integer
+                        description: 音频收藏夹对应的歌单amid
+                      uid:
+                        type: integer
+                        description: 创建用户mid
+                      uname:
+                        type: string
+                        description: 创建用户昵称
+                      title:
+                        type: string
+                        description: 歌单标题
+                      cover:
+                        type: string
+                        description: 歌单封面图片url
+                      intro:
+                        type: string
+                        description: 歌单介绍
+                      type:
+                        type: integer
+                        description: 歌单属性；1：普通歌单; 2：置顶歌单; 5：PGC歌单
+                      "off":
+                        type: integer
+                        description: 歌单是否公开；0：公开; 1：私密
+                      ctime:
+                        type: integer
+                        description: 歌单创建时间；时间戳
+                      curtime:
+                        type: integer
+                        description: 当前时间；时间戳
+                      statistic:
+                        type: array
+                        description: 歌单状态数信息
+                        items:
+                          type: integer
+                      snum:
+                        type: integer
+                        description: 歌单包含歌曲个数
+                      audios:
+                        type: array
+                        description: 歌单中的音乐信息(部分)
+                        items:
+                          type: integer
+                      curPage:
+                        type: integer
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            attr:
+                              type: integer
+                            audios:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  duration:
+                                    type: string
+                                    nullable: true
+                                  id:
+                                    type: string
+                                    nullable: true
+                                  title:
+                                    type: string
+                                    nullable: true
+                            collectionId:
+                              type: integer
+                            cover:
+                              type: string
+                            ctime:
+                              type: integer
+                            curtime:
+                              type: integer
+                            intro:
+                              type: string
+                            isDefault:
+                              type: integer
+                            menuId:
+                              type: integer
+                            "off":
+                              type: integer
+                            snum:
+                              type: integer
+                            statistic:
+                              type: object
+                              properties:
+                                collect:
+                                  type: integer
+                                comment:
+                                  type: integer
+                                play:
+                                  type: integer
+                                share:
+                                  type: integer
+                                sid:
+                                  type: integer
+                            title:
+                              type: string
+                            type:
+                              type: integer
+                            uid:
+                              type: integer
+                            uname:
+                              type: string
+                      pageCount:
+                        type: integer
+                      pageSize:
+                        type: integer
+                      totalSize:
+                        type: integer
+              example:
+                code: 0
+                data:
+                  curPage: 1
+                  data:
+                    - attr: 0
+                      audios:
+                        - duration: 112
+                          id: 1572281
+                          title: "【Mitchie M】Nechusho No!No! (feat. 初音未来 & MEIKO)"
+                        - duration: 197
+                          id: 1551077
+                          title: 【洛天依原创】双星伴生
+                        - duration: 216
+                          id: 1544428
+                          title: 【小柔】寄り酔い（cover）
+                      collectionId: 0
+                      cover: http://i0.hdslb.com/bfs/music/a32c1ed4f6ec3f74f8240f4486a750dda3a509e5.jpg
+                      ctime: 1501209433
+                      curtime: 1655713346
+                      intro: 每天11:00更新，为你推送最新音乐
+                      isDefault: 0
+                      menuId: 10624
+                      "off": 0
+                      snum: 16
+                      statistic:
+                        collect: 20565
+                        comment: 1104
+                        play: 2366255
+                        share: 622
+                        sid: 10624
+                      title: 新曲推荐
+                      type: 2
+                      uid: 32708543
+                      uname: 大家的音乐姬
+                    - attr: 0
+                      audios:
+                        - duration: 215
+                          id: 1955567
+                          title: 山海（原唱：草东没有派对）
+                        - duration: 181
+                          id: 923884
+                          title: platiunm
+                        - duration: 200
+                          id: 1954370
+                          title: Dark Dawn v1
+                      collectionId: 0
+                      cover: http://i0.hdslb.com/bfs/music/bc735b32ab123f7ddc602b9194defae2cd66062f.jpg
+                      ctime: 1501211353
+                      curtime: 1655713346
+                      intro: 每日上午11:00更新，精选三日内热门投稿作品。
+                      isDefault: 0
+                      menuId: 10627
+                      "off": 0
+                      snum: 20
+                      statistic:
+                        collect: 11437
+                        comment: 434
+                        play: 2289612
+                        share: 223
+                        sid: 10627
+                      title: 热歌榜（每日11:00更新）
+                      type: 2
+                      uid: 32708543
+                      uname: 大家的音乐姬
+                    - attr: 0
+                      audios:
+                        - duration: 181
+                          id: 923884
+                          title: platiunm
+                        - duration: 200
+                          id: 1954370
+                          title: Dark Dawn v1
+                        - duration: 235
+                          id: 1954654
+                          title: "张真源 - 你要快乐 (Live)"
+                      collectionId: 0
+                      cover: http://i0.hdslb.com/bfs/music/58782504cefb307878d12422fd365ed7f971fad1.jpg
+                      ctime: 1501211627
+                      curtime: 1655713346
+                      intro: 每日上午11:00更新，精选三日内原创投稿音乐。
+                      isDefault: 0
+                      menuId: 10628
+                      "off": 0
+                      snum: 20
+                      statistic:
+                        collect: 2583
+                        comment: 314
+                        play: 395817
+                        share: 88
+                        sid: 10628
+                      title: 原创榜（每日11:00更新）
+                      type: 2
+                      uid: 32708543
+                      uname: 大家的音乐姬
+                  pageCount: 2
+                  pageSize: 6
+                  totalSize: 12
+                msg: success
+  "/audio/music-service-c/web/song/info":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 查询歌曲基本信息
+      description: |-
+        来源文档: `docs/audio/info.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: audio_get_www_audio_music_service_c_web_song_info
+      "x-bili-doc": docs/audio/info.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "音频auid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 72000000：参数错误; 7201006：该音频不存在或已被下架; 72010027：版权音乐重定向
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 音频auid
+                      uid:
+                        type: integer
+                        description: UP主mid
+                      uname:
+                        type: string
+                        description: UP主昵称
+                      author:
+                        type: string
+                        description: 作者名
+                      title:
+                        type: string
+                        description: 歌曲标题
+                      cover:
+                        type: string
+                        description: 封面图片url
+                      intro:
+                        type: string
+                        description: 歌曲简介
+                      lyric:
+                        type: string
+                        description: lrc歌词url
+                      crtype:
+                        type: integer
+                        description: "1；**作用尚不明确**"
+                      duration:
+                        type: integer
+                        description: 歌曲时间长度；单位为秒
+                      passtime:
+                        type: integer
+                        description: 歌曲发布时间；时间戳
+                      curtime:
+                        type: integer
+                        description: 当前请求时间；时间戳
+                      aid:
+                        type: integer
+                        description: 关联稿件avid；无为0
+                      bvid:
+                        type: string
+                        description: 关联稿件bvid；无为空
+                      cid:
+                        type: integer
+                        description: 关联视频cid；无为0
+                      msid:
+                        type: integer
+                        description: "0；**作用尚不明确**"
+                      attr:
+                        type: integer
+                        description: "0；**作用尚不明确**"
+                      limit:
+                        type: integer
+                        description: "0；**作用尚不明确**"
+                      activityId:
+                        type: integer
+                        description: "0；**作用尚不明确**"
+                      limitdesc:
+                        type: string
+                        description: "空；**作用尚不明确**"
+                      ctime:
+                        type: string
+                        nullable: true
+                        description: "-；**作用尚不明确**"
+                      statistic:
+                        type: object
+                        description: 状态数
+                        properties:
+                          sid:
+                            type: integer
+                            description: 音频auid
+                          play:
+                            type: integer
+                            description: 播放次数
+                          collect:
+                            type: integer
+                            description: 收藏数
+                          comment:
+                            type: integer
+                            description: 评论数
+                          share:
+                            type: integer
+                            description: 分享数
+                      vipInfo:
+                        type: object
+                        description: UP主会员状态
+                        properties:
+                          type:
+                            type: integer
+                            description: 会员类型；0：无; 1：月会员; 2：年会员
+                          status:
+                            type: integer
+                            description: 会员状态；0：无; 1：有
+                          due_date:
+                            type: integer
+                            description: 会员到期时间；时间戳 毫秒
+                          vip_pay_type:
+                            type: integer
+                            description: 会员开通状态；0：无; 1：有
+                      collectIds:
+                        type: array
+                        description: 歌曲所在的收藏夹mlid；需要登录(SESSDATA)
+                        items:
+                          type: integer
+                      coin_num:
+                        type: integer
+                        description: 投币数
+              example:
+                code: 0
+                data:
+                  activityId: 0
+                  aid: 2554020
+                  attr: 0
+                  author: 排骨教主
+                  bvid: BV1us411S7E6
+                  cid: 3990196
+                  coin_num: 1777
+                  collectIds:
+                    - 15967839
+                  cover: http://i0.hdslb.com/bfs/music/cf50d93b4dc08bfc6d3112041d6de0e56045ac5b.jpg
+                  crtype: 1
+                  ctime: null
+                  curtime: 1590154258
+                  duration: 239
+                  id: 13598
+                  intro: |-
+                    自制 这次要特别感谢山东省京剧院的各位年轻的老师们对我戏腔发声的悉心指导
+                    关注排骨的微博@排骨节操收割机
+                    排骨QQ群456237456
+                    感谢@妄北没睡够（新浪微博） 画的视频图，太美了！！！！！
+                  limit: 0
+                  limitdesc: ""
+                  lyric: http://i0.hdslb.com/bfs/music/150587810313598.lrc
+                  msid: 0
+                  passtime: 1501640683
+                  statistic:
+                    collect: 30914
+                    comment: 523
+                    play: 1028516
+                    share: 384
+                    sid: 13598
+                  title: 牵丝戏
+                  uid: 486183
+                  uname: 排骨教主
+                  vipInfo:
+                    due_date: 1620316800000
+                    status: 1
+                    type: 2
+                    vip_pay_type: 0
+                msg: success
+  "/audio/music-service-c/web/song/lyric":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 获取歌曲歌词
+      description: "来源文档: `docs/audio/info.md`"
+      operationId: audio_get_www_audio_music_service_c_web_song_lyric
+      "x-bili-doc": docs/audio/info.md
+      "x-bili-status": verified
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "音频auid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: string
+                    nullable: true
+                    description: lrc格式歌词信息；无为空
+              example:
+                code: 0
+                data: |-
+                  [ar:萧忆情]
+
+                  [ti:威风堂堂]
+
+                  [00:26.64]引诱谁去摘下禁果
+
+                  [00:28.11]甜美滋味偷咬一口
+
+                  [00:30.03]触及到了最深处果核
+
+                  [00:31.82]身体开始颤抖
+
+                  [00:33.85]舌尖已濡湿双腿内侧
+
+                  [00:35.55]神经末梢警报响彻
+
+                  [00:37.39]自内而外逐渐变得火热
+
+                  [00:39.14]现在无须再遵守规则
+
+                  [00:42.14]还故作矜持说违心的话
+
+                  [00:45.84]为何动作不停下
+
+                  [00:47.85]停下来
+
+                  [00:48.39]已经快停不下来
+
+                  [00:49.42]还想索取更多
+
+                  [00:50.46]踩碎那PRIDE
+
+                  [00:51.41]忘记毫无意义的理智存在
+
+                  [00:53.27]让暧昧因子在四处的徘徊
+
+                  [00:55.19]给我收起你那
+
+                  [00:56.21]太虚伪的STYLE
+
+                  [00:57.01]直白赤裸的爱
+
+                  [00:58.00]最原始的DIVE
+
+                  [00:58.86]喘息中断续的声音叫期待
+
+                  [01:00.65]别掩饰此刻
+
+                  [01:01.50]那让人意乱情迷的SMILE
+
+                  [01:10.90]缓慢吐息迷惑双眼的雾
+
+                  [01:12.49]强制禁锢身下轻舔锁骨
+
+                  [01:14.23]就让封锁的心渐渐领悟
+
+                  [01:15.97]别继续装无辜
+
+                  [01:17.54]开始脱下的衬衫
+
+                  [01:19.08]最后的纽扣解开它
+
+                  [01:20.98]快感get
+
+                  [01:21.85]从此不顾一切
+
+                  [01:23.32]还在犹豫什么
+
+                  [01:24.78]Darling
+
+                  [01:26.54]站在自由世界的正中央
+
+                  [01:30.09]窥探你幻想的是否太过浪荡
+
+                  [01:33.99]太难耐
+
+                  [01:34.41]分分秒秒太难耐
+
+                  [01:35.61]床笫间的狩猎
+
+                  [01:36.63]充满野心的TRY
+
+                  [01:37.66]不承认口头上无理的摊牌
+
+                  [01:39.58]只想要在身体里深埋
+
+                  [01:41.34]现在由我掌控
+
+                  [01:42.36]随心所欲的LIFE
+
+                  [01:43.40]给你要的未来
+
+                  [01:44.41]永远不腐坏
+
+                  [01:45.32]所有的阴暗面统统藏起来
+
+                  [01:46.70]仅为你一人展现那能骄傲夸耀的MIND
+
+                  [01:49.90]将不安的情绪碾至粉末
+
+                  [01:53.14]抹在你胸口印上最鲜艳的红
+
+                  [02:21.06]别打算缩起来置身之外
+
+                  [02:22.64]无论何时
+
+                  [02:23.27]NO TIME
+
+                  [02:23.58]ALL RIGHT
+
+                  [02:24.21]打破一切的羞耻值
+
+                  [02:25.43]哪里奇怪
+
+                  [02:26.06]哪里奇怪
+
+                  [02:26.68]哪里奇怪
+
+                  [02:27.30]BURN BURN BURN
+
+                  [02:28.22]想要的就是那
+
+                  [02:29.17]啊 没错
+
+                  [02:29.87]再给我更多的触摸
+
+                  [02:31.62]顺位交换贴近肌肤的DANCE
+
+                  [02:33.34]好吧 肆无忌惮
+
+                  [02:34.98]停下来
+
+                  [02:35.35]已经快停不下来
+
+                  [02:36.50]还想索取更多
+
+                  [02:37.68]踩碎那PRIDE
+
+                  [02:38.38]忘记毫无意义的理智存在
+
+                  [02:40.27]让暧昧因子在四处的徘徊
+
+                  [02:42.11]给我收起你那
+
+                  [02:43.16]太虚伪的STYLE
+
+                  [02:44.00]直白赤裸的爱
+
+                  [02:45.06]最原始的DIVE
+
+                  [02:45.90]喘息中断续的声音叫期待
+
+                  [02:47.76]别掩饰此刻那让人意乱情迷的SMILE
+
+                  [02:50.64]将不安的情绪碾至粉末
+
+                  [02:54.09]抹在你胸口印上最鲜艳的红
+
+                  [02:58.35]抛弃所有只想拥有此刻
+                msg: success
+  "/audio/music-service-c/web/stat/song":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 歌曲状态数
+      description: "来源文档: `docs/audio/status_number.md`"
+      operationId: audio_get_www_audio_music_service_c_web_stat_song
+      "x-bili-doc": docs/audio/status_number.md
+      "x-bili-status": verified
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "音频auid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 72000000：参数错误
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      sid:
+                        type: integer
+                        description: 音频auid
+                      play:
+                        type: integer
+                        description: 播放次数
+                      collect:
+                        type: integer
+                        description: 收藏数
+                      comment:
+                        type: integer
+                        description: 评论数
+                      share:
+                        type: integer
+                        description: 分享数
+              example:
+                code: 0
+                data:
+                  collect: 44340
+                  comment: 2756
+                  play: 1377390
+                  share: 4114
+                  sid: 15664
+                msg: success
+  "/audio/music-service-c/web/tag/song":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 查询歌曲TAG
+      description: "来源文档: `docs/audio/info.md`"
+      operationId: audio_get_www_audio_music_service_c_web_tag_song
+      "x-bili-doc": docs/audio/info.md
+      "x-bili-status": verified
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "音频auid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  msg:
+                    type: string
+                    description: 错误信息；默认为success
+                  data:
+                    type: array
+                    description: TAG列表；无为空
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          description: "song；**作用尚不明确**"
+                        subtype:
+                          type: integer
+                          description: "？？？；**作用尚不明确**"
+                        key:
+                          type: integer
+                          description: "TAG id？？；**作用尚不明确**"
+                        info:
+                          type: string
+                          description: TAG名
+              example:
+                code: 0
+                data:
+                  - info: 音乐
+                    key: 1
+                    subtype: 0
+                    type: song
+                  - info: 人声
+                    key: 3
+                    subtype: 1
+                    type: song
+                  - info: 翻唱
+                    key: 2
+                    subtype: 2
+                    type: song
+                msg: success
+  "/audio/music-service-c/web/url":
+    servers:
+      - url: https://www.bilibili.com
+    get:
+      tags:
+        - audio
+      summary: 获取音频流URL(web端)
+      description: "来源文档: `docs/audio/musicstream_url.md`"
+      operationId: audio_get_www_audio_music_service_c_web_url
+      "x-bili-doc": docs/audio/musicstream_url.md
+      "x-bili-status": verified
+      parameters:
+        - name: sid
+          in: query
+          required: true
+          description: "音频auid；必要性: 必要"
+          schema:
+            type: integer
+        - name: quality
+          in: query
+          required: true
+          description: "2；必要性: 不必要"
+          schema:
+            type: integer
+        - name: privilege
+          in: query
+          required: true
+          description: "2；必要性: 不必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 4511006: 已跳过无法播放的歌曲; 7201006：未找到或已下架; 72000000：请求错误"
+                  message:
+                    type: string
+                    description: 返回值；字符串形式的 code
+                  msg:
+                    type: string
+                    description: 返回信息；成功为 success
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      sid:
+                        type: integer
+                        description: 音频auid
+                      type:
+                        type: integer
+                        description: "音质标识；-1：试听片段（192K）; 1：192K"
+                      info:
+                        type: string
+                        description: 空
+                      timeout:
+                        type: integer
+                        description: 有效时长；单位为秒; 一般为3h
+                      size:
+                        type: integer
+                        description: "文件大小；单位为字节; 当type为-1时size为0"
+                      cdns:
+                        type: array
+                        description: 音频流url
+                        items:
+                          type: string
+                      qualities:
+                        type: string
+                        nullable: true
+                      title:
+                        type: string
+                        description: 空
+                      cover:
+                        type: string
+                        description: 空
+              example:
+                code: 0
+                data:
+                  cdns:
+                    - "https://upos-sz-mirrorcos.bilivideo.com/ugaxcode/m190314ws1dikiap1oivtapctuj1agjc-192k.m4a?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&nbs=1&deadline=1725013547&gen=playurlv2&os=cosbv&oi=1746706124&trid=493923009cef4225ab8e1b9bda42c635B&mid=0&platform=pc&og=cos&upsig=043779511e2770cf6c3da04ed8a89f25&uparams=e,uipk,nbs,deadline,gen,os,oi,trid,mid,platform,og&bvc=vod&nettype=0&orderid=0,1&logo=00000000"
+                  cover: ""
+                  info: ""
+                  qualities: null
+                  sid: 777180
+                  size: 5579903
+                  timeout: 10800
+                  title: ""
+                  type: 1
+                message: "0"
+                msg: success
+  "/x/copyright-music-publicity/toplist/all_period":
+    get:
+      tags:
+        - audio
+      summary: 获取音频榜单每期列表
+      description: "来源文档: `docs/audio/rank.md`"
+      operationId: audio_get_x_copyright_music_publicity_toplist_all_period
+      "x-bili-doc": docs/audio/rank.md
+      "x-bili-status": verified
+      parameters:
+        - name: list_type
+          in: query
+          required: true
+          description: "榜单类型；必要性: 必要；1：热榜; 2：原创榜"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: false
+          description: "CSRF Token（位于cookie）；必要性: 非必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: object
+                        description: 年份索引
+                        properties:
+                          "{年份}":
+                            type: array
+                            description: 对应年份索引的每期信息
+                            items:
+                              type: object
+                              properties:
+                                ID:
+                                  type: integer
+                                  description: 榜单 id
+                                priod:
+                                  type: integer
+                                  description: 榜单期数
+                                publish_time:
+                                  type: integer
+                                  description: 发布时间；秒时间戳
+                          "2022":
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                ID:
+                                  type: integer
+                                priod:
+                                  type: integer
+                                publish_time:
+                                  type: integer
+                          "2023":
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                ID:
+                                  type: integer
+                                priod:
+                                  type: integer
+                                publish_time:
+                                  type: integer
+              example:
+                code: 0
+                data:
+                  list:
+                    "2022":
+                      - ID: 38
+                        priod: 29
+                        publish_time: 1672394399
+                      - ID: 36
+                        priod: 28
+                        publish_time: 1671789599
+                      - ID: 34
+                        priod: 27
+                        publish_time: 1671184800
+                    "2023":
+                      - ID: 76
+                        priod: 48
+                        publish_time: 1683885696
+                      - ID: 74
+                        priod: 47
+                        publish_time: 1683281010
+                      - ID: 72
+                        priod: 46
+                        publish_time: 1682675999
+                message: "0"
+                ttl: 1
+  "/x/copyright-music-publicity/toplist/detail":
+    get:
+      tags:
+        - audio
+      summary: 查询音频榜单单期信息
+      description: "来源文档: `docs/audio/rank.md`"
+      operationId: audio_get_x_copyright_music_publicity_toplist_detail
+      "x-bili-doc": docs/audio/rank.md
+      "x-bili-status": verified
+      parameters:
+        - name: list_id
+          in: query
+          required: true
+          description: "榜单 id；必要性: 必要；见 [获取音频榜单每期列表](#获取音频榜单每期列表)"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: false
+          description: "CSRF Token（位于cookie）；必要性: 非必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      listen_fid:
+                        type: integer
+                        description: "畅听版歌单收藏夹原始 id；非真实收藏夹 mlid; 需要在后方拼接用户 mid 的后两位，如16484498->1648449844"
+                      all_fid:
+                        type: integer
+                        description: 完整版歌单收藏夹原始 id；非真实收藏夹 mlid; 算法同上
+                      fav_mid:
+                        type: integer
+                        description: "绑定收藏夹用户的 mid；例如1164440244（[音乐热榜bot](https://space.bilibili.com/1164440244)账号）"
+                      cover_url:
+                        type: string
+                        description: 榜单封面 url
+                      is_subscribe:
+                        type: boolean
+                        description: 是否已订阅榜单；true：已订阅; false：未订阅; 需要登录（Cookie 或 APP），未登录恒为false
+                      listen_count:
+                        type: integer
+                        description: 平台有版权音频的数量
+              example:
+                code: 0
+                data:
+                  all_fid: 23672948
+                  cover_url: "http://i0.hdslb.com/bfs/music-publicity/d8509dc6ee94dd5cc4658a2cbca4f525b4396df5.png"
+                  fav_mid: 1164440244
+                  is_subscribe: false
+                  listen_count: 5
+                  listen_fid: 23317138
+                message: "0"
+                ttl: 1
+  "/x/copyright-music-publicity/toplist/music_list":
+    get:
+      tags:
+        - audio
+      summary: 获取音频榜单单期内容
+      description: "来源文档: `docs/audio/rank.md`"
+      operationId: audio_get_x_copyright_music_publicity_toplist_music_list
+      "x-bili-doc": docs/audio/rank.md
+      "x-bili-status": verified
+      parameters:
+        - name: list_id
+          in: query
+          required: true
+          description: "榜单 id；必要性: 必要；见 [获取音频榜单每期列表](#获取音频榜单每期列表)"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: false
+          description: "CSRF Token（位于cookie）；必要性: 非必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        description: 内容列表
+                        items:
+                          type: object
+                          properties:
+                            music_id:
+                              type: string
+                              description: 音频 MAID；例如MA409252256362326366
+                            music_title:
+                              type: string
+                              description: 音频标题
+                            singer:
+                              type: string
+                              description: 音频作者
+                            album:
+                              type: string
+                              description: 音频专辑
+                            mv_aid:
+                              type: integer
+                              description: 音频 MV 的 avid；若该音频无 MV 则该字段为 0
+                            mv_bvid:
+                              type: string
+                              description: 音频 MV 的 bvid
+                            mv_cover:
+                              type: string
+                              description: 音频封面 url
+                            heat:
+                              type: integer
+                              description: 热度值
+                            rank:
+                              type: integer
+                              description: 排序值；1 为最高排序，DESC 方式
+                            can_listen:
+                              type: boolean
+                              description: 平台是否有版权；true：平台有版权; false：平台无版权
+                            recommendation:
+                              type: string
+                              description: （？）
+                            creation_aid:
+                              type: integer
+                              description: 关联稿件 avid
+                            creation_bvid:
+                              type: string
+                              description: 关联稿件 bvid
+                            creation_cover:
+                              type: string
+                              description: 关联稿件封面 url
+                            creation_title:
+                              type: string
+                              description: 关联稿件标题
+                            creation_up:
+                              type: integer
+                              description: 关联稿件 UP 主 mid
+                            creation_nickname:
+                              type: string
+                              description: 关联稿件 UP 主昵称
+                            creation_duration:
+                              type: integer
+                              description: 关联稿件时长；单位为秒
+                            creation_play:
+                              type: integer
+                              description: 关联稿件播放量
+                            creation_reason:
+                              type: string
+                              description: 关联稿件二级分区名
+                            achievements:
+                              type: array
+                              description: 获得成就
+                              items:
+                                type: object
+                                properties:
+                                  "0":
+                                    type: string
+                                    description: 成就文案 1
+                                  "n":
+                                    type: string
+                                    description: 成就文案 (n+1)
+                            material_id:
+                              type: integer
+                              description: （？）
+                            material_use_num:
+                              type: integer
+                              description: （？）
+                            material_duration:
+                              type: integer
+                              description: （？）
+                            material_show:
+                              type: integer
+                              description: （？）
+                            song_type:
+                              type: integer
+                              description: （？）
+              example:
+                code: 0
+                data:
+                  list:
+                    - achievements:
+                        - 重回榜单
+                        - 最高排名1
+                      album: "約束 -Promise code-"
+                      can_listen: true
+                      creation_aid: 910787823
+                      creation_bvid: BV1HM4y1b79Z
+                      creation_cover: http://i1.hdslb.com/bfs/archive/5780a05437ec9880301ed093537d6af97b0f8bdb.jpg
+                      creation_duration: 100
+                      creation_nickname: GARNiDELiA
+                      creation_play: 13487670
+                      creation_reason: 官方现场
+                      creation_title: 【MARiA】乘风2023初舞台！《极乐净土》，虽迟但到！
+                      creation_up: 110352985
+                      heat: 5328979
+                      material_duration: 0
+                      material_id: 0
+                      material_show: 1
+                      material_use_num: 0
+                      music_id: MA409252256362326366
+                      music_title: 極楽浄土
+                      mv_aid: 28361833
+                      mv_bvid: BV1us41137Fd
+                      mv_cover: https://i0.hdslb.com/bfs/station_src/music_metadata/07e0d9826c574e37df25387cab6df062.jpg
+                      rank: 1
+                      recommendation: ""
+                      singer: GARNiDELiA
+                      song_type: 2
+                    - achievements:
+                        - 本期排名持平
+                        - 最高排名1
+                      album: アイドル
+                      can_listen: false
+                      creation_aid: 952765045
+                      creation_bvid: BV1Ws4y1A7fS
+                      creation_cover: http://i0.hdslb.com/bfs/archive/8326350bab039ffee9274d7e1f94240d170fa096.jpg
+                      creation_duration: 226
+                      creation_nickname: 爱莉丝青贝尔克
+                      creation_play: 3742892
+                      creation_reason: 音乐MV
+                      creation_title: "【中文字幕】我推的孩子「アイドル」官方MV（4K 60帧/Hi-Res）"
+                      creation_up: 11585165
+                      heat: 1856277
+                      material_duration: 0
+                      material_id: 0
+                      material_show: 1
+                      material_use_num: 0
+                      music_id: MA456045402056087707
+                      music_title: アイドル
+                      mv_aid: 227499491
+                      mv_bvid: BV17h411u7sb
+                      mv_cover: http://i0.hdslb.com/bfs/station_src/music_metadata/4bf2fe90e9d2361c3c4ddf59064c6e69.jpg
+                      rank: 2
+                      recommendation: ""
+                      singer: YOASOBI
+                      song_type: 2
+                    - achievements:
+                        - 本期排名↑1
+                        - 最高排名3
+                      album: 雪融于烬
+                      can_listen: false
+                      creation_aid: 355732312
+                      creation_bvid: BV1ZX4y117Dx
+                      creation_cover: http://i0.hdslb.com/bfs/archive/c98bd629876e8b7b4c056d39bcfeaabe7327e996.jpg
+                      creation_duration: 219
+                      creation_nickname: Hanserのcece
+                      creation_play: 2158925
+                      creation_reason: 动画创作
+                      creation_title: 这首“野火”神曲，我还能再听亿遍！！！
+                      creation_up: 394861137
+                      heat: 1767135
+                      material_duration: 0
+                      material_id: 0
+                      material_show: 1
+                      material_use_num: 0
+                      music_id: MA458652518440821364
+                      music_title: 野火wildfire
+                      mv_aid: 0
+                      mv_bvid: ""
+                      mv_cover: https://i0.hdslb.com/bfs/station_src/music_metadata/e0825a2cfee22ce77f02d4d80826a1d9.jpg
+                      rank: 3
+                      recommendation: ""
+                      singer: "HOYO- Mix,Jonathan Steingard"
+                      song_type: 2
+                message: "0"
+                ttl: 1
+  "/x/copyright-music-publicity/toplist/subscribe/update":
+    post:
+      tags:
+        - audio
+      summary: 订阅或退订榜单
+      description: |-
+        来源文档: `docs/audio/rank.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: audio_post_x_copyright_music_publicity_toplist_subscribe_update
+      "x-bili-doc": docs/audio/rank.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                state:
+                  type: integer
+                  description: "操作代码；必要性: 必要；1：订阅; 2：退订"
+                list_id:
+                  type: integer
+                  description: "榜单 id；必要性: 非必要；见 [获取音频榜单每期列表](#获取音频榜单每期列表)"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie 方式必要"
+              required:
+                - state
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf 验证失败; 400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

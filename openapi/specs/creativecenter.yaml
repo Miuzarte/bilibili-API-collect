@@ -1,0 +1,4906 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - creativecenter"
+  version: 1.0.0
+  description: 创作中心投稿、数据统计、合集管理接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: creativecenter
+    description: 创作中心投稿、数据统计、合集管理接口
+paths:
+  "/preupload":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: "上传视频文件 - 上传接口 - 获取上传元数据 (预上传)"
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_get_member_preupload_2
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: name
+          in: query
+          required: true
+          description: "文件名；必要性: 必要；会影响返回的上传地址"
+          schema:
+            type: string
+        - name: r
+          in: query
+          required: true
+          description: "上传区域?；必要性: 必要；upos"
+          schema:
+            type: string
+        - name: profile
+          in: query
+          required: true
+          description: "上传配置?；必要性: 必要；普通视频: ugcfx/bup; 提交反馈: feedback/bup"
+          schema:
+            type: string
+        - name: probe_version
+          in: query
+          required: true
+          description: "上传版本?；必要性: 不必要；20221109"
+          schema:
+            type: integer
+        - name: upcdn
+          in: query
+          required: true
+          description: "上传 CDN?；必要性: 不必要；txa"
+          schema:
+            type: string
+        - name: zone
+          in: query
+          required: true
+          description: "上传区域?；必要性: 不必要；cs"
+          schema:
+            type: string
+        - name: ssl
+          in: query
+          required: true
+          description: "是否使用 SSL?；必要性: 不必要；0"
+          schema:
+            type: integer
+        - name: version
+          in: query
+          required: true
+          description: "上传版本?；必要性: 不必要；2.14.0.0"
+          schema:
+            type: string
+        - name: build
+          in: query
+          required: true
+          description: "上传版本?；必要性: 不必要；2140000"
+          schema:
+            type: string
+        - name: size
+          in: query
+          required: true
+          description: "文件大小；必要性: 不必要；视频文件大小, 单位 字节"
+          schema:
+            type: integer
+        - name: webVersion
+          in: query
+          required: true
+          description: "上传版本?；必要性: 不必要；2.13.0"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  OK:
+                    type: integer
+                    description: "1"
+                  auth:
+                    type: string
+                    description: "上传凭证；作为后面请求中请求头, 有效期 5 天"
+                  biz_id:
+                    type: integer
+                    description: "业务 ID?"
+                  chunk_retry:
+                    type: integer
+                    description: "重试次数?"
+                  chunk_retry_delay:
+                    type: integer
+                    description: "重试延迟?"
+                  chunk_size:
+                    type: integer
+                    description: 分块大小；后面要用
+                  endpoint:
+                    type: string
+                    description: 上传节点；后面要用
+                  endpoints:
+                    type: array
+                    description: 上传节点列表
+                    items:
+                      type: string
+                  expose_params:
+                    type: string
+                    nullable: true
+                  put_query:
+                    type: string
+                    description: "上传参数?"
+                  threads:
+                    type: integer
+                    description: 上传线程数
+                  timeout:
+                    type: integer
+                    description: "超时时间?"
+                  uip:
+                    type: string
+                    description: 你的 IP
+                  upos_uri:
+                    type: string
+                    description: 上传地址；后面要用
+              example:
+                OK: 1
+                auth: "ak=1494471752&cdn=%2F%2Fupos-cs-upcdntxa.bilivideo.com&os=upos&sign=b6c5cc520a281200906aea97e190b098&timestamp=1722155211.324&uid=616368979&uip=108.181.24.77&uport=52096&use_dqp=0"
+                biz_id: 500001630152509
+                chunk_retry: 10
+                chunk_retry_delay: 3
+                chunk_size: 10485760
+                endpoint: "//upos-cs-upcdntxa.bilivideo.com"
+                endpoints:
+                  - "//upos-cs-upcdntxa.bilivideo.com"
+                  - "//upos-cs-upcdnalia.bilivideo.com"
+                expose_params: null
+                put_query: "os=upos&profile=ugcfx%2Fbup"
+                threads: 3
+                timeout: 1200
+                uip: 108.181.24.77
+                upos_uri: upos://ugcfx2lf/n240728ad1p51if4g3ke4s3o95sznogy.mkv
+  "/studio/up-rating/rating/history":
+    get:
+      tags:
+        - creativecenter
+      summary: （失效）获取电磁力数值历史变化（双端）
+      description: |-
+        来源文档: `docs/creativecenter/railgun.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+
+        接口备注: （已失效，HTTP 404）
+      operationId: creativecenter_get_studio_up_rating_rating_history
+      deprecated: true
+      "x-bili-doc": docs/creativecenter/railgun.md
+      "x-bili-sign": app
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: true
+          description: "目标数据类型；必要性: 必要；类型代码见下表"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      date:
+                        type: array
+                        description: 数据记录时间；每周更新
+                        items:
+                          type: string
+                      score:
+                        type: array
+                        description: 电磁力等级；每周更新
+                        items:
+                          type: integer
+              example:
+                code: 0
+                data:
+                  date:
+                    - "05-17"
+                    - "05-24"
+                    - "05-31"
+                  score:
+                    - 48
+                    - 48
+                    - 49
+                message: "0"
+                ttl: 1
+  "/studio/up-rating/rating/summary":
+    get:
+      tags:
+        - creativecenter
+      summary: （失效）获取电磁力详细数值（双端）
+      description: |-
+        来源文档: `docs/creativecenter/railgun.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: creativecenter_get_studio_up_rating_rating_summary
+      deprecated: true
+      "x-bili-doc": docs/creativecenter/railgun.md
+      "x-bili-sign": app
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      date:
+                        type: string
+                        description: "数据刷新时间；YYYY-MM-DD"
+                      level:
+                        type: object
+                        description: 电磁力等级
+                        properties:
+                          data:
+                            type: integer
+                          date:
+                            type: integer
+                          desc:
+                            type: string
+                          prev:
+                            type: integer
+                      creative:
+                        type: object
+                        description: 创作力
+                        properties:
+                          data:
+                            type: integer
+                          date:
+                            type: integer
+                          desc:
+                            type: string
+                          prev:
+                            type: integer
+                      influence:
+                        type: object
+                        description: 影响力
+                        properties:
+                          data:
+                            type: integer
+                          date:
+                            type: integer
+                          desc:
+                            type: string
+                          prev:
+                            type: integer
+                      credit:
+                        type: object
+                        description: 信用分
+                        properties:
+                          data:
+                            type: integer
+                            description: 数值
+                          prev:
+                            type: integer
+                            description: "？？？；**作用尚不明确**"
+                          desc:
+                            type: string
+                            description: 描述
+                          date:
+                            type: integer
+                            description: 刷新时间；时间戳
+              example:
+                code: 0
+                data:
+                  creative:
+                    data: 39
+                    date: 1593878400
+                    desc: 考察近一年来的创作行为，良好的原创投稿行为和互动数据有助于提升创作力。
+                    prev: 39
+                  credit:
+                    data: 100
+                    date: 1594106147
+                    desc: 良好的投稿记录将维持较高的信用分，违反投稿公约的行为将扣除信用分。
+                    prev: 100
+                  date: "2020-07-05"
+                  influence:
+                    data: 54
+                    date: 1593878400
+                    desc: 根据近一年活跃粉丝数据进行评估，良好的粉丝活跃度是影响力的基础。
+                    prev: 54
+                  level:
+                    data: 1
+                    date: 1593878400
+                    desc: 正式开启创作之路，希望未来的路上我们携手相伴，创作更多优质内容~
+                    prev: 0
+                message: "0"
+                ttl: 1
+  "/studio/up-rating/v3/rating/info":
+    get:
+      tags:
+        - creativecenter
+      summary: 获取电磁力等级（web端）
+      description: |-
+        来源文档: `docs/creativecenter/railgun.md`
+
+        认证方式：仅可Cookie（SESSDATA）
+      operationId: creativecenter_get_studio_up_rating_v3_rating_info
+      "x-bili-doc": docs/creativecenter/railgun.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      mid:
+                        type: integer
+                        description: 当前用户mid
+                      level:
+                        type: integer
+                        description: 电磁力等级
+                      score:
+                        type: integer
+                        description: 电磁力分数
+                      credit:
+                        type: integer
+                        description: 信用分
+                      state:
+                        type: integer
+                        description: "?；一直是2"
+  "/x/dynamic/feed/operate/remove":
+    post:
+      tags:
+        - creativecenter
+      summary: 删除动态
+      description: |-
+        来源文档: `docs/creativecenter/opus.md`
+
+        认证方式：Cookie (SESSDATA)
+      operationId: creativecenter_post_x_dynamic_feed_operate_remove
+      "x-bili-doc": docs/creativecenter/opus.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: csrf
+          in: query
+          required: true
+          description: "CSRF Token (即 Cookie 中 bili_jct)；必要性: 必要"
+          schema:
+            type: string
+        - name: platform
+          in: query
+          required: true
+          description: "平台标识；必要性: 不必要；如 web"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                dyn_id_str:
+                  type: string
+                  description: "动态的 opus id；必要性: 必要"
+                dyn_type:
+                  type: number
+                  description: "动态类型?；必要性: 不必要"
+                rid_str:
+                  type: string
+                  description: "必要性: 不必要"
+              required:
+                - dyn_id_str
+                - dyn_type
+                - rid_str
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: number
+                    description: "返回值；0: 成功; -101: 帐号未登录; -111: csrf 校验失败; -400: 请求错误; 4101001: 参数错误; 4101144: 只能删除自身的动态"
+                  message:
+                    type: string
+                    description: 错误信息；成功时为 0
+                  ttl:
+                    type: number
+                    description: "1"
+                  data:
+                    type: object
+                    description: 空对象
+              example:
+                code: 0
+                data: {}
+                message: "0"
+                ttl: 1
+  "/x/vu/web/add/v3":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 投递视频稿件（Web）
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_post_member_x_vu_web_add_v3
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: ts
+          in: query
+          required: true
+          description: "当前时间；必要性: 不必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: true
+          description: "CSRF Token (位于 Cookie 中 bili_jct)；必要性: 必要"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                videos:
+                  type: array
+                  description: "视频信息；必要性: 必要；若为分 P 视频, 请注意数组元素顺序"
+                  items:
+                    type: object
+                cover:
+                  type: string
+                  description: "视频封面 URL；必要性: 非必要；如果不传会自动取封面，参见[上传视频封面](#上传视频封面)"
+                cover43:
+                  type: string
+                  description: "视频封面 URL (比例为 4:3)；必要性: 非必要；可为空"
+                title:
+                  type: string
+                  description: "视频标题；必要性: 必要；最多 80 字"
+                copyright:
+                  type: integer
+                  description: "1: 自制; 2: 转载；必要性: 必要"
+                tid:
+                  type: integer
+                  description: "分区 ID；必要性: 必要；Web端此参数已无法手动设置，参数值为从[预测稿件类型](#预测稿件类型)中获取第一个固定id"
+                human_type2:
+                  type: integer
+                  description: "新分区ID；必要性: 非必要；从 [新分区ID](#获取新分区ID) 获取"
+                tag:
+                  type: string
+                  description: "视频标签；必要性: 必要；多个标签用 , 分隔, 最多 10 个"
+                desc_format_id:
+                  type: integer
+                  description: "简介格式 ID?；必要性: 必要；9999: 纯文本"
+                desc:
+                  type: string
+                  description: "视频简介；必要性: 非必要；最多 2000 字"
+                desc_v2:
+                  type: string
+                  description: "视频简介额外信息；必要性: 非必要；比如有艾特操作时传递，见备注"
+                recreate:
+                  type: integer
+                  description: "是否允许二创；必要性: 必要；-1: 允许(默认); 1: 不允许"
+                dynamic:
+                  type: string
+                  description: "粉丝动态；必要性: 必要"
+                interactive:
+                  type: integer
+                  description: "互动视频?；必要性: 必要；0: 否"
+                act_reserve_create:
+                  type: integer
+                  description: "活动预约?；必要性: 必要；0: 否"
+                no_disturbance:
+                  type: integer
+                  description: "是否推送到动态；必要性: 必要；0：不推送，1：推送"
+                no_reprint:
+                  type: integer
+                  description: "是否允许转载；必要性: 必要；1: 允许; 0: 不允许"
+                subtitle:
+                  type: object
+                  description: "字幕信息；必要性: 必要"
+                dolby:
+                  type: integer
+                  description: "杜比音效；必要性: 必要；0: 否(默认); 1: 是"
+                lossless_music:
+                  type: integer
+                  description: "无损音乐；必要性: 必要；0: 否(默认); 1: 是"
+                up_selection_reply:
+                  type: boolean
+                  description: "精选评论；必要性: 必要"
+                up_close_reply:
+                  type: boolean
+                  description: "关闭评论；必要性: 必要"
+                up_close_danmu:
+                  type: boolean
+                  description: "关闭弹幕；必要性: 必要"
+                web_os:
+                  type: integer
+                  description: "平台类型?；必要性: 必要；3"
+                is_only_self:
+                  type: string
+                  description: "非必要；必要性: 0：公开; 1：仅自己可见"
+                topic_id:
+                  type: string
+                  description: "非必要；必要性: 可从[查询话题](./upload.md#查询话题)等相关接口获取"
+                mission_id:
+                  type: string
+                  description: "非必要；必要性: 可从[查询话题](./upload.md#查询话题)等相关接口获取"
+                is_360:
+                  type: integer
+                  description: "是否全景；必要性: 非必要；-1：非全景; 1：全景"
+                neutral_mark:
+                  type: string
+                  description: "创作者声明；必要性: 非必要"
+                filename:
+                  type: string
+                  description: "视频文件名；必要性: 必要；从视频上传接口获取, 无后缀名"
+                cid:
+                  type: integer
+                  description: "分 P cid；必要性: 必要；从视频上传接口获取, 即 biz_id"
+                open:
+                  type: integer
+                  description: "是否启用字幕投稿；必要性: 必要；0: 启用(默认); 1: 不启用"
+                lan:
+                  type: string
+                  description: "字幕投稿语言；必要性: 必要；可为空"
+              required:
+                - videos
+                - title
+                - copyright
+                - tid
+                - tag
+                - desc_format_id
+                - recreate
+                - dynamic
+                - interactive
+                - act_reserve_create
+                - no_disturbance
+                - no_reprint
+                - subtitle
+                - dolby
+                - lossless_music
+                - up_selection_reply
+                - up_close_reply
+                - up_close_danmu
+                - web_os
+                - filename
+                - cid
+                - open
+                - lan
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      aid:
+                        type: integer
+                      bvid:
+                        type: string
+                  message:
+                    type: string
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  aid: 112861976201494
+                  bvid: BV181vnexEmB
+                message: "0"
+                ttl: 1
+  "/x/vu/web/cover/up":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 上传封面
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_post_member_x_vu_web_cover_up
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      parameters:
+        - name: ts
+          in: query
+          required: true
+          description: "当前时间；必要性: 不必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                csrf:
+                  type: string
+                  description: "CSRF Token (位于 Cookie 中 bili_jct)；必要性: 必要"
+                cover:
+                  type: string
+                  description: "视频封面；必要性: 必要；经过 base64 编码的图片数据"
+              required:
+                - csrf
+                - cover
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -400: 请求错误; -111: csrf 校验失败; -101: 账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      url:
+                        type: string
+                        description: 封面 URL
+              example:
+                code: 0
+                data:
+                  url: https://archive.biliimg.com/bfs/archive/77906db03b1eefac02613de184afad03f7bc58d7.jpg
+                message: "0"
+                ttl: 1
+  "/x/vu/web/edit":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 编辑视频稿件（Web）
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_post_member_x_vu_web_edit
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      parameters:
+        - name: t
+          in: query
+          required: false
+          description: "当前时间；必要性: 非必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: true
+          description: "CSRF Token (位于 Cookie 中 bili_jct)；必要性: 必要"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                aid:
+                  type: integer
+                  description: "视频 ID；必要性: 必要"
+                videos:
+                  type: array
+                  description: "视频信息；必要性: 必要；若为分 P 视频, 请注意数组元素顺序"
+                  items:
+                    type: object
+                title:
+                  type: string
+                  description: "视频标题；必要性: 必要；最多 80 字"
+                cover:
+                  type: string
+                  description: "视频封面 URL；必要性: 非必要；如果不传会自动取封面，参见[上传视频封面](#上传视频封面)"
+                cover43:
+                  type: string
+                  description: "视频封面 URL (比例为 4:3)；必要性: 非必要；可为空"
+                copyright:
+                  type: integer
+                  description: "1: 自制; 2: 转载；必要性: 必要"
+                tid:
+                  type: integer
+                  description: "分区 ID；必要性: 必要"
+                tag:
+                  type: string
+                  description: "视频标签；必要性: 必要；多个标签用 , 分隔, 最多 10 个"
+                desc_format_id:
+                  type: integer
+                  description: "简介格式 ID?；必要性: 必要；9999: 纯文本"
+                desc:
+                  type: string
+                  description: "视频简介；必要性: 非必要；最多 2000 字"
+                desc_v2:
+                  type: string
+                  description: "视频简介额外信息；必要性: 非必要；比如有艾特操作时传递，见上传视频"
+                recreate:
+                  type: integer
+                  description: "是否允许二创；必要性: 必要；-1: 允许(默认); 1: 不允许"
+                dynamic:
+                  type: string
+                  description: "粉丝动态；必要性: 必要"
+                interactive:
+                  type: integer
+                  description: "互动视频?；必要性: 必要；0: 否"
+                act_reserve_create:
+                  type: integer
+                  description: "活动预约?；必要性: 必要；0: 否"
+                no_disturbance:
+                  type: integer
+                  description: "是否推送到动态；必要性: 必要；0：不推送; 1：推送"
+                no_reprint:
+                  type: integer
+                  description: "是否允许转载；必要性: 必要；1: 允许; 0: 不允许"
+                subtitle:
+                  type: object
+                  description: "字幕信息；必要性: 必要"
+                web_os:
+                  type: integer
+                  description: "操作系统；必要性: 必要；1: Web"
+                mission_id:
+                  type: integer
+                  description: "任务 ID；必要性: 非必要；0: 无"
+                csrf:
+                  type: string
+                  description: "CSRF Token (位于 Cookie 中 bili_jct)；必要性: 必要"
+                new_web_edit:
+                  type: integer
+                  description: "未知；必要性: 非必要；未知"
+                is_360:
+                  type: integer
+                  description: "是否全景；必要性: 非必要；-1：非全景; 1：全景"
+                is_only_self:
+                  type: string
+                  description: "非必要；必要性: 0：公开; 1：仅自己可见"
+              required:
+                - aid
+                - videos
+                - title
+                - copyright
+                - tid
+                - tag
+                - desc_format_id
+                - recreate
+                - dynamic
+                - interactive
+                - act_reserve_create
+                - no_disturbance
+                - no_reprint
+                - subtitle
+                - web_os
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 其他: 失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      aid:
+                        type: integer
+                      bvid:
+                        type: string
+              example:
+                code: 0
+                data:
+                  aid: 123456
+                  bvid: BV1xx411c7mD
+                message: "0"
+                ttl: 1
+  "/x/vupre/web/archive/desc/format":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 获取简介相关信息
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_get_member_x_vupre_web_archive_desc_format
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: typeid
+          in: query
+          required: true
+          description: "分区 ID；必要性: 必要"
+          schema:
+            type: integer
+        - name: copyright
+          in: query
+          required: true
+          description: "版权类型；必要性: 必要；1：自制; 2：转载"
+          schema:
+            type: integer
+        - name: t
+          in: query
+          required: false
+          description: "当前时间；必要性: 非必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 其他: 失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: null；信息本体
+                    properties:
+                      typeid:
+                        type: integer
+                        description: 分区 ID
+                      id:
+                        type: integer
+                        description: ID
+                      lang:
+                        type: integer
+                        description: 未知
+                      copyright:
+                        type: integer
+                        description: 版权类型；1：自制; 2：转载
+                      components:
+                        type: string
+                        description: 简介输入框提示文字；JSON 字符串
+              example:
+                code: 0
+                data:
+                  components: "[{\"name\":\"相关游戏\",\"index\":1,\"type\":\"text\",\"required\":\"1\",\"box\":\"请输入本视频所涉及的游戏名称，以顿号分隔，例：英雄联盟、塞尔达传说、刺客信条\"},{\"name\":\"简介补充\",\"index\":2,\"type\":\"textarea\",\"required\":\"1\",\"box\":\"\"}]"
+                  copyright: 1
+                  id: 1
+                  lang: 0
+                  typeid: 65
+                message: "0"
+                ttl: 1
+  "/x/vupre/web/archive/human/type2/list":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 获取新分区ID
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_get_member_x_vupre_web_archive_human_type2_list
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: t
+          in: query
+          required: false
+          description: "当前时间；必要性: 非必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 其他: 失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  type_list:
+                    type: array
+                    description: 信息本体
+                    items:
+                      type: object
+                  data:
+                    type: object
+                    properties:
+                      type_list:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                            name:
+                              type: string
+              example:
+                code: 0
+                data:
+                  type_list:
+                    - id: 1001
+                      name: 影视
+                    - id: 1002
+                      name: 娱乐
+                    - id: 1003
+                      name: 音乐
+                message: "0"
+                ttl: 1
+  "/x/vupre/web/archive/types/predict":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 预测稿件类型
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式: Cookie(SESSDATA)
+      operationId: creativecenter_post_member_x_vupre_web_archive_types_predict
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: ts
+          in: query
+          required: true
+          description: "当前时间；必要性: 不必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: true
+          description: "CSRF Token (位于 Cookie 中 bili_jct)；必要性: 必要"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          "multipart/form-data":
+            schema:
+              type: object
+              properties:
+                filename:
+                  type: string
+                  description: "视频文件名；必要性: 必要；从视频上传接口获取, 无后缀名, 可为空"
+                title:
+                  type: string
+                  description: "视频标题；必要性: 不必要"
+                upload_id:
+                  type: string
+                  description: "上传 ID；必要性: 不必要；如 616368979_1723455540876_8794"
+              required:
+                - filename
+                - title
+                - upload_id
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -400: 请求错误; -111: csrf 校验失败; -101: 账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 信息本体
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: 子分区 ID
+                        parent:
+                          type: integer
+                          description: 总分区 ID
+                        parent_name:
+                          type: string
+                          description: 总分区名称
+                        name:
+                          type: string
+                          description: 子分区名称
+                        description:
+                          type: string
+                          description: 子分区描述
+                        desc:
+                          type: string
+                          description: 子分区描述；同 description
+                        intro_original:
+                          type: string
+                          description: 原创简介说明
+                        intro_copy:
+                          type: string
+                          description: 转载简介说明
+                        notice:
+                          type: string
+                          description: 注意事项
+                        copy_right:
+                          type: integer
+                          description: "版权信息?；0"
+                        show:
+                          type: boolean
+                          description: "是否显示?；true"
+                        rank:
+                          type: integer
+                          description: "排序权重?"
+                        max_video_count:
+                          type: integer
+                          description: "最大视频数量?"
+                        request_id:
+                          type: string
+                          description: 空
+                        human_type:
+                          type: object
+                          description: null；新分区ID，好像除第一个之外都是null
+                          properties:
+                            id:
+                              type: integer
+                              description: "新分区id；可在 [获取新分区ID](#获取新分区ID) 找到对应名称"
+              example:
+                code: 0
+                data:
+                  - copy_right: 0
+                    desc: 技能展示或技能教学分享类视频
+                    description: 技能展示或技能教学分享类视频
+                    id: 122
+                    intro_copy: |-
+                      转载稿件需标明出处，请注明原作者、原作者频道名或原作者投稿地址。
+                      可对相关内容进行补充说明。
+                      请勿加入涉政或具较大争议性的文字简介，否则将做打回处理。
+                      如是系列，也可附带上期视频地址。
+                    intro_original: |-
+                      可对视频内容进行补充说明，并对所使用的视频素材进行标明。
+                      如是系列，也可附带上期视频地址。
+                      请勿加入涉政或具较大争议性的文字简介，否则将做打回处理。
+                    max_video_count: 100
+                    name: 野生技能协会
+                    notice: 清晰明了表明内容亮点的标题会更受观众欢迎哟！
+                    parent: 36
+                    parent_name: 知识
+                    rank: 75
+                    request_id: ""
+                    show: true
+                  - copy_right: 0
+                    desc: 一般日常向的生活类视频
+                    description: 一般日常向的生活类视频
+                    id: 21
+                    intro_copy: 转载需写明请注明转载作品详细信息原作者、原标题及出处（需为该视频最原始出处，如所标注明显为非原始出处的话会被打回）
+                    intro_original: 能够选择自制的必须是up主个人或工作室自己制作剪辑的视频，除此之外的搬运视频字幕制作，对于视频进行加速、慢放等简易二次创作，在视频中添加前后贴片或者打水印等行为均不被认作自制
+                    max_video_count: 50
+                    name: 日常
+                    notice: ""
+                    parent: 160
+                    parent_name: 生活
+                    rank: 4
+                    request_id: ""
+                    show: true
+                  - copy_right: 0
+                    desc: 粉丝向创作视频
+                    description: 粉丝向创作视频
+                    id: 242
+                    intro_copy: ""
+                    intro_original: ""
+                    max_video_count: 50
+                    name: 娱乐粉丝创作
+                    notice: 清晰明了表明内容亮点的标题会更受观众欢迎哟！
+                    parent: 5
+                    parent_name: 娱乐
+                    rank: 40
+                    request_id: ""
+                    show: true
+                message: "0"
+                ttl: 1
+  "/x/vupre/web/tag/recommend":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 预测稿件标签
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式: Cookie(SESSDATA)
+      operationId: creativecenter_get_member_x_vupre_web_tag_recommend
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: upload_id
+          in: query
+          required: true
+          description: "同 [预测稿件类型](#预测稿件类型) 的 upload_id；必要性: 不必要"
+          schema:
+            type: string
+        - name: subtype_id
+          in: query
+          required: true
+          description: "子分区 ID；必要性: 不必要"
+          schema:
+            type: integer
+        - name: title
+          in: query
+          required: true
+          description: "视频标题；必要性: 不必要"
+          schema:
+            type: string
+        - name: filename
+          in: query
+          required: true
+          description: "同 [预测稿件类型](#预测稿件类型) 的 filename；必要性: 不必要"
+          schema:
+            type: string
+        - name: description
+          in: query
+          required: true
+          description: "视频简介；必要性: 不必要"
+          schema:
+            type: string
+        - name: cover_url
+          in: query
+          required: true
+          description: "视频封面 URL；必要性: 不必要；不含 https: 或 http: 字串"
+          schema:
+            type: string
+        - name: t
+          in: query
+          required: true
+          description: "当前 UNIX 毫秒时间戳；必要性: 不必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -101: 账号未登录"
+                  data:
+                    type: array
+                    description: 标签信息
+                    items:
+                      type: object
+                      properties:
+                        tag:
+                          type: string
+                          description: 标签名称
+                        checked:
+                          type: integer
+                          description: "0"
+                        request_id:
+                          type: string
+                          description: 请求 ID；同根对象
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  request_id:
+                    type: string
+                    description: 请求 ID
+              example:
+                code: 0
+                data:
+                  - checked: 0
+                    request_id: TAG_1723543336295_3371
+                    tag: 学习
+                  - checked: 0
+                    request_id: ""
+                    tag: 编程
+                  - checked: 0
+                    request_id: ""
+                    tag: 课程
+                message: "0"
+                request_id: TAG_1723543336295_3371
+  "/x/vupre/web/topic/search":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 话题搜索
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_get_member_x_vupre_web_topic_search
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: page_size
+          in: query
+          required: false
+          description: "每页个数；必要性: 非必要"
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          required: false
+          description: "个数偏移；必要性: 非必要；并非页数"
+          schema:
+            type: integer
+        - name: keywords
+          in: query
+          required: false
+          description: "关键字；必要性: 非必要"
+          schema:
+            type: string
+        - name: t
+          in: query
+          required: false
+          description: "当前时间；必要性: 非必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 其他: 失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      result:
+                        type: object
+                        description: 搜索结果
+                        properties:
+                          has_create_jurisdiction:
+                            type: boolean
+                            description: ？
+                          is_new_topic:
+                            type: boolean
+                            description: 是否为新话题？
+                          tips:
+                            type: string
+                            description: 提示信息
+                          page_info:
+                            type: object
+                            description: 分页信息
+                            properties:
+                              has_more:
+                                type: boolean
+                                description: 是否有更多
+                              offset:
+                                type: integer
+                                description: 偏移量
+                              page_number:
+                                type: integer
+                                description: 页码
+                              page_num:
+                                type: integer
+                          topics:
+                            type: array
+                            description: 话题列表
+                            items:
+                              type: object
+                              properties:
+                                act_protocol:
+                                  type: string
+                                  description: ？
+                                activity_sign:
+                                  type: string
+                                  description: ？
+                                description:
+                                  type: string
+                                  description: 话题描述
+                                id:
+                                  type: integer
+                                  description: 话题 ID
+                                mission_id:
+                                  type: integer
+                                  description: 任务 ID
+                                name:
+                                  type: string
+                                  description: 话题名称
+                                state:
+                                  type: integer
+                                  description: 状态？
+                                uname:
+                                  type: string
+                                  description: ？
+              example:
+                code: 0
+                data:
+                  result:
+                    has_create_jurisdiction: true
+                    is_new_topic: false
+                    page_info:
+                      has_more: true
+                      offset: 1
+                      page_num: 0
+                    tips: 该话题是UP主活动相关话题，您在话题下的稿件信息可能会被提供给发起话题的UP主，并可能被UP主用于二次创作
+                    topics:
+                      - act_protocol: ""
+                        activity_sign: ""
+                        description: 巴黎体育盛会前线速递！
+                        id: 1200265
+                        mission_id: 0
+                        name: 巴黎最前线
+                        state: 0
+                        uname: ""
+                message: "0"
+                ttl: 1
+  "/x/vupre/web/topic/tag/check":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 标签可用性检查
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_get_member_x_vupre_web_topic_tag_check
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: tag
+          in: query
+          required: true
+          description: "需要检查的标签；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 其他: 失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      code:
+                        type: integer
+                        description: "标签状态；0: 可用; 其他: 不可用"
+                      content:
+                        type: string
+                        description: 错误返回
+              example:
+                code: 0
+                data:
+                  code: 0
+                  content: ""
+                message: "0"
+                ttl: 1
+  "/x/vupre/web/topic/type":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 查询话题
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_get_member_x_vupre_web_topic_type
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type_id
+          in: query
+          required: false
+          description: "分区 ID；必要性: 非必要"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要；从 0 开始"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: true
+          description: "每页个数；必要性: 必要"
+          schema:
+            type: integer
+        - name: title
+          in: query
+          required: false
+          description: "视频标题；必要性: 非必要"
+          schema:
+            type: string
+        - name: t
+          in: query
+          required: false
+          description: "当前时间；必要性: 非必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 其他: 失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 话题列表
+                    items:
+                      type: object
+                      properties:
+                        topic_id:
+                          type: integer
+                          description: 话题 ID
+                        topic_name:
+                          type: string
+                          description: 话题名称
+                        description:
+                          type: string
+                          description: 话题描述
+                        mission_id:
+                          type: integer
+                          description: 任务 ID
+                        activity_text:
+                          type: string
+                          description: 活动文本
+                        activity_description:
+                          type: string
+                          description: 活动描述
+              example:
+                code: 0
+                data:
+                  maxpage: 200
+                  request_id: "123"
+                  tags: null
+                  topics:
+                    - activity_description: "@神魂の魇 发起"
+                      activity_text: 有奖活动
+                      description: 疯狂于游戏的世界吧！愿你在这场虚拟的战斗中展现出你非凡的智慧与勇气，让每一个夜晚都充满了激情与荣耀！
+                      mission_id: 1742462
+                      topic_id: 1245317
+                      topic_name: 疯狂打游戏
+                message: "0"
+                ttl: 1
+  "/x/vupre/web/tpl/update":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 编辑上传模板
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_post_member_x_vupre_web_tpl_update
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      parameters:
+        - name: t
+          in: query
+          required: false
+          description: "当前时间；必要性: 非必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tid:
+                  type: integer
+                  description: "模板 ID；必要性: 必要"
+                name:
+                  type: string
+                  description: "模板名称；必要性: 非必要"
+                title:
+                  type: string
+                  description: "标题；必要性: 非必要"
+                keywords:
+                  type: string
+                  description: "标签；必要性: 非必要；多个标签用 , 分隔"
+                description:
+                  type: string
+                  description: "描述；必要性: 非必要"
+                typeid:
+                  type: integer
+                  description: "分区 ID；必要性: 非必要"
+                arctype:
+                  type: string
+                  description: "版权类型；必要性: 非必要；\"Original\": 自制; \"Copy\": 转载"
+                is_default:
+                  type: integer
+                  description: "是否默认；必要性: 非必要；0: 否; 1: 是"
+                csrf:
+                  type: string
+                  description: "CSRF Token (位于 Cookie 中 bili_jct)；必要性: 必要"
+              required:
+                - tid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 其他: 失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/vupre/web/tpls":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 获取上传模板列表
+      description: |-
+        来源文档: `docs/creativecenter/upload.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_get_member_x_vupre_web_tpls
+      "x-bili-doc": docs/creativecenter/upload.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: t
+          in: query
+          required: false
+          description: "当前时间；必要性: 非必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 其他: 失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 模板列表
+                    items:
+                      type: object
+                      properties:
+                        tid:
+                          type: integer
+                          description: 模板 ID
+                        name:
+                          type: string
+                          description: 模板名称
+                        typeid:
+                          type: integer
+                          description: 分区 ID
+                        title:
+                          type: string
+                          description: 标题
+                        tags:
+                          type: string
+                          description: 标签
+                        description:
+                          type: string
+                          description: 描述
+                        copyright:
+                          type: integer
+                          description: "版权类型；1: 自制; 2: 转载"
+                        attribute:
+                          type: integer
+                          description: 属性；0 或其他
+                        is_default:
+                          type: integer
+                          description: "是否默认；0: 否; 1: 是"
+              example:
+                code: 0
+                data:
+                  - attribute: 0
+                    copyright: 1
+                    description: 描述
+                    is_default: 0
+                    name: 直播录像
+                    tags: 可爱
+                    tid: 12
+                    title: " 标题"
+                    typeid: 173
+                message: "0"
+                ttl: 1
+  "/x/web/archive/videos":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 视频基础信息
+      description: |-
+        来源文档: `docs/creativecenter/videos.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: creativecenter_get_member_x_web_archive_videos
+      "x-bili-doc": docs/creativecenter/videos.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: aid
+          in: query
+          required: true
+          description: "av 号；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      archive:
+                        type: object
+                        properties:
+                          aid:
+                            type: integer
+                          bvid:
+                            type: string
+                          title:
+                            type: string
+                      videos:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            cid:
+                              type: integer
+                            duration:
+                              type: integer
+                            index:
+                              type: integer
+                            title:
+                              type: string
+                  message:
+                    type: string
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  archive:
+                    aid: 1906473802
+                    bvid: BV1MU411S7iJ
+                    title: "Linux小寄巧: 原地卸载内核然后尝试救活!"
+                  videos:
+                    - cid: 1625992822
+                      duration: 0
+                      index: 1
+                      title: "Linux小寄巧: 原地卸载内核然后尝试救活!"
+                message: "0"
+                ttl: 1
+  "/x/web/article/delete":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 删除专栏
+      description: |-
+        来源文档: `docs/creativecenter/opus.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: creativecenter_post_member_x_web_article_delete
+      "x-bili-doc": docs/creativecenter/opus.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                aid:
+                  type: integer
+                  description: "文章cvid；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - aid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误; -404：无此项; 37104：无权限操作他人专栏"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/web/data/archive_diagnose/compare":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 新版UP主视频数据比较
+      description: |-
+        来源文档: `docs/creativecenter/statistics&data.md`
+
+        认证方式：仅可Cookie（SESSDATA）
+      operationId: creativecenter_get_member_x_web_data_archive_diagnose_compare
+      "x-bili-doc": "docs/creativecenter/statistics&data.md"
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: t
+          in: query
+          required: false
+          description: "时间戳；必要性: 可选"
+          schema:
+            type: integer
+        - name: size
+          in: query
+          required: false
+          description: "比较最近的N条视频；必要性: 可选，默认5；似乎没有最大值，或者最大值很大"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      aid:
+                        type: integer
+                        description: av号
+                      bvid:
+                        type: string
+                        description: bv号
+                      cover:
+                        type: string
+                        description: 封面url
+                      title:
+                        type: string
+                        description: 标题
+                      pubtime:
+                        type: integer
+                        description: 发布时间
+                      duration:
+                        type: integer
+                        description: 视频长度（秒）
+                      play:
+                        type: integer
+                        description: 播放数
+                      vt:
+                        type: integer
+                        description: 未知
+                      like:
+                        type: integer
+                        description: 点赞数
+                      comment:
+                        type: integer
+                        description: 评论数
+                      dm:
+                        type: integer
+                        description: 弹幕数
+                      fav:
+                        type: integer
+                        description: 收藏数
+                      coin:
+                        type: integer
+                        description: 投币数
+                      share:
+                        type: integer
+                        description: 分享数
+                      full_play_ratio:
+                        type: integer
+                        description: 完播比，用户平均在百分之多少退出
+                      play_viewer_rate:
+                        type: integer
+                        description: 游客播放数，这个视频有多少是游客播放
+                      active_fans_rate:
+                        type: integer
+                        description: 粉丝观看率，多少粉丝看了这个视频
+                      active_fans_med:
+                        type: integer
+                        description: "?"
+                      tm_rate:
+                        type: integer
+                        description: 封标点击率
+                      tm_rate_med:
+                        type: integer
+                        description: 你自己平均封标点击率
+                      tm_fan_simi_rate_med:
+                        type: integer
+                        description: 同类up粉丝封标点击率
+                      tm_viewer_simi_rate_med:
+                        type: integer
+                        description: 同类up游客封标点击率
+                      tm_fan_rate:
+                        type: integer
+                        description: 粉丝封标点击率
+                      tm_viewer_rate:
+                        type: integer
+                        description: 游客封标点击率
+                      tm_pass_rate:
+                        type: integer
+                        description: "封标点击率超过n%同类稿件"
+                      tm_fan_pass_rate:
+                        type: integer
+                        description: "粉丝封标点击率超过n%同类稿件"
+                      tm_viewer_pass_rate:
+                        type: integer
+                        description: "游客封标点击率超过n%同类稿件"
+                      crash_rate:
+                        type: integer
+                        description: 3秒退出率
+                      crash_rate_med:
+                        type: integer
+                        description: "?"
+                      crash_fan_simi_rate_med:
+                        type: integer
+                        description: 同类up粉丝3秒退出率
+                      crash_viewer_simi_rate_med:
+                        type: integer
+                        description: 同类up游客3秒退出率
+                      crash_fan_rate:
+                        type: integer
+                        description: 粉丝3秒退出率
+                      crash_viewer_rate:
+                        type: integer
+                        description: 游客3秒退出率
+                      interact_rate:
+                        type: integer
+                        description: 互动率
+                      interact_rate_med:
+                        type: integer
+                      interact_fan_simi_rate_med:
+                        type: integer
+                        description: 同类up粉丝互动率
+                      interact_viewer_simi_rate_med:
+                        type: integer
+                        description: 同类up游客互动率
+                      interact_fan_rate:
+                        type: integer
+                        description: 粉丝互动率
+                      interact_viewer_rate:
+                        type: integer
+                        description: 游客互动率
+                      avg_play_time:
+                        type: integer
+                        description: 平均播放时间；注意：此字段总是0，可能b站正在写代码，或者和播放量改播放时长有关？
+                      total_new_attention_cnt:
+                        type: integer
+                        description: 涨粉
+                      play_trans_fan_rate:
+                        type: integer
+                        description: 播转粉率
+                      play_trans_fan_rate_med:
+                        type: integer
+                        description: 其他up平均播转粉率
+  "/x/web/data/article":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: UP主专栏状态数据
+      description: |-
+        来源文档: `docs/creativecenter/statistics&data.md`
+
+        认证方式：仅可Cookie（SESSDATA）
+      operationId: creativecenter_get_member_x_web_data_article
+      "x-bili-doc": "docs/creativecenter/statistics&data.md"
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      view:
+                        type: integer
+                        description: 总计阅读数
+                      reply:
+                        type: integer
+                        description: 总计评论数
+                      like:
+                        type: integer
+                        description: 总计点赞数
+                      coin:
+                        type: integer
+                        description: 总计投币数
+                      fav:
+                        type: integer
+                        description: 总计收藏数
+                      share:
+                        type: integer
+                        description: 总计分享数
+                      incr_view:
+                        type: integer
+                        description: 新增阅读数
+                      incr_reply:
+                        type: integer
+                        description: 新增评论数
+                      incr_like:
+                        type: integer
+                        description: 新增点赞数
+                      incr_coin:
+                        type: integer
+                        description: 新增投币数
+                      incr_fav:
+                        type: integer
+                        description: 新增收藏数
+                      incr_share:
+                        type: integer
+                        description: 新增分享数
+              example:
+                code: 0
+                data:
+                  coin: 9
+                  fav: 15
+                  incr_coin: 0
+                  incr_fav: 0
+                  incr_like: 0
+                  incr_reply: 0
+                  incr_share: 0
+                  incr_view: 6
+                  like: 34
+                  reply: 17
+                  share: 7
+                  view: 290
+                message: "0"
+                ttl: 1
+  "/x/web/data/article/thirty":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 专栏数据增量趋势
+      description: |-
+        来源文档: `docs/creativecenter/statistics&data.md`
+
+        认证方式：仅可Cookie（SESSDATA）
+      operationId: creativecenter_get_member_x_web_data_article_thirty
+      "x-bili-doc": "docs/creativecenter/statistics&data.md"
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "目标数据类型；必要性: 必要；类型代码见下表"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+                  data:
+                    type: array
+                    description: 趋势列表
+                    items:
+                      type: object
+                      properties:
+                        date_key:
+                          type: integer
+                          description: 对应时间；时间戳  前一天的8:00
+                        total_inc:
+                          type: integer
+                          description: 增加数量；意义为数据类型决定
+  "/x/web/data/base":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 播放分布情况（粉丝与路人）
+      description: |-
+        来源文档: `docs/creativecenter/statistics&data.md`
+
+        认证方式：仅可Cookie（SESSDATA）
+      operationId: creativecenter_get_member_x_web_data_base
+      "x-bili-doc": "docs/creativecenter/statistics&data.md"
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      period:
+                        type: object
+                        description: 提示信息
+                        properties:
+                          module_one:
+                            type: string
+                            description: "???"
+                          module_two:
+                            type: string
+                            description: "???"
+                          module_three:
+                            type: string
+                            description: "???"
+                          module_four:
+                            type: string
+                            description: "???"
+                      viewer_area:
+                        type: object
+                        description: 播放地区情况
+                        properties:
+                          fan:
+                            type: object
+                            description: 粉丝播放地区情况
+                            properties:
+                              male:
+                                type: integer
+                                description: 男性粉丝播放数
+                              female:
+                                type: integer
+                                description: 女性粉丝播放数
+                              age_one:
+                                type: integer
+                                description: "0-16岁粉丝播放数"
+                              age_two:
+                                type: integer
+                                description: "16-25岁粉丝播放数"
+                              age_three:
+                                type: integer
+                                description: "25-40岁粉丝播放数"
+                              age_four:
+                                type: integer
+                                description: 40+岁粉丝播放数
+                              plat_pc:
+                                type: integer
+                                description: pc网页端粉丝播放数
+                              plat_h5:
+                                type: integer
+                                description: 移动h5端粉丝播放数
+                              plat_out:
+                                type: integer
+                                description: 站外端粉丝播放数
+                              plat_ios:
+                                type: integer
+                                description: ios端粉丝播放数
+                              plat_android:
+                                type: integer
+                                description: 安卓端粉丝播放数
+                              plat_other_app:
+                                type: integer
+                                description: 其他粉丝播放数
+                              上海:
+                                type: integer
+                              中国台湾:
+                                type: integer
+                              云南:
+                                type: integer
+                              内蒙古:
+                                type: integer
+                              北京:
+                                type: integer
+                              吉林:
+                                type: integer
+                              四川:
+                                type: integer
+                              天津:
+                                type: integer
+                              宁夏:
+                                type: integer
+                              安徽:
+                                type: integer
+                              山东:
+                                type: integer
+                              山西:
+                                type: integer
+                              广东:
+                                type: integer
+                              广西:
+                                type: integer
+                              新疆:
+                                type: integer
+                              江苏:
+                                type: integer
+                              江西:
+                                type: integer
+                              河北:
+                                type: integer
+                              河南:
+                                type: integer
+                              浙江:
+                                type: integer
+                              海南:
+                                type: integer
+                              湖北:
+                                type: integer
+                              湖南:
+                                type: integer
+                              甘肃:
+                                type: integer
+                              福建:
+                                type: integer
+                              贵州:
+                                type: integer
+                              辽宁:
+                                type: integer
+                              重庆:
+                                type: integer
+                              陕西:
+                                type: integer
+                              香港特别行政区:
+                                type: integer
+                              黑龙江:
+                                type: integer
+                          not_fan:
+                            type: object
+                            description: 路人播放地区情况
+                            properties:
+                              male:
+                                type: integer
+                                description: 男性路人播放数
+                              female:
+                                type: integer
+                                description: 女性路人播放数
+                              age_one:
+                                type: integer
+                                description: "0-16岁路人播放数"
+                              age_two:
+                                type: integer
+                                description: "16-25岁路人播放数"
+                              age_three:
+                                type: integer
+                                description: "25-40岁路人播放数"
+                              age_four:
+                                type: integer
+                                description: 40+岁路人播放数
+                              plat_pc:
+                                type: integer
+                                description: pc网页端路人播放数
+                              plat_h5:
+                                type: integer
+                                description: 移动h5端路人播放数
+                              plat_out:
+                                type: integer
+                                description: 站外端路人播放数
+                              plat_ios:
+                                type: integer
+                                description: ios端路人播放数
+                              plat_android:
+                                type: integer
+                                description: 安卓端路人播放数
+                              plat_other_app:
+                                type: integer
+                                description: 其他路人播放数
+                              上海:
+                                type: integer
+                              中国台湾:
+                                type: integer
+                              云南:
+                                type: integer
+                              内蒙古:
+                                type: integer
+                              北京:
+                                type: integer
+                              吉林:
+                                type: integer
+                              四川:
+                                type: integer
+                              天津:
+                                type: integer
+                              宁夏:
+                                type: integer
+                              安徽:
+                                type: integer
+                              山东:
+                                type: integer
+                              山西:
+                                type: integer
+                              广东:
+                                type: integer
+                              广西:
+                                type: integer
+                              新疆:
+                                type: integer
+                              江苏:
+                                type: integer
+                              江西:
+                                type: integer
+                              河北:
+                                type: integer
+                              河南:
+                                type: integer
+                              浙江:
+                                type: integer
+                              海南:
+                                type: integer
+                              湖北:
+                                type: integer
+                              湖南:
+                                type: integer
+                              甘肃:
+                                type: integer
+                              福建:
+                                type: integer
+                              西藏:
+                                type: integer
+                              贵州:
+                                type: integer
+                              辽宁:
+                                type: integer
+                              重庆:
+                                type: integer
+                              陕西:
+                                type: integer
+                              青海:
+                                type: integer
+                              香港特别行政区:
+                                type: integer
+                              黑龙江:
+                                type: integer
+                      viewer_base:
+                        type: object
+                        description: 播放数据情况
+                        properties:
+                          fan:
+                            type: object
+                            description: 粉丝播放数据情况
+                            properties:
+                              male:
+                                type: integer
+                                description: 男性粉丝播放数
+                              female:
+                                type: integer
+                                description: 女性粉丝播放数
+                              age_one:
+                                type: integer
+                                description: "0-16岁粉丝播放数"
+                              age_two:
+                                type: integer
+                                description: "16-25岁粉丝播放数"
+                              age_three:
+                                type: integer
+                                description: "25-40岁粉丝播放数"
+                              age_four:
+                                type: integer
+                                description: 40+岁粉丝播放数
+                              plat_pc:
+                                type: integer
+                                description: pc网页端粉丝播放数
+                              plat_h5:
+                                type: integer
+                                description: 移动h5端粉丝播放数
+                              plat_out:
+                                type: integer
+                                description: 站外端粉丝播放数
+                              plat_ios:
+                                type: integer
+                                description: ios端粉丝播放数
+                              plat_android:
+                                type: integer
+                                description: 安卓端粉丝播放数
+                              plat_other_app:
+                                type: integer
+                                description: 其他粉丝播放数
+                          not_fan:
+                            type: object
+                            description: 路人播放数据情况
+                            properties:
+                              male:
+                                type: integer
+                                description: 男性路人播放数
+                              female:
+                                type: integer
+                                description: 女性路人播放数
+                              age_one:
+                                type: integer
+                                description: "0-16岁路人播放数"
+                              age_two:
+                                type: integer
+                                description: "16-25岁路人播放数"
+                              age_three:
+                                type: integer
+                                description: "25-40岁路人播放数"
+                              age_four:
+                                type: integer
+                                description: 40+岁路人播放数
+                              plat_pc:
+                                type: integer
+                                description: pc网页端路人播放数
+                              plat_h5:
+                                type: integer
+                                description: 移动h5端路人播放数
+                              plat_out:
+                                type: integer
+                                description: 站外端路人播放数
+                              plat_ios:
+                                type: integer
+                                description: ios端路人播放数
+                              plat_android:
+                                type: integer
+                                description: 安卓端路人播放数
+                              plat_other_app:
+                                type: integer
+                                description: 其他路人播放数
+              example:
+                code: 0
+                data:
+                  period:
+                    module_four: 各维度每日12:00 a.m. 更新前一日数据
+                    module_one: 各维度每日12:00 a.m. 更新前一日数据
+                    module_three: 每周二12:00 a.m. 更新前一周数据
+                    module_two: 每日12:00 a.m. 更新前一日数据
+                  viewer_area:
+                    fan:
+                      上海: 7
+                      中国台湾: 2
+                      云南: 6
+                      内蒙古: 8
+                      北京: 14
+                      吉林: 4
+                      四川: 4
+                      天津: 11
+                      宁夏: 1
+                      安徽: 8
+                      山东: 18
+                      山西: 10
+                      广东: 50
+                      广西: 7
+                      新疆: 2
+                      江苏: 17
+                      江西: 6
+                      河北: 13
+                      河南: 13
+                      浙江: 20
+                      海南: 1
+                      湖北: 13
+                      湖南: 13
+                      甘肃: 4
+                      福建: 10
+                      贵州: 4
+                      辽宁: 9
+                      重庆: 5
+                      陕西: 93
+                      香港特别行政区: 1
+                      黑龙江: 12
+                    not_fan:
+                      上海: 28
+                      中国台湾: 3
+                      云南: 22
+                      内蒙古: 15
+                      北京: 53
+                      吉林: 20
+                      四川: 60
+                      天津: 18
+                      宁夏: 7
+                      安徽: 43
+                      山东: 81
+                      山西: 31
+                      广东: 176
+                      广西: 81
+                      新疆: 11
+                      江苏: 93
+                      江西: 26
+                      河北: 50
+                      河南: 84
+                      浙江: 97
+                      海南: 10
+                      湖北: 43
+                      湖南: 43
+                      甘肃: 14
+                      福建: 54
+                      西藏: 1
+                      贵州: 16
+                      辽宁: 47
+                      重庆: 31
+                      陕西: 102
+                      青海: 2
+                      香港特别行政区: 4
+                      黑龙江: 25
+                  viewer_base:
+                    fan:
+                      age_four: 53
+                      age_one: 91
+                      age_three: 77
+                      age_two: 174
+                      female: 24
+                      male: 153
+                      plat_android: 87387
+                      plat_h5: 186
+                      plat_ios: 23453
+                      plat_other_app: 1631
+                      plat_out: 0
+                      plat_pc: 12072
+                    not_fan:
+                      age_four: 188
+                      age_one: 425
+                      age_three: 360
+                      age_two: 445
+                      female: 72
+                      male: 462
+                      plat_android: 467767
+                      plat_h5: 660
+                      plat_ios: 111259
+                      plat_other_app: 3408
+                      plat_out: 1
+                      plat_pc: 64760
+                message: "0"
+                ttl: 1
+  "/x/web/data/pandect":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 视频数据增量趋势
+      description: |-
+        来源文档: `docs/creativecenter/statistics&data.md`
+
+        认证方式：仅可Cookie（SESSDATA）
+      operationId: creativecenter_get_member_x_web_data_pandect
+      "x-bili-doc": "docs/creativecenter/statistics&data.md"
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "目标数据类型；必要性: 必要；类型代码见下表"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+                  data:
+                    type: array
+                    description: 趋势列表
+                    items:
+                      type: object
+                      properties:
+                        date_key:
+                          type: integer
+                          description: 对应时间；时间戳  前一天的8:00
+                        total_inc:
+                          type: integer
+                          description: 增加数量；意义为数据类型决定
+  "/x/web/data/playsource":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 播放来源占比情况（平台及方式）
+      description: |-
+        来源文档: `docs/creativecenter/statistics&data.md`
+
+        认证方式：仅可Cookie（SESSDATA）
+      operationId: creativecenter_get_member_x_web_data_playsource
+      "x-bili-doc": "docs/creativecenter/statistics&data.md"
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      page_source:
+                        type: object
+                        description: 播放方式情况
+                        properties:
+                          dynamic:
+                            type: integer
+                            description: 通过动态
+                          other:
+                            type: integer
+                            description: 其他方式
+                          related_video:
+                            type: integer
+                            description: 通过推荐列表
+                          search:
+                            type: integer
+                            description: 通过搜索
+                          space:
+                            type: integer
+                            description: 空间列表播放
+                          tenma:
+                            type: integer
+                            description: 天马（APP推荐信息流）来源
+                      play_proportion:
+                        type: object
+                        description: 播放平台情况
+                        properties:
+                          android:
+                            type: integer
+                            description: 安卓端
+                          h5:
+                            type: integer
+                            description: 移动端h5页面
+                          ios:
+                            type: integer
+                            description: ios端
+                          out:
+                            type: integer
+                            description: 站外
+                          pc:
+                            type: integer
+                            description: 电脑版网页
+              example:
+                code: 0
+                data:
+                  page_source:
+                    dynamic: 173
+                    other: 1440
+                    related_video: 1813
+                    search: 1980
+                    space: 501
+                    tenma: 4087
+                  play_proportion:
+                    android: 6060
+                    h5: 410
+                    ios: 1325
+                    out: 0
+                    pc: 2137
+                message: "0"
+                ttl: 1
+  "/x/web/data/survey":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 稿件操作来源占比情况
+      description: |-
+        来源文档: `docs/creativecenter/statistics&data.md`
+
+        认证方式：仅可Cookie（SESSDATA）
+      operationId: creativecenter_get_member_x_web_data_survey
+      "x-bili-doc": "docs/creativecenter/statistics&data.md"
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "目标数据类型；必要性: 必要；类型代码见下表"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      ｛YYYYMMDD｝:
+                        type: object
+                        description: 上一天的情况；字段名为日期
+                        properties:
+                          arc_inc:
+                            type: array
+                            description: 稿件情况
+                            items:
+                              type: object
+                              properties:
+                                aid:
+                                  type: integer
+                                  description: 稿件avid
+                                bvid:
+                                  type: string
+                                  description: 稿件bvid
+                                daytime:
+                                  type: integer
+                                  description: 统计时间；时间戳
+                                incr:
+                                  type: integer
+                                  description: 稿件增长情况数
+                                interactive:
+                                  type: integer
+                                  description: 0；作用尚不明确
+                                ptime:
+                                  type: integer
+                                  description: 稿件发布时间；时间戳
+                                title:
+                                  type: string
+                                  description: 稿件标题
+                          total_inc:
+                            type: integer
+                            description: 总计增长情况
+                          type_rank:
+                            type: object
+                            description: 分区排名情况
+                            properties:
+                              "{分区名}":
+                                type: integer
+                                description: 该排名数
+  "/x/web/index/stat":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: UP主视频状态数据
+      description: |-
+        来源文档: `docs/creativecenter/statistics&data.md`
+
+        认证方式：仅可Cookie（SESSDATA）
+      operationId: creativecenter_get_member_x_web_index_stat
+      "x-bili-doc": "docs/creativecenter/statistics&data.md"
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      inc_coin:
+                        type: integer
+                        description: 新增投币数
+                      inc_elec:
+                        type: integer
+                        description: 新增充电数
+                      inc_fav:
+                        type: integer
+                        description: 新增收藏数
+                      inc_like:
+                        type: integer
+                        description: 新增点赞数
+                      inc_share:
+                        type: integer
+                        description: 新增分享数
+                      incr_click:
+                        type: integer
+                        description: 新增播放数
+                      incr_dm:
+                        type: integer
+                        description: 新增弹幕数
+                      incr_fans:
+                        type: integer
+                        description: 新增粉丝数
+                      incr_reply:
+                        type: integer
+                        description: 新增评论数
+                      total_click:
+                        type: integer
+                        description: 总计播放数
+                      total_coin:
+                        type: integer
+                        description: 总计投币数
+                      total_dm:
+                        type: integer
+                        description: 总计弹幕数
+                      total_elec:
+                        type: integer
+                        description: 总计充电数
+                      total_fans:
+                        type: integer
+                        description: 总计粉丝数
+                      total_fav:
+                        type: integer
+                        description: 总计收藏数
+                      total_like:
+                        type: integer
+                        description: 总计点赞数
+                      total_reply:
+                        type: integer
+                        description: 总计评论数
+                      total_share:
+                        type: integer
+                        description: 总计分享数
+              example:
+                code: 0
+                data:
+                  inc_coin: 0
+                  inc_elec: 0
+                  inc_fav: 0
+                  inc_like: 0
+                  inc_share: 0
+                  incr_click: 0
+                  incr_dm: 0
+                  incr_fans: 1
+                  incr_reply: 0
+                  total_click: 9
+                  total_coin: 1
+                  total_dm: 0
+                  total_elec: 0
+                  total_fans: 29
+                  total_fav: 1
+                  total_like: 1
+                  total_reply: 0
+                  total_share: 0
+                message: "0"
+                ttl: 1
+  "/x2/creative/web/archives/sp":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 获取稿件列表
+      description: |-
+        来源文档: `docs/creativecenter/videos.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: creativecenter_get_member_x2_creative_web_archives_sp
+      "x-bili-doc": docs/creativecenter/videos.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要；默认为 1"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: true
+          description: "每页数量；必要性: 必要；默认为 10, 留空为 100"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      class:
+                        type: string
+                        nullable: true
+                        description: 作用尚不明确
+                      arc_audits:
+                        type: array
+                        description: 稿件列表
+                        items:
+                          type: object
+                          properties:
+                            Archive:
+                              type: object
+                              description: 稿件信息
+                              properties:
+                                aid:
+                                  type: integer
+                                  description: av 号
+                                bvid:
+                                  type: string
+                                  description: bv 号
+                                mid:
+                                  type: integer
+                                  description: "0"
+                                tid:
+                                  type: integer
+                                  description: "0"
+                                tp_info:
+                                  type: string
+                                  nullable: true
+                                title:
+                                  type: string
+                                  description: 稿件标题
+                                author:
+                                  type: string
+                                  description: 空
+                                cover:
+                                  type: string
+                                  description: 封面图；位于 bfs 需要自行拼接 URL
+                                reject_reason:
+                                  type: string
+                                  description: 空
+                                reject_reason_url:
+                                  type: string
+                                  description: 空
+                                tag:
+                                  type: string
+                                  description: 空
+                                duration:
+                                  type: integer
+                                  description: "0"
+                                copyright:
+                                  type: integer
+                                  description: "0"
+                                no_reprint:
+                                  type: integer
+                                  description: "0"
+                                ugcpay:
+                                  type: integer
+                                  description: "0"
+                                order_id:
+                                  type: integer
+                                  description: "0"
+                                order_name:
+                                  type: string
+                                  description: 空
+                                adorder_id:
+                                  type: integer
+                                  description: "0"
+                                adorder_name:
+                                  type: string
+                                  description: 空
+                                adorder_no:
+                                  type: string
+                                  description: 空
+                                online_time:
+                                  type: integer
+                                  description: "0"
+                                new_adorder_info:
+                                  type: string
+                                  nullable: true
+                                desc:
+                                  type: string
+                                  description: 稿件简介
+                                mission_id:
+                                  type: integer
+                                  description: "0"
+                                mission_name:
+                                  type: string
+                                  description: 空
+                                attribute:
+                                  type: integer
+                                  description: "0"
+                                state:
+                                  type: integer
+                                  description: "0"
+                                state_desc:
+                                  type: string
+                                  description: 空
+                                state_panel:
+                                  type: integer
+                                  description: "0"
+                                source:
+                                  type: string
+                                  description: 空
+                                desc_format_id:
+                                  type: integer
+                                  description: "0"
+                                attrs:
+                                  type: string
+                                  nullable: true
+                                porder:
+                                  type: string
+                                  nullable: true
+                                dynamic:
+                                  type: string
+                                  description: 空
+                                poi_object:
+                                  type: string
+                                  nullable: true
+                                dtime:
+                                  type: integer
+                                  description: "0"
+                                ptime:
+                                  type: integer
+                                  description: "0"
+                                ctime:
+                                  type: integer
+                                  description: "0"
+                                ugcpay_info:
+                                  type: string
+                                  nullable: true
+                                staffs:
+                                  type: string
+                                  nullable: true
+                                vote:
+                                  type: string
+                                  nullable: true
+                                activity:
+                                  type: string
+                                  nullable: true
+                                interactive:
+                                  type: integer
+                                  description: "0"
+                                hl:
+                                  type: string
+                                  nullable: true
+                                no_background:
+                                  type: integer
+                                  description: "0"
+                                dynamic_video:
+                                  type: integer
+                                  description: "0"
+                                no_public:
+                                  type: integer
+                                  description: "0"
+                                is_360:
+                                  type: integer
+                                  description: "0"
+                                is_dolby:
+                                  type: integer
+                                  description: "0"
+                                lossless_music:
+                                  type: integer
+                                  description: "0"
+                                bs_editor:
+                                  type: integer
+                                  description: "0"
+                                up_from:
+                                  type: integer
+                                  description: "0"
+                                desc_v2:
+                                  type: string
+                                  nullable: true
+                                dynamic_v2:
+                                  type: string
+                                  nullable: true
+                                topic_id:
+                                  type: integer
+                                  description: "0"
+                                topic_name:
+                                  type: string
+                                  description: 空
+                                topic_stat:
+                                  type: integer
+                                  description: "0"
+                                premiere:
+                                  type: integer
+                                  description: "0"
+                                is_ugcpay_v2:
+                                  type: integer
+                                  description: "0"
+                                recreate:
+                                  type: string
+                                  nullable: true
+                                charging_pay:
+                                  type: integer
+                                  description: "0"
+                                neutral_mark:
+                                  type: string
+                                  description: 空
+                                preview:
+                                  type: string
+                                  nullable: true
+                                upower_level:
+                                  type: string
+                                  nullable: true
+                                cover43:
+                                  type: string
+                                  description: 空
+                                had_passed:
+                                  type: boolean
+                                  description: "false"
+                                is_staff:
+                                  type: integer
+                                  description: "0"
+                                is_pugv:
+                                  type: integer
+                                  description: "0"
+                                upower_mode:
+                                  type: integer
+                                  description: "0"
+                                upower_unit_price:
+                                  type: integer
+                                  description: "0"
+                                political_editable:
+                                  type: integer
+                                political_media:
+                                  type: integer
+                            Videos:
+                              type: string
+                              nullable: true
+                            stat:
+                              type: object
+                              description: 稿件统计信息
+                              properties:
+                                aid:
+                                  type: integer
+                                  description: av 号
+                                view:
+                                  type: integer
+                                  description: 播放量
+                                danmaku:
+                                  type: integer
+                                  description: 弹幕数
+                                reply:
+                                  type: integer
+                                  description: 评论数
+                                favorite:
+                                  type: integer
+                                  description: 收藏数
+                                coin:
+                                  type: integer
+                                  description: 硬币数
+                                share:
+                                  type: integer
+                                  description: 分享数
+                                now_rank:
+                                  type: integer
+                                  description: 0；当前排名
+                                his_rank:
+                                  type: integer
+                                  description: 0；历史最高排名
+                                like:
+                                  type: integer
+                                  description: 点赞数
+                                dislike:
+                                  type: integer
+                                  description: 点踩数；恒为 0
+                                vt:
+                                  type: integer
+                                  description: "0"
+                                vv:
+                                  type: integer
+                                  description: 播放量
+                            state_panel:
+                              type: integer
+                              description: "0"
+                            parent_tname:
+                              type: string
+                              description: 空
+                            typename:
+                              type: string
+                              description: 空
+                            open_appeal:
+                              type: integer
+                              description: "0"
+                            activity:
+                              type: string
+                              nullable: true
+                            season_add_state:
+                              type: integer
+                              description: "是否可加入合集；0: 可以; 1: 不可以"
+                      page:
+                        type: object
+                        description: 分页信息
+                        properties:
+                          count:
+                            type: integer
+                          pn:
+                            type: integer
+                          ps:
+                            type: integer
+                      play_type:
+                        type: integer
+                        description: "1"
+              example:
+                code: 0
+                data:
+                  arc_audits:
+                    - Archive:
+                        activity: null
+                        adorder_id: 0
+                        adorder_name: ""
+                        adorder_no: ""
+                        aid: 1906473802
+                        attribute: 0
+                        attrs: null
+                        author: ""
+                        bs_editor: 0
+                        bvid: BV1MU411S7iJ
+                        charging_pay: 0
+                        copyright: 0
+                        cover: /bfs/archive/b76c0b574862f5a8e8eb133f5f33fcbcd602401a.jpg
+                        cover43: ""
+                        ctime: 0
+                        desc: ""
+                        desc_format_id: 0
+                        desc_v2: null
+                        dtime: 0
+                        duration: 0
+                        dynamic: ""
+                        dynamic_v2: null
+                        dynamic_video: 0
+                        had_passed: false
+                        hl: null
+                        interactive: 0
+                        is_360: 0
+                        is_dolby: 0
+                        is_pugv: 0
+                        is_staff: 0
+                        is_ugcpay_v2: 0
+                        lossless_music: 0
+                        mid: 0
+                        mission_id: 0
+                        mission_name: ""
+                        neutral_mark: ""
+                        new_adorder_info: null
+                        no_background: 0
+                        no_public: 0
+                        no_reprint: 0
+                        online_time: 0
+                        order_id: 0
+                        order_name: ""
+                        poi_object: null
+                        political_editable: 0
+                        political_media: 0
+                        porder: null
+                        premiere: 0
+                        preview: null
+                        ptime: 0
+                        recreate: null
+                        reject_reason: ""
+                        reject_reason_url: ""
+                        source: ""
+                        staffs: null
+                        state: 0
+                        state_desc: ""
+                        state_panel: 0
+                        tag: ""
+                        tid: 0
+                        title: "Linux小寄巧: 原地卸载内核然后尝试救活!"
+                        topic_id: 0
+                        topic_name: ""
+                        topic_stat: 0
+                        tp_info: null
+                        ugcpay: 0
+                        ugcpay_info: null
+                        up_from: 0
+                        upower_level: null
+                        upower_mode: 0
+                        upower_unit_price: 0
+                        vote: null
+                      Videos: null
+                      activity: null
+                      open_appeal: 0
+                      parent_tname: ""
+                      season_add_state: 0
+                      stat:
+                        aid: 1906473802
+                        coin: 12
+                        danmaku: 8
+                        dislike: 0
+                        favorite: 53
+                        his_rank: 0
+                        like: 99
+                        now_rank: 0
+                        reply: 56
+                        share: 8
+                        view: 4036
+                        vt: 0
+                        vv: 4036
+                      state_panel: 0
+                      typename: ""
+                    - Archive:
+                        activity: null
+                        adorder_id: 0
+                        adorder_name: ""
+                        adorder_no: ""
+                        aid: 1956170305
+                        attribute: 0
+                        attrs: null
+                        author: ""
+                        bs_editor: 0
+                        bvid: BV1Ay411i7Ph
+                        charging_pay: 0
+                        copyright: 0
+                        cover: /bfs/archive/0bff6624fdfcbf3326fba1837fef093d455c846a.jpg
+                        cover43: ""
+                        ctime: 0
+                        desc: ""
+                        desc_format_id: 0
+                        desc_v2: null
+                        dtime: 0
+                        duration: 0
+                        dynamic: ""
+                        dynamic_v2: null
+                        dynamic_video: 0
+                        had_passed: false
+                        hl: null
+                        interactive: 0
+                        is_360: 0
+                        is_dolby: 0
+                        is_pugv: 0
+                        is_staff: 0
+                        is_ugcpay_v2: 0
+                        lossless_music: 0
+                        mid: 0
+                        mission_id: 0
+                        mission_name: ""
+                        neutral_mark: ""
+                        new_adorder_info: null
+                        no_background: 0
+                        no_public: 0
+                        no_reprint: 0
+                        online_time: 0
+                        order_id: 0
+                        order_name: ""
+                        poi_object: null
+                        political_editable: 0
+                        political_media: 0
+                        porder: null
+                        premiere: 0
+                        preview: null
+                        ptime: 0
+                        recreate: null
+                        reject_reason: ""
+                        reject_reason_url: ""
+                        source: ""
+                        staffs: null
+                        state: 0
+                        state_desc: ""
+                        state_panel: 0
+                        tag: ""
+                        tid: 0
+                        title: 十多年前的电脑运行Debian12的启动过程
+                        topic_id: 0
+                        topic_name: ""
+                        topic_stat: 0
+                        tp_info: null
+                        ugcpay: 0
+                        ugcpay_info: null
+                        up_from: 0
+                        upower_level: null
+                        upower_mode: 0
+                        upower_unit_price: 0
+                        vote: null
+                      Videos: null
+                      activity: null
+                      open_appeal: 0
+                      parent_tname: ""
+                      season_add_state: 0
+                      stat:
+                        aid: 1956170305
+                        coin: 14
+                        danmaku: 13
+                        dislike: 0
+                        favorite: 11
+                        his_rank: 0
+                        like: 42
+                        now_rank: 0
+                        reply: 37
+                        share: 4
+                        view: 2747
+                        vt: 0
+                        vv: 2747
+                      state_panel: 0
+                      typename: ""
+                    - Archive:
+                        activity: null
+                        adorder_id: 0
+                        adorder_name: ""
+                        adorder_no: ""
+                        aid: 910326709
+                        attribute: 0
+                        attrs: null
+                        author: ""
+                        bs_editor: 0
+                        bvid: BV1GM4y1a7Vn
+                        charging_pay: 0
+                        copyright: 0
+                        cover: /bfs/archive/09b7f2542f3e66973ec7de1a3c806cdd45b95426.jpg
+                        cover43: ""
+                        ctime: 0
+                        desc: |-
+                          原内容来源：Minecraft Wiki
+                          使用的工具：Google Translate
+                          视频仅供娱乐，请勿当真
+                        desc_format_id: 0
+                        desc_v2: null
+                        dtime: 0
+                        duration: 0
+                        dynamic: ""
+                        dynamic_v2: null
+                        dynamic_video: 0
+                        had_passed: false
+                        hl: null
+                        interactive: 0
+                        is_360: 0
+                        is_dolby: 0
+                        is_pugv: 0
+                        is_staff: 0
+                        is_ugcpay_v2: 0
+                        lossless_music: 0
+                        mid: 0
+                        mission_id: 0
+                        mission_name: ""
+                        neutral_mark: ""
+                        new_adorder_info: null
+                        no_background: 0
+                        no_public: 0
+                        no_reprint: 0
+                        online_time: 0
+                        order_id: 0
+                        order_name: ""
+                        poi_object: null
+                        political_editable: 0
+                        political_media: 0
+                        porder: null
+                        premiere: 0
+                        preview: null
+                        ptime: 0
+                        recreate: null
+                        reject_reason: ""
+                        reject_reason_url: ""
+                        source: ""
+                        staffs: null
+                        state: 0
+                        state_desc: ""
+                        state_panel: 0
+                        tag: ""
+                        tid: 0
+                        title: Minecraft终末之诗，但是谷歌翻译20遍
+                        topic_id: 0
+                        topic_name: ""
+                        topic_stat: 0
+                        tp_info: null
+                        ugcpay: 0
+                        ugcpay_info: null
+                        up_from: 0
+                        upower_level: null
+                        upower_mode: 0
+                        upower_unit_price: 0
+                        vote: null
+                      Videos: null
+                      activity: null
+                      open_appeal: 0
+                      parent_tname: ""
+                      season_add_state: 0
+                      stat:
+                        aid: 910326709
+                        coin: 13
+                        danmaku: 6
+                        dislike: 0
+                        favorite: 15
+                        his_rank: 0
+                        like: 29
+                        now_rank: 0
+                        reply: 4
+                        share: 4
+                        view: 533
+                        vt: 0
+                        vv: 533
+                      state_panel: 0
+                      typename: ""
+                  class: null
+                  page:
+                    count: 32
+                    pn: 1
+                    ps: 3
+                  play_type: 1
+                message: "0"
+                ttl: 1
+  "/x2/creative/web/season/aid":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: aid反查合集id
+      description: |-
+        来源文档: `docs/creativecenter/season.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_get_member_x2_creative_web_season_aid
+      "x-bili-doc": docs/creativecenter/season.md
+      "x-bili-status": stale_or_param
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: "视频 aid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 其他: 失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      season:
+                        type: object
+                        description: 合集信息
+                        properties:
+                          id:
+                            type: integer
+                            description: 合集 ID
+                          title:
+                            type: string
+                            description: 合集标题
+                          cover:
+                            type: string
+                            description: 合集封面 URL
+                          desc:
+                            type: string
+                            description: 合集描述
+                          isEnd:
+                            type: integer
+                            description: "是否已完结；0: 未完结; 1: 已完结"
+                          mid:
+                            type: integer
+                            description: 合集作者 ID
+                          isAct:
+                            type: integer
+                            description: "是否为活动合集；0: 否; 1: 是"
+                          is_pay:
+                            type: integer
+                            description: "是否付费；0: 否; 1: 是"
+                          state:
+                            type: integer
+                            description: "合集状态；0: 正常显示; -6: 正在审核"
+                          partState:
+                            type: integer
+                            description: "合集分段状态；0: 正常"
+                          signState:
+                            type: integer
+                            description: "合集签名状态；0: 正常"
+                          rejectReason:
+                            type: string
+                            description: 合集拒绝原因
+                          ctime:
+                            type: integer
+                            description: 创建时间；UNIX 时间戳
+                          mtime:
+                            type: integer
+                            description: 修改时间；UNIX 时间戳
+                          no_section:
+                            type: integer
+                            description: "是否设小节；1: 不设小节"
+                          forbid:
+                            type: integer
+                            description: "合集是否禁止；0: 否; 1: 是"
+                          protocol_id:
+                            type: string
+                            description: 协议 ID
+                          ep_num:
+                            type: integer
+                            description: 视频数量
+                          season_price:
+                            type: integer
+                            description: "合集价格；0: 免费"
+                          is_opened:
+                            type: integer
+                            description: "是否公开；1: 公开; 0: 不公开"
+                          has_charging_pay:
+                            type: integer
+                            description: "是否充电付费；0: 否; 1: 是"
+                          has_pugv_pay:
+                            type: integer
+                            description: "是否 PUGV 付费；0: 否; 1: 是"
+                      cover:
+                        type: string
+                      ctime:
+                        type: integer
+                      desc:
+                        type: string
+                      ep_num:
+                        type: integer
+                      forbid:
+                        type: integer
+                      has_charging_pay:
+                        type: integer
+                      has_pugv_pay:
+                        type: integer
+                      id:
+                        type: integer
+                      isAct:
+                        type: integer
+                      isEnd:
+                        type: integer
+                      is_opened:
+                        type: integer
+                      is_pay:
+                        type: integer
+                      mid:
+                        type: integer
+                      mtime:
+                        type: integer
+                      no_section:
+                        type: integer
+                      partState:
+                        type: integer
+                      protocol_id:
+                        type: string
+                      rejectReason:
+                        type: string
+                      season_price:
+                        type: integer
+                      signState:
+                        type: integer
+                      state:
+                        type: integer
+                      title:
+                        type: string
+              example:
+                code: 0
+                data:
+                  cover: ""
+                  ctime: 1667232000
+                  desc: ""
+                  ep_num: 0
+                  forbid: 0
+                  has_charging_pay: 0
+                  has_pugv_pay: 0
+                  id: 12
+                  isAct: 0
+                  isEnd: 0
+                  is_opened: 1
+                  is_pay: 0
+                  mid: 123
+                  mtime: 1667232000
+                  no_section: 1
+                  partState: 0
+                  protocol_id: ""
+                  rejectReason: ""
+                  season_price: 0
+                  signState: 0
+                  state: 0
+                  title: 合集标题
+                message: "0"
+                ttl: 1
+  "/x2/creative/web/season/del":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 删除合集
+      description: |-
+        来源文档: `docs/creativecenter/season.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: creativecenter_post_member_x2_creative_web_season_del
+      "x-bili-doc": docs/creativecenter/season.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                  description: "合集 ID；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token (即 Cookie 中 bili_jct)；必要性: 必要"
+              required:
+                - id
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x2/creative/web/season/edit":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 编辑合集信息
+      description: |-
+        来源文档: `docs/creativecenter/season.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: creativecenter_post_member_x2_creative_web_season_edit
+      "x-bili-doc": docs/creativecenter/season.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: csrf
+          in: query
+          required: true
+          description: "CSRF Token (即 Cookies 中 bili_jct)；必要性: 必要"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                season:
+                  type: object
+                  description: "合集信息；必要性: 必要"
+                sorts:
+                  type: array
+                  description: "排序列表；必要性: 必要"
+                  items:
+                    type: object
+                id:
+                  type: integer
+                  description: "合集 ID；必要性: 必要"
+                title:
+                  type: string
+                  description: "合集标题；必要性: 必要"
+                cover:
+                  type: string
+                  description: "封面图；必要性: 必要；从 [上传封面](upload.md#上传封面) 处获取"
+                desc:
+                  type: string
+                  description: "合集简介；必要性: 不必要"
+                season_price:
+                  type: integer
+                  description: "0；必要性: 不必要；作用尚不明确"
+                isEnd:
+                  type: integer
+                  description: "是否完结；必要性: 不必要；0：未完结; 1：完结"
+                sort:
+                  type: integer
+                  description: "排序位置；必要性: 必要"
+              required:
+                - season
+                - sorts
+                - id
+                - title
+                - cover
+                - desc
+                - season_price
+                - isEnd
+                - sort
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x2/creative/web/season/section":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 获取合集小节中的视频
+      description: |-
+        来源文档: `docs/creativecenter/season.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: creativecenter_get_member_x2_creative_web_season_section
+      "x-bili-doc": docs/creativecenter/season.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: "合集 ID；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      episodes:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            aid:
+                              type: integer
+                            aid_owner:
+                              type: boolean
+                            archiveState:
+                              type: integer
+                            archiveTitle:
+                              type: string
+                            bvid:
+                              type: string
+                            charging_pay:
+                              type: integer
+                            cid:
+                              type: integer
+                            cover:
+                              type: string
+                            id:
+                              type: integer
+                            is_free:
+                              type: integer
+                            member_first:
+                              type: integer
+                            order:
+                              type: integer
+                            pugv_pay:
+                              type: integer
+                            rejectReason:
+                              type: string
+                            seasonId:
+                              type: integer
+                            sectionId:
+                              type: integer
+                            state:
+                              type: integer
+                            title:
+                              type: string
+                            videoTitle:
+                              type: string
+                      section:
+                        type: object
+                        properties:
+                          Episodes:
+                            type: string
+                            nullable: true
+                          cover:
+                            type: string
+                          ctime:
+                            type: integer
+                          epCount:
+                            type: integer
+                          has_charging_pay:
+                            type: integer
+                          has_pugv_pay:
+                            type: integer
+                          id:
+                            type: integer
+                          mtime:
+                            type: integer
+                          order:
+                            type: integer
+                          partState:
+                            type: integer
+                          rejectReason:
+                            type: string
+                          seasonId:
+                            type: integer
+                          show:
+                            type: integer
+                          state:
+                            type: integer
+                          title:
+                            type: string
+                          type:
+                            type: integer
+                  message:
+                    type: string
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  episodes:
+                    - aid: 113997323963614
+                      aid_owner: true
+                      archiveState: 0
+                      archiveTitle: 「开箱评测」三星Note8 EMR2笔对比公版Wacom笔 套娃笔首选 10寸 RK PX30 Wacom 电子书 天喻墨学 M2 M3
+                      bvid: BV14BNfeSE5c
+                      charging_pay: 0
+                      cid: 28376042631
+                      cover: ""
+                      id: 109100674
+                      is_free: 0
+                      member_first: 0
+                      order: 1
+                      pugv_pay: 0
+                      rejectReason: ""
+                      seasonId: 152812
+                      sectionId: 176088
+                      state: 0
+                      title: 「开箱评测」三星Note8 EMR2笔对比公版Wacom笔 套娃笔首选 10寸 RK PX30 Wacom 电子书 天喻墨学 M2 M3
+                      videoTitle: 「开箱评测」三星Note8 EMR2笔对比公版Wacom笔 套娃笔首选 10寸 RK PX30 Wacom 电子书 天喻墨学 M2 M3
+                    - aid: 113982291576104
+                      aid_owner: true
+                      archiveState: 0
+                      archiveTitle: 「开箱评测」拆解 椭圆形的第三方AirTag GRTSZ S2 Tag
+                      bvid: BV1YyNvetEbX
+                      charging_pay: 0
+                      cid: 28325121446
+                      cover: ""
+                      id: 108733886
+                      is_free: 0
+                      member_first: 0
+                      order: 2
+                      pugv_pay: 0
+                      rejectReason: ""
+                      seasonId: 152812
+                      sectionId: 176088
+                      state: 0
+                      title: 「开箱评测」拆解 椭圆形的第三方AirTag GRTSZ S2 Tag
+                      videoTitle: 「开箱评测」拆解 椭圆形的第三方AirTag GRTSZ S2 Tag
+                    - aid: 113892936122993
+                      aid_owner: true
+                      archiveState: 0
+                      archiveTitle: 「开箱评测」这帕姆怎么射不出来呢！ 星穹铁道 KFC联动 财神帕姆 太可爱了
+                      bvid: BV1ZFFKeTEkr
+                      charging_pay: 0
+                      cid: 28087484764
+                      cover: ""
+                      id: 106045797
+                      is_free: 0
+                      member_first: 0
+                      order: 3
+                      pugv_pay: 0
+                      rejectReason: ""
+                      seasonId: 152812
+                      sectionId: 176088
+                      state: 0
+                      title: 「开箱评测」这帕姆怎么射不出来呢！ 星穹铁道 KFC联动 财神帕姆 太可爱了
+                      videoTitle: 「开箱评测」这帕姆怎么射不出来呢！ 星穹铁道 KFC联动 财神帕姆 太可爱了
+                  section:
+                    Episodes: null
+                    cover: http://i1.hdslb.com/bfs/archive/4439a182b142d92a169609e6e14e7217b3e14e0d.jpg
+                    ctime: 1643250822
+                    epCount: 112
+                    has_charging_pay: 0
+                    has_pugv_pay: 0
+                    id: 176088
+                    mtime: 1739466002
+                    order: 1
+                    partState: 0
+                    rejectReason: ""
+                    seasonId: 152812
+                    show: 1
+                    state: 0
+                    title: 正片
+                    type: 1
+                message: "0"
+                ttl: 1
+  "/x2/creative/web/season/section/edit":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 编辑合集小节
+      description: |-
+        来源文档: `docs/creativecenter/season.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: creativecenter_post_member_x2_creative_web_season_section_edit
+      "x-bili-doc": docs/creativecenter/season.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: csrf
+          in: query
+          required: true
+          description: "CSRF Token (即 Cookies 中 bili_jct)；必要性: 必要"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                section:
+                  type: object
+                  description: "小节信息；必要性: 必要"
+                sorts:
+                  type: array
+                  description: "排序列表；必要性: 必要"
+                  items:
+                    type: object
+                id:
+                  type: integer
+                  description: "小节 ID；必要性: 必要"
+                seasonId:
+                  type: integer
+                  description: "合集 ID；必要性: 必要"
+                title:
+                  type: string
+                  description: "小节标题；必要性: 必要"
+                type:
+                  type: integer
+                  description: "1；必要性: 必要"
+                order:
+                  type: integer
+                  description: "排序位置；必要性: 必要"
+              required:
+                - section
+                - sorts
+                - id
+                - seasonId
+                - title
+                - type
+                - order
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x2/creative/web/season/section/episodes/add":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 添加视频到合集
+      description: |-
+        来源文档: `docs/creativecenter/season.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: creativecenter_post_member_x2_creative_web_season_section_episodes_add
+      "x-bili-doc": docs/creativecenter/season.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: csrf
+          in: query
+          required: true
+          description: "CSRF Token (即 Cookies 中 bili_jct )；必要性: 必要"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                episode:
+                  type: array
+                  description: "视频列表；必要性: 必要"
+                  items:
+                    type: object
+                section_id:
+                  type: integer
+                  description: "合集小节 ID；必要性: 必要"
+                aid:
+                  type: integer
+                  description: "视频 aid；必要性: 必要"
+                cid:
+                  type: integer
+                  description: "稿件 cid；必要性: 必要"
+                title:
+                  type: string
+                  description: "合集内单集标题；必要性: 必要"
+                charging_pay:
+                  type: integer
+                  description: "0；必要性: 不必要；作用尚不明确"
+              required:
+                - episode
+                - section_id
+                - aid
+                - cid
+                - title
+                - charging_pay
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x2/creative/web/season/switch":
+    servers:
+      - url: https://member.bilibili.com
+    post:
+      tags:
+        - creativecenter
+      summary: 编辑投稿视频合集
+      description: |-
+        来源文档: `docs/creativecenter/season.md`
+
+        认证方式：Cookie(SESSDATA)
+      operationId: creativecenter_post_member_x2_creative_web_season_switch
+      "x-bili-doc": docs/creativecenter/season.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      parameters:
+        - name: t
+          in: query
+          required: false
+          description: "当前时间；必要性: 非必要；UNIX 毫秒时间戳"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: true
+          description: "CSRF Token (位于 Cookie 中 bili_jct)；必要性: 必要"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aid:
+                  type: integer
+                  description: "视频 ID；必要性: 必要"
+                season_id:
+                  type: integer
+                  description: "null；必要性: 合集 ID；必要"
+                section_id:
+                  type: integer
+                  description: "null；必要性: 小节 ID；必要"
+                title:
+                  type: string
+                  description: "视频标题；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token (位于 Cookie 中 bili_jct)；必要性: 非必要"
+              required:
+                - aid
+                - title
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  season_id:
+                    type: integer
+                    description: "null"
+                  section_id:
+                    type: integer
+                    description: "null"
+                  title:
+                    type: string
+                    description: 标题
+                  aid:
+                    type: integer
+                    description: aid
+                  csrf:
+                    type: integer
+                    description: CSRF Token (位于 Cookie 中 bili_jct)
+              example:
+                aid: 123
+                csrf: eqweeqw
+                season_id: null
+                section_id: null
+                title: 标题
+  "/x2/creative/web/seasons":
+    servers:
+      - url: https://member.bilibili.com
+    get:
+      tags:
+        - creativecenter
+      summary: 获取合集列表
+      description: |-
+        来源文档: `docs/creativecenter/season.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: creativecenter_get_member_x2_creative_web_seasons
+      "x-bili-doc": docs/creativecenter/season.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要；默认为 1"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: true
+          description: "每页数量；必要性: 必要；默认为 30"
+          schema:
+            type: integer
+        - name: order
+          in: query
+          required: true
+          description: "排序方式；必要性: 不必要；创建时间: ctime; 修改时间: mtime"
+          schema:
+            type: string
+        - name: sort
+          in: query
+          required: true
+          description: "排序方式；必要性: 不必要；创建时间: asc; 修改时间: desc"
+          schema:
+            type: string
+        - name: draft
+          in: query
+          required: true
+          description: "1；必要性: 不必要；作用尚不明确"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      play_type:
+                        type: integer
+                      seasons:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            checkin:
+                              type: object
+                              properties:
+                                season_status:
+                                  type: integer
+                                status:
+                                  type: integer
+                                status_reason:
+                                  type: string
+                            course:
+                              type: string
+                              nullable: true
+                            part_episodes:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  aid:
+                                    type: string
+                                    nullable: true
+                                  aid_owner:
+                                    type: string
+                                    nullable: true
+                                  archiveState:
+                                    type: string
+                                    nullable: true
+                                  archiveTitle:
+                                    type: string
+                                    nullable: true
+                                  bvid:
+                                    type: string
+                                    nullable: true
+                                  charging_pay:
+                                    type: string
+                                    nullable: true
+                                  cid:
+                                    type: string
+                                    nullable: true
+                                  cover:
+                                    type: string
+                                    nullable: true
+                                  id:
+                                    type: string
+                                    nullable: true
+                                  is_free:
+                                    type: string
+                                    nullable: true
+                                  order:
+                                    type: string
+                                    nullable: true
+                                  rejectReason:
+                                    type: string
+                                    nullable: true
+                                  seasonId:
+                                    type: string
+                                    nullable: true
+                                  sectionId:
+                                    type: string
+                                    nullable: true
+                                  state:
+                                    type: string
+                                    nullable: true
+                                  title:
+                                    type: string
+                                    nullable: true
+                                  videoTitle:
+                                    type: string
+                                    nullable: true
+                            season:
+                              type: object
+                              properties:
+                                cover:
+                                  type: string
+                                ctime:
+                                  type: integer
+                                desc:
+                                  type: string
+                                ep_num:
+                                  type: integer
+                                forbid:
+                                  type: integer
+                                has_charging_pay:
+                                  type: integer
+                                id:
+                                  type: integer
+                                isAct:
+                                  type: integer
+                                isEnd:
+                                  type: integer
+                                is_opened:
+                                  type: integer
+                                is_pay:
+                                  type: integer
+                                mid:
+                                  type: integer
+                                mtime:
+                                  type: integer
+                                no_section:
+                                  type: integer
+                                partState:
+                                  type: integer
+                                protocol_id:
+                                  type: string
+                                rejectReason:
+                                  type: string
+                                season_price:
+                                  type: integer
+                                signState:
+                                  type: integer
+                                state:
+                                  type: integer
+                                title:
+                                  type: string
+                            seasonStat:
+                              type: object
+                              properties:
+                                coin:
+                                  type: integer
+                                danmaku:
+                                  type: integer
+                                fav:
+                                  type: integer
+                                hisRank:
+                                  type: integer
+                                like:
+                                  type: integer
+                                nowRank:
+                                  type: integer
+                                reply:
+                                  type: integer
+                                share:
+                                  type: integer
+                                subscription:
+                                  type: integer
+                                view:
+                                  type: integer
+                                vt:
+                                  type: integer
+                            sections:
+                              type: object
+                              properties:
+                                sections:
+                                  type: array
+                                  items:
+                                    type: string
+                                    nullable: true
+                      tip:
+                        type: object
+                        properties:
+                          title:
+                            type: string
+                          url:
+                            type: string
+                      total:
+                        type: integer
+                  message:
+                    type: string
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  play_type: 1
+                  seasons:
+                    - checkin:
+                        season_status: 1
+                        status: 0
+                        status_reason: ""
+                      course: null
+                      part_episodes:
+                        - aid: 1906473802
+                          aid_owner: false
+                          archiveState: 0
+                          archiveTitle: ""
+                          bvid: BV1MU411S7iJ
+                          charging_pay: 0
+                          cid: 1625992822
+                          cover: http://i2.hdslb.com/bfs/archive/b76c0b574862f5a8e8eb133f5f33fcbcd602401a.jpg
+                          id: 77260687
+                          is_free: 0
+                          order: 1
+                          rejectReason: ""
+                          seasonId: 3541247
+                          sectionId: 3954033
+                          state: 0
+                          title: "Linux小寄巧: 原地卸载内核然后尝试救活!"
+                          videoTitle: ""
+                        - aid: 1956170305
+                          aid_owner: false
+                          archiveState: 0
+                          archiveTitle: ""
+                          bvid: BV1Ay411i7Ph
+                          charging_pay: 0
+                          cid: 1607067247
+                          cover: http://i0.hdslb.com/bfs/archive/0bff6624fdfcbf3326fba1837fef093d455c846a.jpg
+                          id: 77260688
+                          is_free: 0
+                          order: 2
+                          rejectReason: ""
+                          seasonId: 3541247
+                          sectionId: 3954033
+                          state: 0
+                          title: 十多年前的电脑运行Debian12的启动过程
+                          videoTitle: ""
+                      season:
+                        cover: https://archive.biliimg.com/bfs/archive/ec51de61b53159c5e2430cf963f5f97e692baeaf.jpg
+                        ctime: 1722573640
+                        desc: 这里是泽生折腾 Debian GNU/Linux 的珍贵影像记录喵~
+                        ep_num: 0
+                        forbid: 0
+                        has_charging_pay: 0
+                        id: 3541247
+                        isAct: 0
+                        isEnd: 0
+                        is_opened: 1
+                        is_pay: 0
+                        mid: 645769214
+                        mtime: 1722577206
+                        no_section: 1
+                        partState: 0
+                        protocol_id: ""
+                        rejectReason: ""
+                        season_price: 0
+                        signState: 0
+                        state: 0
+                        title: 🍥Debian
+                      seasonStat:
+                        coin: 26
+                        danmaku: 21
+                        fav: 64
+                        hisRank: 0
+                        like: 141
+                        nowRank: 0
+                        reply: 93
+                        share: 12
+                        subscription: 0
+                        view: 6793
+                        vt: 0
+                      sections:
+                        sections:
+                          - Episodes: null
+                            cover: http://i2.hdslb.com/bfs/archive/b76c0b574862f5a8e8eb133f5f33fcbcd602401a.jpg
+                            ctime: 1722573640
+                            epCount: 2
+                            has_charging_pay: 0
+                            id: 3954033
+                            mtime: 1722577206
+                            order: 1
+                            partState: 0
+                            rejectReason: ""
+                            seasonId: 3541247
+                            state: 0
+                            title: 正片
+                            type: 1
+                    - checkin:
+                        season_status: 0
+                        status: 0
+                        status_reason: ""
+                      course: null
+                      part_episodes: null
+                      season:
+                        cover: https://archive.biliimg.com/bfs/archive/77906db03b1eefac02613de184afad03f7bc58d7.jpg
+                        ctime: 1722574656
+                        desc: ""
+                        ep_num: 0
+                        forbid: 0
+                        has_charging_pay: 0
+                        id: 3541327
+                        isAct: 0
+                        isEnd: 0
+                        is_opened: 1
+                        is_pay: 0
+                        mid: 645769214
+                        mtime: 1722574658
+                        no_section: 1
+                        partState: 0
+                        protocol_id: ""
+                        rejectReason: ""
+                        season_price: 0
+                        signState: 0
+                        state: 0
+                        title: BACollect
+                      seasonStat:
+                        coin: 0
+                        danmaku: 0
+                        fav: 0
+                        hisRank: 0
+                        like: 0
+                        nowRank: 0
+                        reply: 0
+                        share: 0
+                        subscription: 0
+                        view: 0
+                        vt: 0
+                      sections:
+                        sections:
+                          - Episodes: null
+                            cover: http://static.hdslb.com/images/transparent.gif
+                            ctime: 1722574656
+                            epCount: 0
+                            has_charging_pay: 0
+                            id: 3954127
+                            mtime: 1722574656
+                            order: 1
+                            partState: 0
+                            rejectReason: ""
+                            seasonId: 3541327
+                            state: 0
+                            title: 正片
+                            type: 1
+                  tip:
+                    title: ""
+                    url: ""
+                  total: 2
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

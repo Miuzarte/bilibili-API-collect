@@ -1,0 +1,1712 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - search"
+  version: 1.0.0
+  description: 搜索请求、热搜、默认搜索与搜索建议接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: search
+    description: 搜索请求、热搜、默认搜索与搜索建议接口
+paths:
+  "/":
+    servers:
+      - url: https://bilibili.com
+    get:
+      tags:
+        - search
+      summary: 搜索
+      description: |-
+        来源文档: `docs/search/search_request.md`
+
+        接口备注: 以获取cookies**
+      operationId: search_get_bilibili_root
+      "x-bili-doc": docs/search/search_request.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值，0 表示成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 响应数据
+  "/main/hotword":
+    servers:
+      - url: https://s.search.bilibili.com
+    get:
+      tags:
+        - search
+      summary: 获取热搜列表（web端）
+      description: "来源文档: `docs/search/hot.md`"
+      operationId: search_get_s_main_hotword
+      "x-bili-doc": docs/search/hot.md
+      "x-bili-status": verified
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  exp_str:
+                    type: string
+                    description: ？？？
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  cost:
+                    type: object
+                    description: 详细搜索用时；大概是吧？
+                    properties:
+                      deserialize_response:
+                        type: string
+                      main_handler:
+                        type: string
+                      params_check:
+                        type: string
+                      reas_request:
+                        type: string
+                      reas_request_format:
+                        type: string
+                      reas_response_format:
+                        type: string
+                      total:
+                        type: string
+                  seid:
+                    type: string
+                    description: 搜索seid
+                  timestamp:
+                    type: integer
+                    description: 榜单统计时间；时间戳
+                  message:
+                    type: string
+                    description: 错误信息；默认为success
+                  list:
+                    type: array
+                    description: 热搜列表
+                    items:
+                      type: object
+                      properties:
+                        status:
+                          type: string
+                          description: 空
+                        hot_id:
+                          type: integer
+                          description: 热词id；大概是吧？
+                        keyword:
+                          type: string
+                          description: 关键词
+                        resource_id:
+                          type: integer
+                          description: 资源id
+                        goto_type:
+                          type: integer
+                          description: "0"
+                        res:
+                          type: array
+                          description: "null"
+                          items:
+                            type: object
+                        show_name:
+                          type: string
+                          description: 完整关键词
+                        pos:
+                          type: integer
+                          description: "名次；1-10"
+                        word_type:
+                          type: integer
+                          description: "条目属性；4: 新; 5: 热; 6: [雾,咒,小丑(愚人节)] 具体看icon<b r/>7: 直播中; 8: 默认(无标签); 9: 梗; 11: 话题; 12: 独家"
+                        id:
+                          type: integer
+                          description: "名次；1-10"
+                        goto_value:
+                          type: string
+                          description: 空
+                        live_id:
+                          type: array
+                          description: "null"
+                          items:
+                            type: object
+                        name_type:
+                          type: string
+                          description: 空
+                        icon:
+                          type: string
+                          description: 图标url
+              example:
+                code: 0
+                cost:
+                  deserialize_response: "0.000080"
+                  main_handler: "0.002252"
+                  params_check: "0.000127"
+                  reas_request: "0.001895"
+                  reas_request_format: "0.000076"
+                  reas_response_format: "0.000098"
+                  total: "0.002479"
+                exp_str: "8104#8200#8300#8401#8500#5502#6699"
+                list:
+                  - goto_type: 0
+                    goto_value: ""
+                    hot_id: 11003
+                    icon: "http://i0.hdslb.com/bfs/feed-admin/e9e7a2d8497d4063421b685e72680bf1cfb99a0d.png"
+                    id: 1
+                    keyword: 流浪地球2刘德华
+                    live_id: []
+                    name_type: ""
+                    pos: 1
+                    res: []
+                    resource_id: 0
+                    show_name: 流浪地球2刘德华造型
+                    status: ""
+                    word_type: 8
+                  - goto_type: 0
+                    goto_value: ""
+                    hot_id: 11012
+                    icon: "http://i0.hdslb.com/bfs/feed-admin/4d579fb61f9655316582db193118bba3a721eec0.png"
+                    id: 2
+                    keyword: QQ飞车手游飞跃黄河
+                    live_id: []
+                    name_type: ""
+                    pos: 2
+                    res: []
+                    resource_id: 0
+                    show_name: QQ飞车手游飞跃黄河
+                    status: ""
+                    word_type: 8
+                  - goto_type: 0
+                    goto_value: ""
+                    hot_id: 10996
+                    icon: "http://i0.hdslb.com/bfs/feed-admin/e9e7a2d8497d4063421b685e72680bf1cfb99a0d.png"
+                    id: 3
+                    keyword: 西工大遭网络攻击最新调查
+                    live_id: []
+                    name_type: ""
+                    pos: 3
+                    res: []
+                    resource_id: 0
+                    show_name: 西工大遭网络攻击最新调查
+                    status: ""
+                    word_type: 8
+                message: success
+                seid: "9318821020548476185"
+                timestamp: 1596034742
+  "/main/suggest":
+    servers:
+      - url: https://s.search.bilibili.com
+    get:
+      tags:
+        - search
+      summary: 获取搜索建议关键词（web端）
+      description: "来源文档: `docs/search/suggest.md`"
+      operationId: search_get_s_main_suggest
+      "x-bili-doc": docs/search/suggest.md
+      "x-bili-status": verified
+      parameters:
+        - name: term
+          in: query
+          required: true
+          description: "需要获得建议的输入内容；必要性: 必要"
+          schema:
+            type: string
+        - name: main_ver
+          in: query
+          required: false
+          description: "v1；必要性: 非必要；默认为 v1"
+          schema:
+            type: string
+        - name: highlight
+          in: query
+          required: false
+          description: "任意, 无明显作用；必要性: 非必要；默认为空"
+          schema:
+            type: string
+        - name: func
+          in: query
+          required: false
+          description: "函数?；必要性: 非必要；默认为 suggest"
+          schema:
+            type: string
+        - name: suggest_type
+          in: query
+          required: false
+          description: "建议类型?；必要性: 非必要；默认为 accurate"
+          schema:
+            type: string
+        - name: sub_type
+          in: query
+          required: false
+          description: "子类型?；必要性: 非必要；默认为 tag"
+          schema:
+            type: string
+        - name: userid
+          in: query
+          required: false
+          description: "本用户 mid；必要性: 非必要；可能用于个性化推荐"
+          schema:
+            type: integer
+        - name: bangumi_acc_num
+          in: query
+          required: false
+          description: "番剧累积数?；必要性: 非必要；默认为 1"
+          schema:
+            type: integer
+        - name: special_acc_num
+          in: query
+          required: false
+          description: "特殊累积数?；必要性: 非必要；默认为 1"
+          schema:
+            type: integer
+        - name: topic_acc_num
+          in: query
+          required: false
+          description: "话题累积数?；必要性: 非必要；默认为 1"
+          schema:
+            type: integer
+        - name: upuser_acc_num
+          in: query
+          required: false
+          description: "UP主累积数?；必要性: 非必要；默认为 1"
+          schema:
+            type: integer
+        - name: tag_num
+          in: query
+          required: false
+          description: "Tag 数?；必要性: 非必要；默认为 10"
+          schema:
+            type: integer
+        - name: special_num
+          in: query
+          required: false
+          description: "特殊推荐数?；必要性: 非必要；默认为 10"
+          schema:
+            type: integer
+        - name: bangumi_num
+          in: query
+          required: false
+          description: "番剧推荐数?；必要性: 非必要；默认为 10"
+          schema:
+            type: integer
+        - name: upuser_num
+          in: query
+          required: false
+          description: "UP主推荐数?；必要性: 非必要；默认为 3"
+          schema:
+            type: integer
+        - name: rnd
+          in: query
+          required: false
+          description: "一个随机浮点数；必要性: 非必要；由 Math.random() 生成?"
+          schema:
+            type: integer
+        - name: buvid
+          in: query
+          required: false
+          description: "同 Cookie 中 buvid3；必要性: 非必要"
+          schema:
+            type: string
+        - name: spmid
+          in: query
+          required: false
+          description: "333.1007；必要性: 非必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  exp_str:
+                    type: string
+                    description: "实验字符串?；作用尚不明确"
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  result:
+                    type: object
+                    description: 搜索建议结果
+                    properties:
+                      tag:
+                        type: array
+                        description: 套了个娃
+                        items:
+                          type: object
+                          properties:
+                            value:
+                              type: string
+                              description: 关键词内容
+                            ref:
+                              type: integer
+                              description: 0；作用尚不明确
+                            name:
+                              type: string
+                              description: "显示内容；带有 <em class=\"suggest_high_light\"> 的 XML 标签"
+                            spid:
+                              type: integer
+                              description: 5；作用尚不明确
+                            type:
+                              type: string
+                              description: 空
+                            term:
+                              type: string
+                  stoken:
+                    type: string
+                    description: ？？？；作用尚不明确
+              example:
+                code: 0
+                exp_str: "106301_106700"
+                result:
+                  tag:
+                    - name: "<em class=\"suggest_high_light\">洛天依</em>"
+                      ref: 0
+                      spid: 5
+                      term: 洛天依
+                      type: ""
+                      value: 洛天依
+                    - name: "<em class=\"suggest_high_light\">洛天依</em>十二周年"
+                      ref: 0
+                      spid: 5
+                      term: 洛天依十二周年
+                      type: ""
+                      value: 洛天依十二周年
+                    - name: "<em class=\"suggest_high_light\">洛天依</em>演唱会"
+                      ref: 0
+                      spid: 5
+                      term: 洛天依演唱会
+                      type: ""
+                      value: 洛天依演唱会
+                stoken: "4020133863501304726"
+  "/x/v2/search/trending/ranking":
+    servers:
+      - url: https://app.bilibili.com
+    get:
+      tags:
+        - search
+      summary: 获取热搜列表（手机端）
+      description: "来源文档: `docs/search/hot.md`"
+      operationId: search_get_app_x_v2_search_trending_ranking
+      "x-bili-doc": docs/search/hot.md
+      "x-bili-status": verified
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          description: "热搜数量；必要性: 非必要；留空为20, 最大为100"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 返回值；默认为1
+                  data:
+                    type: object
+                    properties:
+                      exp_str:
+                        type: string
+                      hotword_egg_info:
+                        type: string
+                      list:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            hot_id:
+                              type: integer
+                            icon:
+                              type: string
+                            is_commercial:
+                              type: string
+                            keyword:
+                              type: string
+                            position:
+                              type: integer
+                            show_name:
+                              type: string
+                            word_type:
+                              type: integer
+                      trackid:
+                        type: string
+              example:
+                code: 0
+                data:
+                  exp_str: "8000#5508#6604#7703"
+                  hotword_egg_info: "0"
+                  list:
+                    - hot_id: 107814
+                      icon: "http://i0.hdslb.com/bfs/activity-plat/static/20221213/eaf2dd702d7cc14d8d9511190245d057/lrx9rnKo24.png"
+                      is_commercial: "0"
+                      keyword: 列车延误乘务员哽咽安抚乘客
+                      position: 1
+                      show_name: 列车延误乘务员哽咽安抚乘客
+                      word_type: 5
+                    - hot_id: 107781
+                      icon: "http://i0.hdslb.com/bfs/activity-plat/static/20221213/eaf2dd702d7cc14d8d9511190245d057/lrx9rnKo24.png"
+                      is_commercial: "0"
+                      keyword: 黑神话悟空首次线下试玩
+                      position: 2
+                      show_name: 黑神话悟空首次线下试玩
+                      word_type: 5
+                    - hot_id: 107818
+                      icon: https://i0.hdslb.com/bfs/legacy/463fa23613670218608e68247a137dd071c0e9c8.png
+                      is_commercial: "0"
+                      keyword: 22万人打出9.9分的动画
+                      position: 3
+                      show_name: 22万人打出9.9分的动画
+                      word_type: 6
+                  trackid: "2578006123492681222"
+                message: "0"
+                ttl: 1
+  "/x/web-interface/search/all/v2":
+    get:
+      tags:
+        - search
+      summary: 综合搜索（web端）
+      description: |-
+        来源文档: `docs/search/search_request.md`
+
+        鉴权方式：[Wbi 签名](../misc/sign/wbi.md), Cookie 中含有 [`buvid3`](../misc/buvid3_4.md) 字段
+
+        接口备注: （旧链接）
+      operationId: search_get_x_web_interface_search_all_v2
+      deprecated: true
+      "x-bili-doc": docs/search/search_request.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - WbiSign: []
+      parameters:
+        - name: keyword
+          in: query
+          required: true
+          description: "需要搜索的关键词；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -412：请求被拦截"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      "0":
+                        type: object
+                        description: "搜索结果1；对象详情见[搜索结果](search_response.md)"
+                      "n":
+                        type: object
+                        description: 搜索结果（n+1）；按照参数指定的顺序排列
+  "/x/web-interface/search/default":
+    get:
+      tags:
+        - search
+      summary: 获取默认搜索内容（web端）
+      description: |-
+        来源文档: `docs/search/hot.md`
+
+        鉴权方式：[Wbi 签名](../misc/sign/wbi.md)
+
+        接口备注: （旧链接）
+      operationId: search_get_x_web_interface_search_default
+      deprecated: true
+      "x-bili-doc": docs/search/hot.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - WbiSign: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      seid:
+                        type: string
+                        description: 搜索seid
+                      id:
+                        type: integer
+                        description: 默认搜索id
+                      type:
+                        type: integer
+                        description: "0"
+                      show_name:
+                        type: string
+                        description: 显示文字
+                      name:
+                        type: string
+                        description: 空
+                      goto_type:
+                        type: integer
+                        description: 跳转类型；1：视频
+                      goto_value:
+                        type: string
+                        description: 搜索目标id；视频：稿件avid
+                      url:
+                        type: string
+                        description: 搜索目标跳转url
+              example:
+                code: 0
+                data:
+                  goto_type: 1
+                  goto_value: "243920322"
+                  id: 3296036255232726528
+                  name: ""
+                  seid: "17607543598496143098"
+                  show_name: 歪果仁在中国做模特能赚多少钱？
+                  type: 0
+                  url: https://www.bilibili.com/video/BV1Tv411q7gx
+                message: "0"
+                ttl: 1
+  "/x/web-interface/search/square":
+    get:
+      tags:
+        - search
+      summary: 获取热搜列表
+      description: "来源文档: `docs/search/hot.md`"
+      operationId: search_get_x_web_interface_search_square
+      deprecated: true
+      "x-bili-doc": docs/search/hot.md
+      "x-bili-status": verified
+      parameters:
+        - name: limit
+          in: query
+          required: true
+          description: "结果限制；必要性: 必要；范围 [1, 50]"
+          schema:
+            type: integer
+        - name: platform
+          in: query
+          required: true
+          description: "平台标识；必要性: 不必要；web: web 端"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -400: 请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为空
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      trending:
+                        type: object
+                        description: 热搜榜单；套了个娃
+                        properties:
+                          title:
+                            type: string
+                            description: 标题
+                          trackid:
+                            type: string
+                            description: "跟踪 ID?"
+                          list:
+                            type: array
+                            description: 热搜列表
+                            items:
+                              type: object
+                              properties:
+                                keyword:
+                                  type: string
+                                  description: 关键词
+                                show_name:
+                                  type: string
+                                  description: 显示文字
+                                icon:
+                                  type: string
+                                  description: 图标 URL
+                                uri:
+                                  type: string
+                                  description: 空
+                                goto:
+                                  type: string
+                                  description: 空
+                          top_list:
+                            type: array
+                            description: 空
+                            items:
+                              type: object
+              example:
+                code: 0
+                data:
+                  trending:
+                    list:
+                      - goto: ""
+                        icon: "http://i0.hdslb.com/bfs/activity-plat/static/20221213/eaf2dd702d7cc14d8d9511190245d057/lrx9rnKo24.png"
+                        keyword: 马克龙祝贺中国世界前两名
+                        show_name: 马克龙祝贺中国世界前两名
+                        uri: ""
+                      - goto: ""
+                        icon: "http://i0.hdslb.com/bfs/activity-plat/static/20221213/eaf2dd702d7cc14d8d9511190245d057/lrx9rnKo24.png"
+                        keyword: 小孩电竞世界杯夺冠
+                        show_name: 小孩电竞世界杯夺冠
+                        uri: ""
+                      - goto: ""
+                        icon: "http://i0.hdslb.com/bfs/activity-plat/static/20221118/eaf2dd702d7cc14d8d9511190245d057/UF7B1wVKT2.png"
+                        keyword: 孙颖莎说我全勤下班了
+                        show_name: 孙颖莎说我全勤下班了
+                        uri: ""
+                    title: bilibili热搜
+                    top_list: []
+                    trackid: "8079760748892487175"
+                message: "0"
+                ttl: 1
+  "/x/web-interface/search/type":
+    get:
+      tags:
+        - search
+      summary: 分类搜索（web端）
+      description: |-
+        来源文档: `docs/search/search_request.md`
+
+        鉴权方式：[Wbi 签名](../misc/sign/wbi.md), Cookie 中含有 [`buvid3`](../misc/buvid3_4.md) 字段, Referer 在 `.bilibili.com` 下, User-Agent 不含敏感子串
+
+        Referer 说明: 鉴权方式：[Wbi 签名](../misc/sign/wbi.md), Cookie 中含有 [`buvid3`](../misc/buvid3_4.md) 字段, Referer 在 `.bilibili.com` 下, User-Agent 不含敏感子串
+
+        接口备注: （旧链接）
+      operationId: search_get_x_web_interface_search_type
+      deprecated: true
+      "x-bili-doc": docs/search/search_request.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - WbiSign: []
+      parameters:
+        - name: search_type
+          in: query
+          required: true
+          description: "搜索目标类型；必要性: 必要；视频：video; 番剧：media_bangumi; 影视：media_ft; 直播间及主播：live; 直播间：live_room; 主播：live_user; 专栏：article; 话题：topic; 用户：bili_user; 相簿：photo"
+          schema:
+            type: string
+        - name: keyword
+          in: query
+          required: true
+          description: "需要搜索的关键词；必要性: 必要"
+          schema:
+            type: string
+        - name: order
+          in: query
+          required: false
+          description: "结果排序方式；必要性: 非必要；搜索类型为视频、专栏及相簿时：; 默认为totalrank; 综合排序：totalrank; 最多点击：click; 最新发布：pubdate; 最多弹幕：dm; 最多收藏：stow; 最多评论：scores; 最多喜欢：attention（仅用于专栏）; ----------------------------; 搜索结果为直播间时：; 默认为online; 人气直播：online; 最新开播：live_time; ----------------------------; 搜索结果为用户时：; 默认为0; 默认排序：0; 粉丝数：fans; 用户等级：level"
+          schema:
+            type: string
+        - name: order_sort
+          in: query
+          required: false
+          description: "用户粉丝数及等级排序顺序；必要性: 非必要；仅用于搜索用户; 默认为0; 由高到低：0; 由低到高：1"
+          schema:
+            type: integer
+        - name: user_type
+          in: query
+          required: false
+          description: "用户分类筛选；必要性: 非必要；仅用于搜索用户; 默认为0; 全部用户：0; up主：1; 普通用户：2; 认证用户：3"
+          schema:
+            type: integer
+        - name: duration
+          in: query
+          required: false
+          description: "视频时长筛选；必要性: 非必要；仅用于搜索视频; 默认为0; 全部时长：0; 10分钟以下：1; 10-30分钟：2; 30-60分钟：3; 60分钟以上：4"
+          schema:
+            type: integer
+        - name: tids
+          in: query
+          required: false
+          description: "视频分区筛选；必要性: 非必要；仅用于搜索视频; 默认为0; 全部分区：0; 筛选分区：目标分区tid"
+          schema:
+            type: integer
+        - name: category_id
+          in: query
+          required: false
+          description: "专栏及相簿分区筛选；必要性: 非必要；搜索结果为专栏时：; 默认为0; 全部分区：0; 动画：2; 游戏：1; 影视：28; 生活：3; 兴趣：29; 轻小说：16; 科技：17; --------; 搜索结果为相簿时：; 默认为0; 全部分区：0; 画友：1; 摄影：2"
+          schema:
+            type: integer
+        - name: page
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -400: 请求错误; -412: 请求被拦截; -1200: 被降级过滤的请求(搜索目标类型不存在)"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      seid:
+                        type: integer
+                        description: 搜索seid
+                      page:
+                        type: integer
+                        description: 当前页码
+                      pagesize:
+                        type: integer
+                        description: 每页条数；固定20
+                      numResults:
+                        type: integer
+                        description: 总条数；最大值为1000
+                      numPages:
+                        type: integer
+                        description: 总计分页数；最大值为50
+                      suggest_keyword:
+                        type: string
+                        description: "空；**作用尚不明确**"
+                      rqt_type:
+                        type: string
+                        description: "search；**作用尚不明确**"
+                      cost_time:
+                        type: object
+                        description: 详细搜索用时；大概
+                        properties:
+                          params_check:
+                            type: string
+                          illegal_handler:
+                            type: string
+                          as_response_format:
+                            type: string
+                          as_request:
+                            type: string
+                          save_cache:
+                            type: string
+                          deserialize_response:
+                            type: string
+                          as_request_format:
+                            type: string
+                          total:
+                            type: string
+                          main_handler:
+                            type: string
+                      exp_list:
+                        type: object
+                        description: "？？？；**作用尚不明确**"
+                        properties:
+                          "5520":
+                            type: boolean
+                      egg_hit:
+                        type: integer
+                        description: "0；**作用尚不明确**"
+                      pageinfo:
+                        type: object
+                        description: 副分页信息；只在搜索类型为直播间及主播有效
+                        properties:
+                          live_room:
+                            type: array
+                            description: 直播间信息
+                            items:
+                              type: object
+                          live_user:
+                            type: array
+                            description: 主播信息
+                            items:
+                              type: object
+                      result:
+                        type: array
+                        description: 结果列表
+                        items:
+                          type: object
+                          properties:
+                            aid:
+                              type: integer
+                            arcrank:
+                              type: string
+                            arcurl:
+                              type: string
+                            author:
+                              type: string
+                            badgepay:
+                              type: boolean
+                            bvid:
+                              type: string
+                            description:
+                              type: string
+                            duration:
+                              type: string
+                            favorites:
+                              type: integer
+                            hit_columns:
+                              type: array
+                              items:
+                                type: string
+                            id:
+                              type: integer
+                            is_pay:
+                              type: integer
+                            is_union_video:
+                              type: integer
+                            mid:
+                              type: integer
+                            new_rec_tags:
+                              type: array
+                              items:
+                                type: object
+                            pic:
+                              type: string
+                            play:
+                              type: integer
+                            pubdate:
+                              type: integer
+                            rank_score:
+                              type: integer
+                            rec_tags:
+                              type: string
+                              nullable: true
+                            review:
+                              type: integer
+                            senddate:
+                              type: integer
+                            tag:
+                              type: string
+                            title:
+                              type: string
+                            type:
+                              type: string
+                            typeid:
+                              type: string
+                            typename:
+                              type: string
+                            video_review:
+                              type: integer
+                            view_type:
+                              type: string
+                      show_column:
+                        type: integer
+                        description: "0；**作用尚不明确**"
+              example:
+                code: 0
+                data:
+                  cost_time:
+                    as_request: "0.072525"
+                    as_request_format: "0.000319"
+                    as_response_format: "0.003071"
+                    deserialize_response: "0.000310"
+                    illegal_handler: "0.000077"
+                    main_handler: "0.076419"
+                    params_check: "0.000300"
+                    save_cache: "0.001115"
+                    total: "0.077996"
+                  egg_hit: 0
+                  exp_list:
+                    "5520": true
+                  numPages: 50
+                  numResults: 1000
+                  page: 1
+                  pagesize: 20
+                  result:
+                    - aid: 243082173
+                      arcrank: "0"
+                      arcurl: http://www.bilibili.com/video/av243082173
+                      author: 大橘爱吃猫
+                      badgepay: false
+                      bvid: BV1De411p77r
+                      description: |-
+                        https://www.ixigua.com/i6822128361129640462/?logTag=EBTB5DTpBmxcfK1GYOOea
+                        梦然老师《少年》MV官方版，原版：西瓜视频搜索“抖音梦然-《少年》” 抖音搜索 “《少年》MV梦然。
+                      duration: 4:18
+                      favorites: 27341
+                      hit_columns:
+                        - title
+                        - description
+                        - tag
+                      id: 243082173
+                      is_pay: 0
+                      is_union_video: 0
+                      mid: 178932626
+                      new_rec_tags: []
+                      pic: //i0.hdslb.com/bfs/archive/e25120857a6298d1d4b9e64a805c023b5143c8ff.jpg
+                      play: 1037655
+                      pubdate: 1588407050
+                      rank_score: 105415949
+                      rec_tags: null
+                      review: 1265
+                      senddate: 1588407051
+                      tag: "华语MV,国语MV,梦然,少年,梦想,成长,循环,热歌"
+                      title: "梦然-《<em class=\"keyword\">少年</em>》官方版"
+                      type: video
+                      typeid: "193"
+                      typename: MV
+                      video_review: 2616
+                      view_type: ""
+                    - aid: 97387124
+                      arcrank: "0"
+                      arcurl: http://www.bilibili.com/video/av97387124
+                      author: 小石头和孩子们
+                      badgepay: false
+                      bvid: BV1B7411R7a8
+                      description: ""
+                      duration: 4:1
+                      favorites: 50883
+                      hit_columns:
+                        - title
+                        - tag
+                      id: 97387124
+                      is_pay: 0
+                      is_union_video: 0
+                      mid: 324914635
+                      new_rec_tags: []
+                      pic: //i1.hdslb.com/bfs/archive/8502088a888aeb37df7c4bd1b77d57aabae4f4d3.jpg
+                      play: 1953494
+                      pubdate: 1584581433
+                      rank_score: 101083208
+                      rec_tags: null
+                      review: 2963
+                      senddate: 1584581434
+                      tag: "全民音乐UP主,小石头和孩子们,少年,MV,翻唱,音乐推荐"
+                      title: "你还是从前的那个<em class=\"keyword\">少年</em>吗？来自元气少女超甜的《<em class=\"keyword\">少年</em>》"
+                      type: video
+                      typeid: "31"
+                      typename: 翻唱
+                      video_review: 5934
+                      view_type: ""
+                    - aid: 200115746
+                      arcrank: "0"
+                      arcurl: http://www.bilibili.com/video/av200115746
+                      author: 似乎一脸懵逼
+                      badgepay: false
+                      bvid: BV1Yz411b7A3
+                      description: |-
+                        临时做的小作品
+                        音源：-提问-
+                      duration: 1:26
+                      favorites: 16321
+                      hit_columns:
+                        - title
+                        - tag
+                      id: 200115746
+                      is_pay: 0
+                      is_union_video: 0
+                      mid: 110939266
+                      new_rec_tags: []
+                      pic: //i1.hdslb.com/bfs/archive/078a9b50b4df8d25c2f586668741b30348604173.jpg
+                      play: 1069066
+                      pubdate: 1585650825
+                      rank_score: 100482941
+                      rec_tags: null
+                      review: 1438
+                      senddate: 1586310556
+                      tag: "黄绿合战5th-绿队应援,马化腾,鬼畜调教,腾讯,腾讯游戏,QQ,氪金,少年,我还是从前那个少年"
+                      title: "【马化腾】我还是充钱那个<em class=\"keyword\">少年</em>，没有一丝丝改变~"
+                      type: video
+                      typeid: "22"
+                      typename: 鬼畜调教
+                      video_review: 3198
+                      view_type: ""
+                  rqt_type: search
+                  seid: "9339963973663795027"
+                  show_column: 0
+                  suggest_keyword: ""
+                message: "0"
+                ttl: 1
+  "/x/web-interface/wbi/search/all/v2":
+    get:
+      tags:
+        - search
+      summary: 综合搜索（web端）
+      description: |-
+        来源文档: `docs/search/search_request.md`
+
+        鉴权方式：[Wbi 签名](../misc/sign/wbi.md), Cookie 中含有 [`buvid3`](../misc/buvid3_4.md) 字段
+      operationId: search_get_x_web_interface_wbi_search_all_v2
+      "x-bili-doc": docs/search/search_request.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - WbiSign: []
+      parameters:
+        - name: keyword
+          in: query
+          required: true
+          description: "需要搜索的关键词；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -412：请求被拦截"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      "0":
+                        type: object
+                        description: "搜索结果1；对象详情见[搜索结果](search_response.md)"
+                      "n":
+                        type: object
+                        description: 搜索结果（n+1）；按照参数指定的顺序排列
+  "/x/web-interface/wbi/search/default":
+    get:
+      tags:
+        - search
+      summary: 获取默认搜索内容（web端）
+      description: |-
+        来源文档: `docs/search/hot.md`
+
+        鉴权方式：[Wbi 签名](../misc/sign/wbi.md)
+      operationId: search_get_x_web_interface_wbi_search_default
+      "x-bili-doc": docs/search/hot.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - WbiSign: []
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      seid:
+                        type: string
+                        description: 搜索seid
+                      id:
+                        type: integer
+                        description: 默认搜索id
+                      type:
+                        type: integer
+                        description: "0"
+                      show_name:
+                        type: string
+                        description: 显示文字
+                      name:
+                        type: string
+                        description: 空
+                      goto_type:
+                        type: integer
+                        description: 跳转类型；1：视频
+                      goto_value:
+                        type: string
+                        description: 搜索目标id；视频：稿件avid
+                      url:
+                        type: string
+                        description: 搜索目标跳转url
+              example:
+                code: 0
+                data:
+                  goto_type: 1
+                  goto_value: "243920322"
+                  id: 3296036255232726528
+                  name: ""
+                  seid: "17607543598496143098"
+                  show_name: 歪果仁在中国做模特能赚多少钱？
+                  type: 0
+                  url: https://www.bilibili.com/video/BV1Tv411q7gx
+                message: "0"
+                ttl: 1
+  "/x/web-interface/wbi/search/square":
+    get:
+      tags:
+        - search
+      summary: 获取热搜列表
+      description: "来源文档: `docs/search/hot.md`"
+      operationId: search_get_x_web_interface_wbi_search_square
+      "x-bili-doc": docs/search/hot.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - WbiSign: []
+      parameters:
+        - name: limit
+          in: query
+          required: true
+          description: "结果限制；必要性: 必要；范围 [1, 50]"
+          schema:
+            type: integer
+        - name: platform
+          in: query
+          required: true
+          description: "平台标识；必要性: 不必要；web: web 端"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -400: 请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为空
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      trending:
+                        type: object
+                        description: 热搜榜单；套了个娃
+                        properties:
+                          title:
+                            type: string
+                            description: 标题
+                          trackid:
+                            type: string
+                            description: "跟踪 ID?"
+                          list:
+                            type: array
+                            description: 热搜列表
+                            items:
+                              type: object
+                              properties:
+                                keyword:
+                                  type: string
+                                  description: 关键词
+                                show_name:
+                                  type: string
+                                  description: 显示文字
+                                icon:
+                                  type: string
+                                  description: 图标 URL
+                                uri:
+                                  type: string
+                                  description: 空
+                                goto:
+                                  type: string
+                                  description: 空
+                          top_list:
+                            type: array
+                            description: 空
+                            items:
+                              type: object
+              example:
+                code: 0
+                data:
+                  trending:
+                    list:
+                      - goto: ""
+                        icon: "http://i0.hdslb.com/bfs/activity-plat/static/20221213/eaf2dd702d7cc14d8d9511190245d057/lrx9rnKo24.png"
+                        keyword: 马克龙祝贺中国世界前两名
+                        show_name: 马克龙祝贺中国世界前两名
+                        uri: ""
+                      - goto: ""
+                        icon: "http://i0.hdslb.com/bfs/activity-plat/static/20221213/eaf2dd702d7cc14d8d9511190245d057/lrx9rnKo24.png"
+                        keyword: 小孩电竞世界杯夺冠
+                        show_name: 小孩电竞世界杯夺冠
+                        uri: ""
+                      - goto: ""
+                        icon: "http://i0.hdslb.com/bfs/activity-plat/static/20221118/eaf2dd702d7cc14d8d9511190245d057/UF7B1wVKT2.png"
+                        keyword: 孙颖莎说我全勤下班了
+                        show_name: 孙颖莎说我全勤下班了
+                        uri: ""
+                    title: bilibili热搜
+                    top_list: []
+                    trackid: "8079760748892487175"
+                message: "0"
+                ttl: 1
+  "/x/web-interface/wbi/search/type":
+    get:
+      tags:
+        - search
+      summary: 分类搜索（web端）
+      description: |-
+        来源文档: `docs/search/search_request.md`
+
+        鉴权方式：[Wbi 签名](../misc/sign/wbi.md), Cookie 中含有 [`buvid3`](../misc/buvid3_4.md) 字段, Referer 在 `.bilibili.com` 下, User-Agent 不含敏感子串
+
+        Referer 说明: 鉴权方式：[Wbi 签名](../misc/sign/wbi.md), Cookie 中含有 [`buvid3`](../misc/buvid3_4.md) 字段, Referer 在 `.bilibili.com` 下, User-Agent 不含敏感子串
+      operationId: search_get_x_web_interface_wbi_search_type
+      "x-bili-doc": docs/search/search_request.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - WbiSign: []
+      parameters:
+        - name: search_type
+          in: query
+          required: true
+          description: "搜索目标类型；必要性: 必要；视频：video; 番剧：media_bangumi; 影视：media_ft; 直播间及主播：live; 直播间：live_room; 主播：live_user; 专栏：article; 话题：topic; 用户：bili_user; 相簿：photo"
+          schema:
+            type: string
+        - name: keyword
+          in: query
+          required: true
+          description: "需要搜索的关键词；必要性: 必要"
+          schema:
+            type: string
+        - name: order
+          in: query
+          required: false
+          description: "结果排序方式；必要性: 非必要；搜索类型为视频、专栏及相簿时：; 默认为totalrank; 综合排序：totalrank; 最多点击：click; 最新发布：pubdate; 最多弹幕：dm; 最多收藏：stow; 最多评论：scores; 最多喜欢：attention（仅用于专栏）; ----------------------------; 搜索结果为直播间时：; 默认为online; 人气直播：online; 最新开播：live_time; ----------------------------; 搜索结果为用户时：; 默认为0; 默认排序：0; 粉丝数：fans; 用户等级：level"
+          schema:
+            type: string
+        - name: order_sort
+          in: query
+          required: false
+          description: "用户粉丝数及等级排序顺序；必要性: 非必要；仅用于搜索用户; 默认为0; 由高到低：0; 由低到高：1"
+          schema:
+            type: integer
+        - name: user_type
+          in: query
+          required: false
+          description: "用户分类筛选；必要性: 非必要；仅用于搜索用户; 默认为0; 全部用户：0; up主：1; 普通用户：2; 认证用户：3"
+          schema:
+            type: integer
+        - name: duration
+          in: query
+          required: false
+          description: "视频时长筛选；必要性: 非必要；仅用于搜索视频; 默认为0; 全部时长：0; 10分钟以下：1; 10-30分钟：2; 30-60分钟：3; 60分钟以上：4"
+          schema:
+            type: integer
+        - name: tids
+          in: query
+          required: false
+          description: "视频分区筛选；必要性: 非必要；仅用于搜索视频; 默认为0; 全部分区：0; 筛选分区：目标分区tid"
+          schema:
+            type: integer
+        - name: category_id
+          in: query
+          required: false
+          description: "专栏及相簿分区筛选；必要性: 非必要；搜索结果为专栏时：; 默认为0; 全部分区：0; 动画：2; 游戏：1; 影视：28; 生活：3; 兴趣：29; 轻小说：16; 科技：17; --------; 搜索结果为相簿时：; 默认为0; 全部分区：0; 画友：1; 摄影：2"
+          schema:
+            type: integer
+        - name: page
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -400: 请求错误; -412: 请求被拦截; -1200: 被降级过滤的请求(搜索目标类型不存在)"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      seid:
+                        type: integer
+                        description: 搜索seid
+                      page:
+                        type: integer
+                        description: 当前页码
+                      pagesize:
+                        type: integer
+                        description: 每页条数；固定20
+                      numResults:
+                        type: integer
+                        description: 总条数；最大值为1000
+                      numPages:
+                        type: integer
+                        description: 总计分页数；最大值为50
+                      suggest_keyword:
+                        type: string
+                        description: "空；**作用尚不明确**"
+                      rqt_type:
+                        type: string
+                        description: "search；**作用尚不明确**"
+                      cost_time:
+                        type: object
+                        description: 详细搜索用时；大概
+                        properties:
+                          params_check:
+                            type: string
+                          illegal_handler:
+                            type: string
+                          as_response_format:
+                            type: string
+                          as_request:
+                            type: string
+                          save_cache:
+                            type: string
+                          deserialize_response:
+                            type: string
+                          as_request_format:
+                            type: string
+                          total:
+                            type: string
+                          main_handler:
+                            type: string
+                      exp_list:
+                        type: object
+                        description: "？？？；**作用尚不明确**"
+                        properties:
+                          "5520":
+                            type: boolean
+                      egg_hit:
+                        type: integer
+                        description: "0；**作用尚不明确**"
+                      pageinfo:
+                        type: object
+                        description: 副分页信息；只在搜索类型为直播间及主播有效
+                        properties:
+                          live_room:
+                            type: array
+                            description: 直播间信息
+                            items:
+                              type: object
+                          live_user:
+                            type: array
+                            description: 主播信息
+                            items:
+                              type: object
+                      result:
+                        type: array
+                        description: 结果列表
+                        items:
+                          type: object
+                          properties:
+                            aid:
+                              type: integer
+                            arcrank:
+                              type: string
+                            arcurl:
+                              type: string
+                            author:
+                              type: string
+                            badgepay:
+                              type: boolean
+                            bvid:
+                              type: string
+                            description:
+                              type: string
+                            duration:
+                              type: string
+                            favorites:
+                              type: integer
+                            hit_columns:
+                              type: array
+                              items:
+                                type: string
+                            id:
+                              type: integer
+                            is_pay:
+                              type: integer
+                            is_union_video:
+                              type: integer
+                            mid:
+                              type: integer
+                            new_rec_tags:
+                              type: array
+                              items:
+                                type: object
+                            pic:
+                              type: string
+                            play:
+                              type: integer
+                            pubdate:
+                              type: integer
+                            rank_score:
+                              type: integer
+                            rec_tags:
+                              type: string
+                              nullable: true
+                            review:
+                              type: integer
+                            senddate:
+                              type: integer
+                            tag:
+                              type: string
+                            title:
+                              type: string
+                            type:
+                              type: string
+                            typeid:
+                              type: string
+                            typename:
+                              type: string
+                            video_review:
+                              type: integer
+                            view_type:
+                              type: string
+                      show_column:
+                        type: integer
+                        description: "0；**作用尚不明确**"
+              example:
+                code: 0
+                data:
+                  cost_time:
+                    as_request: "0.072525"
+                    as_request_format: "0.000319"
+                    as_response_format: "0.003071"
+                    deserialize_response: "0.000310"
+                    illegal_handler: "0.000077"
+                    main_handler: "0.076419"
+                    params_check: "0.000300"
+                    save_cache: "0.001115"
+                    total: "0.077996"
+                  egg_hit: 0
+                  exp_list:
+                    "5520": true
+                  numPages: 50
+                  numResults: 1000
+                  page: 1
+                  pagesize: 20
+                  result:
+                    - aid: 243082173
+                      arcrank: "0"
+                      arcurl: http://www.bilibili.com/video/av243082173
+                      author: 大橘爱吃猫
+                      badgepay: false
+                      bvid: BV1De411p77r
+                      description: |-
+                        https://www.ixigua.com/i6822128361129640462/?logTag=EBTB5DTpBmxcfK1GYOOea
+                        梦然老师《少年》MV官方版，原版：西瓜视频搜索“抖音梦然-《少年》” 抖音搜索 “《少年》MV梦然。
+                      duration: 4:18
+                      favorites: 27341
+                      hit_columns:
+                        - title
+                        - description
+                        - tag
+                      id: 243082173
+                      is_pay: 0
+                      is_union_video: 0
+                      mid: 178932626
+                      new_rec_tags: []
+                      pic: //i0.hdslb.com/bfs/archive/e25120857a6298d1d4b9e64a805c023b5143c8ff.jpg
+                      play: 1037655
+                      pubdate: 1588407050
+                      rank_score: 105415949
+                      rec_tags: null
+                      review: 1265
+                      senddate: 1588407051
+                      tag: "华语MV,国语MV,梦然,少年,梦想,成长,循环,热歌"
+                      title: "梦然-《<em class=\"keyword\">少年</em>》官方版"
+                      type: video
+                      typeid: "193"
+                      typename: MV
+                      video_review: 2616
+                      view_type: ""
+                    - aid: 97387124
+                      arcrank: "0"
+                      arcurl: http://www.bilibili.com/video/av97387124
+                      author: 小石头和孩子们
+                      badgepay: false
+                      bvid: BV1B7411R7a8
+                      description: ""
+                      duration: 4:1
+                      favorites: 50883
+                      hit_columns:
+                        - title
+                        - tag
+                      id: 97387124
+                      is_pay: 0
+                      is_union_video: 0
+                      mid: 324914635
+                      new_rec_tags: []
+                      pic: //i1.hdslb.com/bfs/archive/8502088a888aeb37df7c4bd1b77d57aabae4f4d3.jpg
+                      play: 1953494
+                      pubdate: 1584581433
+                      rank_score: 101083208
+                      rec_tags: null
+                      review: 2963
+                      senddate: 1584581434
+                      tag: "全民音乐UP主,小石头和孩子们,少年,MV,翻唱,音乐推荐"
+                      title: "你还是从前的那个<em class=\"keyword\">少年</em>吗？来自元气少女超甜的《<em class=\"keyword\">少年</em>》"
+                      type: video
+                      typeid: "31"
+                      typename: 翻唱
+                      video_review: 5934
+                      view_type: ""
+                    - aid: 200115746
+                      arcrank: "0"
+                      arcurl: http://www.bilibili.com/video/av200115746
+                      author: 似乎一脸懵逼
+                      badgepay: false
+                      bvid: BV1Yz411b7A3
+                      description: |-
+                        临时做的小作品
+                        音源：-提问-
+                      duration: 1:26
+                      favorites: 16321
+                      hit_columns:
+                        - title
+                        - tag
+                      id: 200115746
+                      is_pay: 0
+                      is_union_video: 0
+                      mid: 110939266
+                      new_rec_tags: []
+                      pic: //i1.hdslb.com/bfs/archive/078a9b50b4df8d25c2f586668741b30348604173.jpg
+                      play: 1069066
+                      pubdate: 1585650825
+                      rank_score: 100482941
+                      rec_tags: null
+                      review: 1438
+                      senddate: 1586310556
+                      tag: "黄绿合战5th-绿队应援,马化腾,鬼畜调教,腾讯,腾讯游戏,QQ,氪金,少年,我还是从前那个少年"
+                      title: "【马化腾】我还是充钱那个<em class=\"keyword\">少年</em>，没有一丝丝改变~"
+                      type: video
+                      typeid: "22"
+                      typename: 鬼畜调教
+                      video_review: 3198
+                      view_type: ""
+                  rqt_type: search
+                  seid: "9339963973663795027"
+                  show_column: 0
+                  suggest_keyword: ""
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

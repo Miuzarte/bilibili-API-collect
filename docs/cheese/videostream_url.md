@@ -116,7 +116,7 @@
 
 **示例：**
 
-获取课程`ep790`（cid=`132105993`，avid=`76973173`）的视频流url，清晰度为1080P60
+获取课程`ep790`（cid=`132105993`，avid=`76973173`）的视频流url，清晰度为1080P60（注：当前需配合 `fnval=16` 等 DASH 参数，否则可能返回 `-400 not dash`）
 
 ```shell
 curl -G 'https://api.bilibili.com/pugv/player/web/playurl' \
@@ -124,6 +124,7 @@ curl -G 'https://api.bilibili.com/pugv/player/web/playurl' \
 --data-urlencode 'avid=76973173' \
 --data-urlencode 'cid=132105993' \
 --data-urlencode 'qn=116' \
+--data-urlencode 'fnval=16' \
 -b 'SESSDATA=xxx'
 ```
 

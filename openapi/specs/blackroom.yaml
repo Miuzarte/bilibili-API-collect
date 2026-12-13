@@ -1,0 +1,2460 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - blackroom"
+  version: 1.0.0
+  description: 小黑屋封禁公示与风纪委员众裁接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: blackroom
+    description: 小黑屋封禁公示与风纪委员众裁接口
+paths:
+  "/x/credit/blocked/info":
+    get:
+      tags:
+        - blackroom
+      summary: 封禁处理公示详情
+      description: "来源文档: `docs/blackroom/banlist.md`"
+      operationId: blackroom_get_x_credit_blocked_info
+      "x-bili-doc": docs/blackroom/banlist.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: "封禁公示id；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -404：无此信息"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 封禁公示id
+                      uname:
+                        type: string
+                        description: 对象用户名
+                      face:
+                        type: string
+                        description: 对象用户头像url
+                      uid:
+                        type: integer
+                        description: 对象用户mid
+                      originTitle:
+                        type: string
+                        description: 来源标题
+                      blockedRemark:
+                        type: string
+                      originUrl:
+                        type: string
+                        description: 来源url
+                      originContentModify:
+                        type: string
+                        description: 裁决正文
+                      originType:
+                        type: integer
+                        description: "来源类型；**见[表2](#表2已知的违规类型代码)**"
+                      originTypeName:
+                        type: string
+                        description: 来源名
+                      punishTitle:
+                        type: string
+                        description: 公示标题
+                      punishTime:
+                        type: integer
+                        description: 处罚时间；时间戳
+                      punishType:
+                        type: integer
+                        description: 处理手段类型；2：封禁; 3：永久封禁
+                      punishTypeName:
+                        type: string
+                        description: 处理手段名
+                      moralNum:
+                        type: integer
+                        description: 0节操值；被封禁用户节操值均为0
+                      blockedDays:
+                        type: integer
+                        description: 封禁天数；永封为0
+                      publishStatus:
+                        type: integer
+                        description: 1；作用尚不明确
+                      blockedType:
+                        type: integer
+                        description: 处理来源；0：系统封禁; 1：风纪仲裁
+                      blockedForever:
+                        type: integer
+                        description: 是否永封；0：非永封; 1：永封
+                      reasonType:
+                        type: integer
+                        description: "封禁原因类型；**见[表1](#表1已知的封禁原因类型代码总览)**"
+                      reasonTypeName:
+                        type: string
+                        description: 封禁原因类型名称
+                      operatorName:
+                        type: string
+                        description: 空；作用尚不明确
+                      caseId:
+                        type: integer
+                        description: 仲裁信息id；系统封禁时固定为0
+                      ctime:
+                        type: integer
+                        description: 创建时间；时间戳
+                      commentSum:
+                        type: integer
+                        description: 该条目评论数
+              example:
+                code: 0
+                data:
+                  blockedDays: 15
+                  blockedForever: 0
+                  blockedRemark: 内容涉及传播不实信息
+                  blockedType: 0
+                  caseId: 0
+                  commentSum: 2379
+                  ctime: 1585560309
+                  face: http://i1.hdslb.com/bfs/face/6ea4296f7591b9a724f540a41d48df728a0881b0.jpg
+                  id: 1091621
+                  moralNum: 0
+                  operatorName: ""
+                  originContentModify: "<p>具体违规情况说明：</p><ol class=\" list-paddingleft-2\" style=\"list-style-type: decimal;\"><li><p>经查实确认，该账号<span style=\"text-decoration: underline;\">从未申请</span>亦<span style=\"text-decoration: underline;\">从未担任</span>过风纪委员职务。</p></li><li><p>发布多条 “您的稿件/评论涉及违规，即将下架/删除”的恐吓性言论。</p></li><li><p>谎称曾经封禁了某个up主，事实上风纪委员<span style=\"text-decoration: underline;\">无法封禁up主投稿</span>，且该up也从未被封禁。</p></li><li><p>威胁他人“要不要到小黑屋坐坐”，事实上风纪委员无法直接封禁用户。通过管理员封禁或风纪委员投票封禁的账号亦有据实申诉的机会。</p></li><li><p>故意挑衅他人“那你可以试着骂我，我们试试（举报）有没有用”。</p></li><li><p>误导他人“此评论区和弹幕无需保持礼仪”。</p></li></ol><p>批注：</p><p>如您发现：假冒风纪委员身份招摇撞骗、炫耀风纪委员身份、借风纪委员职务之便威胁恐吓他人、在风纪观点中发布违规内容等违规行为，请及时联系我们进行举报。您可直接将举报材料发送至judgement@bilibili.com。</p><p>（案例感想请发布在小黑屋评论区讨论，请勿骚扰被封禁的用户）</p><p>【本次判罚为管理员判定，请注意案件右上无蓝色标记（风纪委员众裁）】</p>"
+                  originTitle: 巅峰赛大乔游走辅助，队友说自家法师湖南卫视都不敢像法师这么演哈哈！
+                  originType: 1
+                  originTypeName: 评论
+                  originUrl: https://www.bilibili.com/video/BV1qK4y1C7dd
+                  publishStatus: 1
+                  punishTime: 1585560309
+                  punishTitle: 在评论中发布传播不实信息
+                  punishType: 2
+                  punishTypeName: 封禁
+                  reasonType: 18
+                  reasonTypeName: 发布传播不实信息
+                  uid: 305542374
+                  uname: 风纪委员会会长零八
+                message: "0"
+                ttl: 1
+  "/x/credit/blocked/list":
+    get:
+      tags:
+        - blackroom
+      summary: 获取封禁用户公示列表
+      description: "来源文档: `docs/blackroom/banlist.md`"
+      operationId: blackroom_get_x_credit_blocked_list
+      "x-bili-doc": docs/blackroom/banlist.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: btype
+          in: query
+          required: false
+          description: "来源筛选；必要性: 非必要；空：全部类型; 0：系统封禁; 1：风纪仲裁（仲裁系统升级后此类型已不再更新）"
+          schema:
+            type: integer
+        - name: otype
+          in: query
+          required: false
+          description: "类型筛选；必要性: 非必要；**见[表2](#表2已知的违规类型代码)**; 默认为0：全部类型"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 公示列表
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: 封禁公示id
+                        uname:
+                          type: string
+                          description: 对象用户名
+                        face:
+                          type: string
+                          description: 对象用户头像url
+                        uid:
+                          type: integer
+                          description: 对象用户mid
+                        originTitle:
+                          type: string
+                          description: 来源标题
+                        blockedRemark:
+                          type: string
+                        originUrl:
+                          type: string
+                          description: 来源url
+                        originContentModify:
+                          type: string
+                          description: 裁决正文
+                        originType:
+                          type: integer
+                          description: "来源类型；**见[表2](#表2已知的违规类型代码)**"
+                        originTypeName:
+                          type: string
+                          description: 来源名
+                        punishTitle:
+                          type: string
+                          description: 公示标题
+                        punishTime:
+                          type: integer
+                          description: 处罚时间；时间戳
+                        punishType:
+                          type: integer
+                          description: 处理手段类型；2：封禁; 3：永久封禁
+                        punishTypeName:
+                          type: string
+                          description: 处理手段名
+                        moralNum:
+                          type: integer
+                          description: 0节操值；被封禁用户节操值均为0
+                        blockedDays:
+                          type: integer
+                          description: 封禁天数；永封为0
+                        publishStatus:
+                          type: integer
+                          description: 1；作用尚不明确
+                        blockedType:
+                          type: integer
+                          description: 处理来源；0：系统封禁; 1：风纪仲裁
+                        blockedForever:
+                          type: integer
+                          description: 是否永封；0：非永封; 1：永封
+                        reasonType:
+                          type: integer
+                          description: "封禁原因类型；**见[表1](#表1已知的封禁原因类型代码总览)**"
+                        reasonTypeName:
+                          type: string
+                          description: 封禁原因类型名称
+                        operatorName:
+                          type: string
+                          description: 空；作用尚不明确
+                        caseId:
+                          type: integer
+                          description: 仲裁信息id；系统封禁时固定为0
+                        ctime:
+                          type: integer
+                          description: 创建时间；时间戳
+                        commentSum:
+                          type: integer
+                          description: 该条目评论数
+  "/x/credit/jury/apply":
+    post:
+      tags:
+        - blackroom
+      summary: "申请加入风纪委员会 - 旧API"
+      description: |-
+        来源文档: `docs/blackroom/jury/action.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: blackroom_post_x_credit_jury_apply
+      deprecated: true
+      "x-bili-doc": docs/blackroom/jury/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP方式必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - access_key
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf 校验失败; 25001：申请等级限制(会员等级<3); 25002：没有实名认证; 25003：90天内有封禁记录; 25013：不能重复申请风纪委资格; 25016：当日风纪委员名额已发完"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/credit/jury/case/opinion":
+    get:
+      tags:
+        - blackroom
+      summary: 获取众议观点
+      description: |-
+        来源文档: `docs/blackroom/jury/judgement_info.md`
+
+        认证方式：Cookie
+      operationId: blackroom_get_x_credit_jury_case_opinion
+      deprecated: true
+      "x-bili-doc": docs/blackroom/jury/judgement_info.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: case_id
+          in: query
+          required: false
+          description: "仲裁案件id；必要性: **必填**"
+          schema:
+            type: string
+        - name: pn
+          in: query
+          required: false
+          description: "必要性: 显示第x页（default = 1）"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "必要性: 每页显示y条观点（Max = 20）（default = 10）"
+          schema:
+            type: integer
+        - name: cid
+          in: query
+          required: true
+          description: "案件id；必要性: 必要"
+          schema:
+            type: integer
+        - name: Cookie
+          in: header
+          required: true
+          description: "Cookie；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      count:
+                        type: integer
+                        description: 观点总数
+                      opinion:
+                        type: array
+                        nullable: true
+                        description: 观点列表
+                        items:
+                          type: object
+                          properties:
+                            mid:
+                              type: integer
+                              description: 用户mid；仅非匿名有此项
+                            face:
+                              type: string
+                              description: 用户头像；仅非匿名有此项
+                            name:
+                              type: string
+                              description: 用户昵称；仅非匿名有此项
+                            opid:
+                              type: integer
+                              description: 观点id
+                            vote:
+                              type: integer
+                              description: "投票选择；**见上表**"
+                            content:
+                              type: string
+                              description: 观点内容
+                            attr:
+                              type: integer
+                              description: 是否匿名；0：匿名; 1：不匿名
+                            hate:
+                              type: integer
+                              description: 喜欢人数
+                            like:
+                              type: integer
+                              description: 不喜欢人数
+                      list:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            anonymous:
+                              type: integer
+                            content:
+                              type: string
+                            face:
+                              type: string
+                            hate:
+                              type: integer
+                            insiders:
+                              type: integer
+                            like:
+                              type: integer
+                            like_status:
+                              type: integer
+                            mid:
+                              type: integer
+                            opid:
+                              type: integer
+                            uname:
+                              type: string
+                            vote:
+                              type: integer
+                            vote_text:
+                              type: string
+                            vote_time:
+                              type: integer
+                      total:
+                        type: integer
+              example:
+                code: 0
+                data:
+                  list:
+                    - anonymous: 1
+                      content: 正常评论
+                      face: http://i0.hdslb.com/bfs/face/e48952d599dbf011c2235239fafa2bf0deccef5a.jpg
+                      hate: 0
+                      insiders: 1
+                      like: 0
+                      like_status: 0
+                      mid: 22006415
+                      opid: 46087379
+                      uname: 匿名用户
+                      vote: 11
+                      vote_text: ""
+                      vote_time: 1661430391
+                    - anonymous: 1
+                      content: 并未发现明显问题。
+                      face: http://i0.hdslb.com/bfs/face/e85d7ab3425d3dd0f0796bd7f945b47ac27ca82a.jpg
+                      hate: 0
+                      insiders: 0
+                      like: 0
+                      like_status: 0
+                      mid: 19243907
+                      opid: 46087280
+                      uname: 匿名用户
+                      vote: 11
+                      vote_text: ""
+                      vote_time: 1661430337
+                  total: 48
+                message: "0"
+                ttl: 1
+  "/x/credit/jury/caseInfo":
+    get:
+      tags:
+        - blackroom
+      summary: 查询案件众裁信息
+      description: "来源文档: `docs/blackroom/jury/judgement_info.md`"
+      operationId: blackroom_get_x_credit_jury_caseInfo
+      "x-bili-doc": docs/blackroom/jury/judgement_info.md
+      "x-bili-status": verified
+      parameters:
+        - name: cid
+          in: query
+          required: true
+          description: "案件id；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    nullable: true
+                    description: 数据本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 案件id
+                      mid:
+                        type: integer
+                        description: 被举报用户mid
+                      status:
+                        type: integer
+                        description: 裁决状态；1：投票中; 2：停止发放; 3：复核中（结案中）; 4：已裁决; 5：待重启; 6：未裁决; 7：冻结中; 8：队列中
+                      originType:
+                        type: integer
+                        description: 来源类型；见「封禁公示」中表
+                      reasonType:
+                        type: integer
+                        description: 原因类型；见「封禁公示」中表
+                      originContent:
+                        type: string
+                        description: 被举报的原文
+                      punishResult:
+                        type: integer
+                        description: 处理结果；0：无; 1：封禁3天; 2：封禁7天; 3：永封; 4：其他封禁天数; 5：封禁15天; 6：仅删除不封禁
+                      judgeType:
+                        type: integer
+                        description: 裁决类型；status=4时有效; 0：未裁决; 1：违规; 2：不违规
+                      originUrl:
+                        type: string
+                        description: 来源url
+                      blockedDays:
+                        type: integer
+                        description: 封禁时间；judgeType=1时有效
+                      putTotal:
+                        type: integer
+                        description: ？？？；作用尚不明确
+                      voteRule:
+                        type: integer
+                        description: 投票不违规人数
+                      voteBreak:
+                        type: integer
+                        description: 投票建议封禁人数
+                      voteDelete:
+                        type: integer
+                        description: 投票建议删除人数
+                      startTime:
+                        type: integer
+                        description: 裁决起始时间；时间戳
+                      endTime:
+                        type: integer
+                        description: 裁决截止时间；时间戳; 未结案固定为24小时
+                      ctime:
+                        type: integer
+                        description: 举报创建时间；时间戳
+                      mtime:
+                        type: integer
+                        description: 开始拉取时间；时间戳
+                      originTitle:
+                        type: string
+                        description: 来源标题
+                      relationId:
+                        type: string
+                        description: "违规关系标识字；{评论rpid}-{违规类型id}-{来源对象id}"
+                      face:
+                        type: string
+                        description: 被举报用户头像url
+                      uname:
+                        type: string
+                        description: 被举报用户昵称
+                      vote:
+                        type: integer
+                        description: 0；固定为0
+                      case_type:
+                        type: integer
+                        description: 众裁类型；0：小众众裁; 1：大众众裁
+              example:
+                code: 0
+                data:
+                  blockedDays: 7
+                  case_type: 0
+                  ctime: 1594464499
+                  endTime: 1594471525
+                  face: http://i2.hdslb.com/bfs/face/e1018566c615059b664dc6eae3a5235c31cd92fe.jpg
+                  id: 1239790
+                  judgeType: 2
+                  mid: 351783425
+                  mtime: 1594471678
+                  originContent: up主，在和平精英里的喷子是霰（xian）弹枪，不是散（san）弹枪。
+                  originTitle: 和平精英揭秘真相68：氪金试水最新抽奖活动，到底是亏了还是赚了？
+                  originType: 1
+                  originUrl: "https://www.bilibili.com/video/BV15x411X7eV/#reply1728344012"
+                  punishResult: 0
+                  putTotal: 272
+                  reasonType: 9
+                  relationId: "1728344012-1-57465308"
+                  startTime: 1594467941
+                  status: 4
+                  uname: 零酱a
+                  vote: 0
+                  voteBreak: 17
+                  voteDelete: 89
+                  voteRule: 409
+                message: "0"
+                ttl: 1
+  "/x/credit/jury/caseList":
+    get:
+      tags:
+        - blackroom
+      summary: 查询案件众裁信息(旧 api)
+      description: |-
+        来源文档: `docs/blackroom/jury/judgement_info.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: blackroom_get_x_credit_jury_caseList
+      deprecated: true
+      "x-bili-doc": docs/blackroom/jury/judgement_info.md
+      "x-bili-sign": app
+      "x-bili-status": deprecated
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+        - name: pn
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "每页显示数量；必要性: 非必要；默认为30; 最大30"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 仲裁记录列表
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: 案件id
+                        mid:
+                          type: integer
+                          description: 被举报用户mid
+                        status:
+                          type: integer
+                          description: 裁决状态；1：投票中; 2：停止发放; 3：复核中（结案中）; 4：已裁决; 5：待重启; 6：未裁决; 7：冻结中; 8：队列中
+                        originType:
+                          type: integer
+                          description: 来源类型；见「封禁公示」中表
+                        reasonType:
+                          type: integer
+                          description: 原因类型；见「封禁公示」中表
+                        originContent:
+                          type: string
+                          description: 被举报的原文
+                        punishResult:
+                          type: integer
+                          description: 处理结果；0：无; 1：封禁3天; 2：封禁7天; 3：永封; 4：其他封禁天数; 5：封禁15天; 6：仅删除不封禁
+                        punishTitle:
+                          type: string
+                          description: 处罚原因
+                        judgeType:
+                          type: integer
+                          description: 裁决类型；status=4时有效; 0：未裁决; 1：违规; 2：不违规
+                        originUrl:
+                          type: string
+                          description: 来源url
+                        blockedDays:
+                          type: integer
+                          description: 封禁时间；judgeType=1时有效
+                        putTotal:
+                          type: integer
+                          description: ？？？；作用尚不明确
+                        voteRule:
+                          type: integer
+                          description: 投票不违规人数
+                        voteBreak:
+                          type: integer
+                          description: 投票建议封禁人数
+                        voteDelete:
+                          type: integer
+                          description: 投票建议删除人数
+                        startTime:
+                          type: integer
+                          description: 裁决起始时间；时间戳
+                        endTime:
+                          type: integer
+                          description: 裁决截止时间；时间戳; 未结案固定为24小时
+                        ctime:
+                          type: integer
+                          description: 举报创建时间；时间戳
+                        mtime:
+                          type: integer
+                          description: 开始拉取时间；时间戳
+                        originTitle:
+                          type: string
+                          description: 来源标题
+                        relationId:
+                          type: string
+                          description: "违规关系标识字；{评论rpid}-{违规类型id}-{来源对象id}"
+                        face:
+                          type: string
+                          description: 被举报用户头像url
+                        uname:
+                          type: string
+                          description: 被举报用户昵称
+                        vote:
+                          type: integer
+                          description: "我的投票；**见上表**"
+                        voteTime:
+                          type: integer
+                          description: 我的裁决时间；毫秒  时间戳
+                        case_type:
+                          type: integer
+                          description: 众裁类型；0：小众众裁; 1：大众众裁
+              example:
+                code: 0
+                data:
+                  - blockedDays: 7
+                    case_type: 0
+                    ctime: 1594528108
+                    endTime: 1594530687
+                    face: http://i1.hdslb.com/bfs/face/d69912bb2a51f08176bcdbf4ba15e4c2b0962ad9.jpg
+                    id: 1241808
+                    judgeType: 1
+                    mid: 298264370
+                    mtime: 1594530802
+                    originContent: 别在发这种傻逼视频了好吗？真要搞到禁摩才甘心。
+                    originTitle: "我这里有记录仪!略略略略略略哈哈哈，干得漂亮!"
+                    originType: 1
+                    originUrl: "https://www.bilibili.com/video/av328669697/#reply3165369965"
+                    punishResult: 6
+                    punishTitle: 在评论中发布引战言论
+                    putTotal: 251
+                    reasonType: 9
+                    relationId: "3165369965-1-328669697"
+                    startTime: 1594528662
+                    status: 4
+                    uname: MyLSTicKnight
+                    vote: 4
+                    voteBreak: 140
+                    voteDelete: 373
+                    voteRule: 14
+                    voteTime: 1594528700000
+                message: "0"
+                ttl: 1
+  "/x/credit/jury/caseObtain":
+    post:
+      tags:
+        - blackroom
+      summary: "拉取新案件 - 旧API"
+      description: |-
+        来源文档: `docs/blackroom/jury/action.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: blackroom_post_x_credit_jury_caseObtain
+      deprecated: true
+      "x-bili-doc": docs/blackroom/jury/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP方式必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - access_key
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 25005：不是风纪委员; 25008：没有案件; 25014：已审满
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 仲裁案件id
+              example:
+                code: 0
+                data:
+                  id: 1239790
+                message: "0"
+                ttl: 1
+  "/x/credit/jury/jury":
+    get:
+      tags:
+        - blackroom
+      summary: 基本数据(旧API)
+      description: "来源文档: `docs/blackroom/jury/base_info.md`"
+      operationId: blackroom_get_x_credit_jury_jury
+      "x-bili-doc": docs/blackroom/jury/base_info.md
+      "x-bili-status": "role-gated"
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值，0 表示成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 响应数据
+  "/x/credit/jury/juryCase":
+    get:
+      tags:
+        - blackroom
+      summary: 获取单个案件信息
+      description: |-
+        来源文档: `docs/blackroom/jury/judgement_info.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: blackroom_get_x_credit_jury_juryCase
+      "x-bili-doc": docs/blackroom/jury/judgement_info.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+        - name: case_id
+          in: query
+          required: true
+          description: "案件id；必要性: 必要"
+          schema:
+            type: string
+        - name: cid
+          in: query
+          required: true
+          description: "案件id；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误; 25010：没有权限查看案件"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 案件id
+                      mid:
+                        type: integer
+                        description: 被举报用户mid
+                      status:
+                        type: integer
+                        description: 裁决状态；1：投票中; 2：停止发放; 3：复核中（结案中）; 4：已裁决; 5：待重启; 6：未裁决; 7：冻结中; 8：队列中
+                      statusTitle:
+                        type: string
+                        description: 封禁时间文字；judgeType=1时有效
+                      originType:
+                        type: integer
+                        description: 来源类型；见「封禁公示」中表
+                      reasonType:
+                        type: integer
+                        description: 原因类型；见「封禁公示」中表
+                      originContent:
+                        type: string
+                        description: 被举报的原文
+                      punishResult:
+                        type: integer
+                        description: 处理结果；0：无; 1：封禁3天; 2：封禁7天; 3：永封; 4：其他封禁天数; 5：封禁15天; 6：仅删除不封禁
+                      punishTitle:
+                        type: string
+                        description: 处罚原因
+                      judgeType:
+                        type: integer
+                        description: 裁决类型；status=4时有效; 0：未裁决; 1：违规; 2：不违规
+                      originUrl:
+                        type: string
+                        description: 来源url
+                      blockedDays:
+                        type: integer
+                        description: 封禁时间；judgeType=1时有效
+                      putTotal:
+                        type: integer
+                        description: ？？？；作用尚不明确
+                      voteRule:
+                        type: integer
+                        description: 投票不违规人数
+                      voteBreak:
+                        type: integer
+                        description: 投票建议封禁人数
+                      voteDelete:
+                        type: integer
+                        description: 投票建议删除人数
+                      startTime:
+                        type: integer
+                        description: 裁决起始时间；时间戳
+                      endTime:
+                        type: integer
+                        description: 裁决截止时间；时间戳; 未结案固定为24小时
+                      ctime:
+                        type: integer
+                        description: 举报创建时间；时间戳
+                      mtime:
+                        type: integer
+                        description: 开始拉取时间；时间戳
+                      originTitle:
+                        type: string
+                        description: 来源标题
+                      relationId:
+                        type: string
+                        description: "违规关系标识字；{评论rpid}-{违规类型id}-{来源对象id}"
+                      face:
+                        type: string
+                        description: 被举报用户头像url
+                      uname:
+                        type: string
+                        description: 被举报用户昵称
+                      vote:
+                        type: integer
+                        description: "我的投票；**见上表**"
+                      case_type:
+                        type: integer
+                        description: 众裁类型；0：小众众裁; 1：大众众裁
+                      avid:
+                        type: integer
+                      case_id:
+                        type: string
+                      case_info:
+                        type: object
+                        properties:
+                          comment:
+                            type: string
+                            nullable: true
+                          comments:
+                            type: string
+                            nullable: true
+                          danmu_img:
+                            type: string
+                          single_danmu:
+                            type: object
+                            properties:
+                              content:
+                                type: string
+                              id_str:
+                                type: string
+                              progress:
+                                type: integer
+                      cid:
+                        type: integer
+                      default_vote:
+                        type: integer
+                      jury_state:
+                        type: integer
+                      my_point:
+                        type: object
+                        properties:
+                          anonymous:
+                            type: integer
+                          content:
+                            type: string
+                          face:
+                            type: string
+                          hate:
+                            type: integer
+                          insiders:
+                            type: integer
+                          like:
+                            type: integer
+                          like_status:
+                            type: integer
+                          mid:
+                            type: integer
+                          opid:
+                            type: integer
+                          uname:
+                            type: string
+                          vote:
+                            type: integer
+                          vote_text:
+                            type: string
+                          vote_time:
+                            type: integer
+                      origin_start:
+                        type: integer
+                      participate:
+                        type: integer
+                      result:
+                        type: integer
+                      result_text:
+                        type: string
+                      title:
+                        type: string
+                      vote_cd:
+                        type: integer
+                      vote_info:
+                        type: object
+                        properties:
+                          all_count:
+                            type: integer
+                          counts:
+                            type: array
+                            items:
+                              type: integer
+                          insiders_counts:
+                            type: array
+                            items:
+                              type: integer
+                      vote_items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            vote:
+                              type: integer
+                            vote_text:
+                              type: string
+              example:
+                code: 0
+                data:
+                  avid: 727792866
+                  case_id: AC2SiaD8jlrL
+                  case_info:
+                    comment: null
+                    comments: null
+                    danmu_img: ""
+                    single_danmu:
+                      content: 这守门员干啥呢？给块骨头我家狗都比他防的好
+                      id_str: "1086612690354524160"
+                      progress: 27859
+                  case_type: 3
+                  cid: 756815216
+                  default_vote: 4
+                  jury_state: 1
+                  my_point:
+                    anonymous: 0
+                    content: ""
+                    face: http://i0.hdslb.com/bfs/face/e48952d599dbf011c2235239fafa2bf0deccef5a.jpg
+                    hate: 0
+                    insiders: 1
+                    like: 0
+                    like_status: 0
+                    mid: 10001
+                    opid: 10001
+                    uname: 风纪委员用户名
+                    vote: 3
+                    vote_text: 不合适
+                    vote_time: 1663655000
+                  origin_start: 0
+                  participate: 1
+                  result: 3
+                  result_text: 不合适
+                  status: 1
+                  title: “国家队”守门员和朋友打赌，谁能在湿滑的地面踢进足球就送美刀
+                  vote_cd: -1
+                  vote_info:
+                    all_count: 306
+                    counts:
+                      - 90
+                      - 33
+                      - 177
+                    insiders_counts:
+                      - 245
+                      - 61
+                  vote_items:
+                    - vote: 1
+                      vote_text: 合适
+                    - vote: 2
+                      vote_text: 一般
+                    - vote: 3
+                      vote_text: 不合适
+                message: "0"
+                ttl: 1
+  "/x/credit/jury/kpi":
+    get:
+      tags:
+        - blackroom
+      summary: 统计信息(旧API)
+      description: |-
+        来源文档: `docs/blackroom/jury/base_info.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: blackroom_get_x_credit_jury_kpi
+      "x-bili-doc": docs/blackroom/jury/base_info.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 数据本体
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: "0"
+                        mid:
+                          type: integer
+                          description: 用户id
+                        number:
+                          type: integer
+                          description: 风纪委员编号
+                        day:
+                          type: integer
+                          description: 数据生成时间（也是任期结束时间）；时间戳，精确到秒
+                        rate:
+                          type: integer
+                          description: 任期完成度；1=A；2=S；3=S+；4=S++
+                        rank:
+                          type: integer
+                          description: 尚不明确
+                        rankper:
+                          type: integer
+                          description: 尚不明确
+                        rankTotal:
+                          type: integer
+                          description: 尚不明确
+                        point:
+                          type: integer
+                          description: "32767"
+                        activeDays:
+                          type: integer
+                          description: 活跃天数
+                        voteTotal:
+                          type: integer
+                          description: 投票总数
+                        voteRadio:
+                          type: integer
+                          description: 投中率
+                        blockedTotal:
+                          type: integer
+                          description: 尚不明确
+                        termStart:
+                          type: integer
+                          description: 任期开始时间；时间戳，精确到秒
+                        termEnd:
+                          type: integer
+                          description: 任期结束时间（数据生成时间一致）；时间戳，精确到秒
+                        opinion_likes:
+                          type: integer
+                          description: 观点获赞
+              example:
+                code: 0
+                data:
+                  - activeDays: 23
+                    blockedTotal: 0
+                    day: 1539792000
+                    id: 0
+                    mid: 114343368
+                    number: 199046
+                    opinion_likes: 18
+                    point: 32767
+                    rank: 0
+                    rankTotal: 39584
+                    rankper: 1
+                    rate: 1
+                    termEnd: 1539792000
+                    termStart: 1537200000
+                    voteRadio: 0
+                    voteTotal: 422
+                message: "0"
+                ttl: 1
+  "/x/credit/jury/requirement":
+    get:
+      tags:
+        - blackroom
+      summary: 检查申请风纪委员会资格
+      description: |-
+        来源文档: `docs/blackroom/jury/base_info.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+
+        接口备注: (旧版）
+      operationId: blackroom_get_x_credit_jury_requirement
+      deprecated: true
+      "x-bili-doc": docs/blackroom/jury/base_info.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      blocked:
+                        type: boolean
+                        description: "是否被封禁；true：是; false：否; **下同**"
+                      cert:
+                        type: boolean
+                        description: 是否实名认证
+                      level:
+                        type: boolean
+                        description: "等级是否>=4；新版无该字段"
+                      rule:
+                        type: boolean
+                        description: 是否90天内无违规
+              example:
+                code: 0
+                data:
+                  blocked: false
+                  cert: true
+                  rule: true
+                message: "0"
+                ttl: 1
+  "/x/credit/jury/vote":
+    post:
+      tags:
+        - blackroom
+      summary: "进行仲裁投票 - 旧API"
+      description: |-
+        来源文档: `docs/blackroom/jury/action.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: blackroom_post_x_credit_jury_vote
+      deprecated: true
+      "x-bili-doc": docs/blackroom/jury/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                cid:
+                  type: integer
+                  description: "案件id；必要性: 必要"
+                vote:
+                  type: integer
+                  description: "投票类型；必要性: 必要；见「[众裁信息](judgement_info.md)」中表"
+                content:
+                  type: string
+                  description: "理由；必要性: 非必要；见「[众裁信息](judgement_info.md)」中表"
+                likes:
+                  type: integer
+                  description: "支持的观点；必要性: 非必要"
+                hates:
+                  type: integer
+                  description: "反对的观点；必要性: 非必要"
+                attr:
+                  type: integer
+                  description: "是否匿名；必要性: 非必要；0：匿名; 1：不匿名"
+                apply_type:
+                  type: integer
+                  description: "是否更改原因；必要性: 非必要；0：保持原来原因; 1：投票给新原因"
+                origin_reason:
+                  type: integer
+                  description: "原始原因；必要性: 非必要；见「封禁公示」中表"
+                apply_reason:
+                  type: integer
+                  description: "新原因；必要性: 非必要；见「封禁公示」中表"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - cid
+                - vote
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：未登录; -111：csrf 错误; -400：请求错误（投票类型错误）; 25005：不是风纪委员; 25009： 案件不存在; 25011：投票类型错误; 25012：重复投票"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/credit/v2/jury/apply":
+    post:
+      tags:
+        - blackroom
+      summary: 申请加入风纪委员会
+      description: |-
+        来源文档: `docs/blackroom/jury/action.md`
+
+        认证方式：Cookie
+      operationId: blackroom_post_x_credit_v2_jury_apply
+      "x-bili-doc": docs/blackroom/jury/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                csrf:
+                  type: string
+                  description: "cookie中bili_jct的值；必要性: 必要"
+              required:
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf 校验失败; 25001：申请等级限制(会员等级<3); 25002：没有实名认证; 25003：90天内有封禁记录; 25013：不能重复申请风纪委资格; 25016：当日风纪委员名额已发完"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/credit/v2/jury/case/info":
+    get:
+      tags:
+        - blackroom
+      summary: 获取单个案件信息
+      description: |-
+        来源文档: `docs/blackroom/jury/judgement_info.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: blackroom_get_x_credit_v2_jury_case_info
+      "x-bili-doc": docs/blackroom/jury/judgement_info.md
+      "x-bili-sign": app
+      "x-bili-status": "role-gated"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+        - name: case_id
+          in: query
+          required: true
+          description: "案件id；必要性: 必要"
+          schema:
+            type: string
+        - name: cid
+          in: query
+          required: true
+          description: "案件id；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误; 25010：没有权限查看案件"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 案件id
+                      mid:
+                        type: integer
+                        description: 被举报用户mid
+                      status:
+                        type: integer
+                        description: 裁决状态；1：投票中; 2：停止发放; 3：复核中（结案中）; 4：已裁决; 5：待重启; 6：未裁决; 7：冻结中; 8：队列中
+                      statusTitle:
+                        type: string
+                        description: 封禁时间文字；judgeType=1时有效
+                      originType:
+                        type: integer
+                        description: 来源类型；见「封禁公示」中表
+                      reasonType:
+                        type: integer
+                        description: 原因类型；见「封禁公示」中表
+                      originContent:
+                        type: string
+                        description: 被举报的原文
+                      punishResult:
+                        type: integer
+                        description: 处理结果；0：无; 1：封禁3天; 2：封禁7天; 3：永封; 4：其他封禁天数; 5：封禁15天; 6：仅删除不封禁
+                      punishTitle:
+                        type: string
+                        description: 处罚原因
+                      judgeType:
+                        type: integer
+                        description: 裁决类型；status=4时有效; 0：未裁决; 1：违规; 2：不违规
+                      originUrl:
+                        type: string
+                        description: 来源url
+                      blockedDays:
+                        type: integer
+                        description: 封禁时间；judgeType=1时有效
+                      putTotal:
+                        type: integer
+                        description: ？？？；作用尚不明确
+                      voteRule:
+                        type: integer
+                        description: 投票不违规人数
+                      voteBreak:
+                        type: integer
+                        description: 投票建议封禁人数
+                      voteDelete:
+                        type: integer
+                        description: 投票建议删除人数
+                      startTime:
+                        type: integer
+                        description: 裁决起始时间；时间戳
+                      endTime:
+                        type: integer
+                        description: 裁决截止时间；时间戳; 未结案固定为24小时
+                      ctime:
+                        type: integer
+                        description: 举报创建时间；时间戳
+                      mtime:
+                        type: integer
+                        description: 开始拉取时间；时间戳
+                      originTitle:
+                        type: string
+                        description: 来源标题
+                      relationId:
+                        type: string
+                        description: "违规关系标识字；{评论rpid}-{违规类型id}-{来源对象id}"
+                      face:
+                        type: string
+                        description: 被举报用户头像url
+                      uname:
+                        type: string
+                        description: 被举报用户昵称
+                      vote:
+                        type: integer
+                        description: "我的投票；**见上表**"
+                      case_type:
+                        type: integer
+                        description: 众裁类型；0：小众众裁; 1：大众众裁
+                      avid:
+                        type: integer
+                      case_id:
+                        type: string
+                      case_info:
+                        type: object
+                        properties:
+                          comment:
+                            type: string
+                            nullable: true
+                          comments:
+                            type: string
+                            nullable: true
+                          danmu_img:
+                            type: string
+                          single_danmu:
+                            type: object
+                            properties:
+                              content:
+                                type: string
+                              id_str:
+                                type: string
+                              progress:
+                                type: integer
+                      cid:
+                        type: integer
+                      default_vote:
+                        type: integer
+                      jury_state:
+                        type: integer
+                      my_point:
+                        type: object
+                        properties:
+                          anonymous:
+                            type: integer
+                          content:
+                            type: string
+                          face:
+                            type: string
+                          hate:
+                            type: integer
+                          insiders:
+                            type: integer
+                          like:
+                            type: integer
+                          like_status:
+                            type: integer
+                          mid:
+                            type: integer
+                          opid:
+                            type: integer
+                          uname:
+                            type: string
+                          vote:
+                            type: integer
+                          vote_text:
+                            type: string
+                          vote_time:
+                            type: integer
+                      origin_start:
+                        type: integer
+                      participate:
+                        type: integer
+                      result:
+                        type: integer
+                      result_text:
+                        type: string
+                      title:
+                        type: string
+                      vote_cd:
+                        type: integer
+                      vote_info:
+                        type: object
+                        properties:
+                          all_count:
+                            type: integer
+                          counts:
+                            type: array
+                            items:
+                              type: integer
+                          insiders_counts:
+                            type: array
+                            items:
+                              type: integer
+                      vote_items:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            vote:
+                              type: integer
+                            vote_text:
+                              type: string
+              example:
+                code: 0
+                data:
+                  avid: 727792866
+                  case_id: AC2SiaD8jlrL
+                  case_info:
+                    comment: null
+                    comments: null
+                    danmu_img: ""
+                    single_danmu:
+                      content: 这守门员干啥呢？给块骨头我家狗都比他防的好
+                      id_str: "1086612690354524160"
+                      progress: 27859
+                  case_type: 3
+                  cid: 756815216
+                  default_vote: 4
+                  jury_state: 1
+                  my_point:
+                    anonymous: 0
+                    content: ""
+                    face: http://i0.hdslb.com/bfs/face/e48952d599dbf011c2235239fafa2bf0deccef5a.jpg
+                    hate: 0
+                    insiders: 1
+                    like: 0
+                    like_status: 0
+                    mid: 10001
+                    opid: 10001
+                    uname: 风纪委员用户名
+                    vote: 3
+                    vote_text: 不合适
+                    vote_time: 1663655000
+                  origin_start: 0
+                  participate: 1
+                  result: 3
+                  result_text: 不合适
+                  status: 1
+                  title: “国家队”守门员和朋友打赌，谁能在湿滑的地面踢进足球就送美刀
+                  vote_cd: -1
+                  vote_info:
+                    all_count: 306
+                    counts:
+                      - 90
+                      - 33
+                      - 177
+                    insiders_counts:
+                      - 245
+                      - 61
+                  vote_items:
+                    - vote: 1
+                      vote_text: 合适
+                    - vote: 2
+                      vote_text: 一般
+                    - vote: 3
+                      vote_text: 不合适
+                message: "0"
+                ttl: 1
+  "/x/credit/v2/jury/case/list":
+    get:
+      tags:
+        - blackroom
+      summary: 查询我的众裁记录
+      description: |-
+        来源文档: `docs/blackroom/jury/judgement_info.md`
+
+        认证方式：Cookie
+      operationId: blackroom_get_x_credit_v2_jury_case_list
+      "x-bili-doc": docs/blackroom/jury/judgement_info.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: pn
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "每页显示数量；必要性: 非必要；默认为30; 最大30"
+          schema:
+            type: integer
+        - name: cookie
+          in: header
+          required: true
+          description: "必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      list:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            case_id:
+                              type: string
+                            case_type:
+                              type: integer
+                            status:
+                              type: integer
+                            vote:
+                              type: integer
+                            vote_text:
+                              type: string
+                            vote_time:
+                              type: integer
+                      total:
+                        type: integer
+                  data.total:
+                    type: integer
+                    description: 仲裁案例数
+                  data.list:
+                    type: array
+                    description: 仲裁记录列表
+                    items:
+                      type: object
+              example:
+                code: 0
+                data:
+                  list:
+                    - case_id: AC2sOiNenwj1
+                      case_type: 4
+                      status: 1
+                      vote: 11
+                      vote_text: 好
+                      vote_time: 1662700609
+                  total: 5428
+                message: "0"
+                ttl: 1
+  "/x/credit/v2/jury/case/next":
+    get:
+      tags:
+        - blackroom
+      summary: 拉取新案件
+      description: |-
+        来源文档: `docs/blackroom/jury/action.md`
+
+        认证方式：Cookie
+      operationId: blackroom_get_x_credit_v2_jury_case_next
+      "x-bili-doc": docs/blackroom/jury/action.md
+      "x-bili-status": "role-gated"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: Cookie
+          in: header
+          required: true
+          description: "Cookie；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功; 25006：风纪委员资格已过期; 25008：没有案件; 25014：已审满
+                  message:
+                    type: string
+                    description: 信息；默认为0，当code不为0时，显示错误信息
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      case_id:
+                        type: string
+                        description: 仲裁案件id
+              example:
+                code: 0
+                data:
+                  case_id: AC2m4HlrIrHv
+                message: "0"
+                ttl: 1
+  "/x/credit/v2/jury/case/opinion":
+    get:
+      tags:
+        - blackroom
+      summary: 获取众议观点
+      description: |-
+        来源文档: `docs/blackroom/jury/judgement_info.md`
+
+        认证方式：Cookie
+      operationId: blackroom_get_x_credit_v2_jury_case_opinion
+      deprecated: true
+      "x-bili-doc": docs/blackroom/jury/judgement_info.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: case_id
+          in: query
+          required: false
+          description: "仲裁案件id；必要性: **必填**"
+          schema:
+            type: string
+        - name: pn
+          in: query
+          required: false
+          description: "必要性: 显示第x页（default = 1）"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "必要性: 每页显示y条观点（Max = 20）（default = 10）"
+          schema:
+            type: integer
+        - name: cid
+          in: query
+          required: true
+          description: "案件id；必要性: 必要"
+          schema:
+            type: integer
+        - name: Cookie
+          in: header
+          required: true
+          description: "Cookie；必要性: 必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      count:
+                        type: integer
+                        description: 观点总数
+                      opinion:
+                        type: array
+                        nullable: true
+                        description: 观点列表
+                        items:
+                          type: object
+                          properties:
+                            mid:
+                              type: integer
+                              description: 用户mid；仅非匿名有此项
+                            face:
+                              type: string
+                              description: 用户头像；仅非匿名有此项
+                            name:
+                              type: string
+                              description: 用户昵称；仅非匿名有此项
+                            opid:
+                              type: integer
+                              description: 观点id
+                            vote:
+                              type: integer
+                              description: "投票选择；**见上表**"
+                            content:
+                              type: string
+                              description: 观点内容
+                            attr:
+                              type: integer
+                              description: 是否匿名；0：匿名; 1：不匿名
+                            hate:
+                              type: integer
+                              description: 喜欢人数
+                            like:
+                              type: integer
+                              description: 不喜欢人数
+                      list:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            anonymous:
+                              type: integer
+                            content:
+                              type: string
+                            face:
+                              type: string
+                            hate:
+                              type: integer
+                            insiders:
+                              type: integer
+                            like:
+                              type: integer
+                            like_status:
+                              type: integer
+                            mid:
+                              type: integer
+                            opid:
+                              type: integer
+                            uname:
+                              type: string
+                            vote:
+                              type: integer
+                            vote_text:
+                              type: string
+                            vote_time:
+                              type: integer
+                      total:
+                        type: integer
+              example:
+                code: 0
+                data:
+                  list:
+                    - anonymous: 1
+                      content: 正常评论
+                      face: http://i0.hdslb.com/bfs/face/e48952d599dbf011c2235239fafa2bf0deccef5a.jpg
+                      hate: 0
+                      insiders: 1
+                      like: 0
+                      like_status: 0
+                      mid: 22006415
+                      opid: 46087379
+                      uname: 匿名用户
+                      vote: 11
+                      vote_text: ""
+                      vote_time: 1661430391
+                    - anonymous: 1
+                      content: 并未发现明显问题。
+                      face: http://i0.hdslb.com/bfs/face/e85d7ab3425d3dd0f0796bd7f945b47ac27ca82a.jpg
+                      hate: 0
+                      insiders: 0
+                      like: 0
+                      like_status: 0
+                      mid: 19243907
+                      opid: 46087280
+                      uname: 匿名用户
+                      vote: 11
+                      vote_text: ""
+                      vote_time: 1661430337
+                  total: 48
+                message: "0"
+                ttl: 1
+  "/x/credit/v2/jury/jury":
+    get:
+      tags:
+        - blackroom
+      summary: 基本数据
+      description: |-
+        来源文档: `docs/blackroom/jury/base_info.md`
+
+        认证方式：Cookie（SESSDATA）或 APP
+      operationId: blackroom_get_x_credit_v2_jury_jury
+      "x-bili-doc": docs/blackroom/jury/base_info.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP 登录 Token；必要性: APP 方式必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      allow_apply:
+                        type: boolean
+                        description: true；尚不明确（用户从未担任风纪委员时也为 true）
+                      apply_status:
+                        type: integer
+                        description: "任期审核状态；-1 资格失效，且未申请; 0 刚申请连任时; 5 申请后，等待审核; 3 申请连任成功，status 为 1"
+                      case_total:
+                        type: integer
+                        description: 总众裁数
+                      err_msg:
+                        type: string
+                        description: 空；尚不明确
+                      face:
+                        type: string
+                        description: 用户头像 url
+                      status:
+                        type: integer
+                        description: 当前资格状态；0 未曾拥有资格; 1 任期内; 2 资格失效
+                      term_end:
+                        type: integer
+                        description: 任期结束时间；时间戳（秒级），无任期时为 0
+                      uname:
+                        type: string
+                        description: 用户昵称
+  "/x/credit/v2/jury/kpi":
+    get:
+      tags:
+        - blackroom
+      summary: 统计信息
+      description: |-
+        来源文档: `docs/blackroom/jury/base_info.md`
+
+        认证方式：Cookie
+      operationId: blackroom_get_x_credit_v2_jury_kpi
+      "x-bili-doc": docs/blackroom/jury/base_info.md
+      "x-bili-status": "role-gated"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: term_id
+          in: query
+          required: false
+          description: "任期 id；必要性: 可不传此参数或将值留空或设为0；未传参或留空时，**只**返回最近一次已结束的任期的数据"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; 25018：不能进行此操作（还没有成为新风纪委员，或传入了不属于你的term_id）"
+                  message:
+                    type: string
+                    description: 信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      mid:
+                        type: integer
+                        description: 用户 UID
+                      uname:
+                        type: string
+                        description: 留空
+                      face:
+                        type: string
+                        description: 留空
+                      term_id:
+                        type: integer
+                        description: 任期 ID；未传入term_id时，返回的是最近一次已结束的任期的id
+                      term_start:
+                        type: integer
+                        description: 任期开始时间；时间戳，精确到秒
+                      term_end:
+                        type: integer
+                        description: 任期结束时间；时间戳，精确到秒
+                      case_total:
+                        type: integer
+                        description: 任内总投票数
+                      active_days:
+                        type: integer
+                        description: 活跃天数
+                      like_num:
+                        type: integer
+                        description: 发表观点，被点赞数
+                      accuracy_rate:
+                        type: integer
+                        description: 投中率；所选观点与大多数风纪委员一致，记为一次“投中”
+                      pass:
+                        type: integer
+                        description: 任期是否合格；0 不合格; 1 合格
+                      status:
+                        type: integer
+                        description: 当前资格状态；0 未曾拥有资格; 1 任期内; 2 资格失效
+                      apply_status:
+                        type: integer
+                        description: "当前资格申请状态；-1 资格失效，且未申请; 0 刚申请连任时; 5 申请后，等待审核; 3 申请连任成功，status 为 1"
+                      prev_term_id:
+                        type: integer
+                        description: 上一任期的任期 ID；新版风纪委员启用后的第一个任期，此项的值为 0
+                      next_term_id:
+                        type: integer
+                        description: 下一任期的任期 ID；若当前任期尚未结束，此项的值为 0
+                      rewards:
+                        type: object
+                        description: 任期奖励；有pendant和coin两个子项
+                        properties:
+                          coin:
+                            type: integer
+                          pendant:
+                            type: integer
+                      rewards.pendant:
+                        type: integer
+                        description: 头像挂件礼包 ID；合格后一般为 1，不合格为 0
+                      rewards.coin:
+                        type: integer
+                        description: 硬币礼包 ID；合格后一般为 3，不合格为 0
+              example:
+                code: 0
+                data:
+                  accuracy_rate: 74
+                  active_days: 30
+                  apply_status: 3
+                  case_total: 591
+                  face: ""
+                  like_num: 0
+                  mid: 10001
+                  next_term_id: 0
+                  pass: 1
+                  prev_term_id: 300007
+                  rewards:
+                    coin: 3
+                    pendant: 1
+                  status: 1
+                  term_end: 1671690000
+                  term_id: 300009
+                  term_start: 1669100000
+                  uname: ""
+                message: "0"
+                ttl: 1
+  "/x/credit/v2/jury/requirement":
+    get:
+      tags:
+        - blackroom
+      summary: 检查申请风纪委员会资格
+      description: |-
+        来源文档: `docs/blackroom/jury/base_info.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+
+        接口备注: (新版)
+      operationId: blackroom_get_x_credit_v2_jury_requirement
+      "x-bili-doc": docs/blackroom/jury/base_info.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      blocked:
+                        type: boolean
+                        description: "是否被封禁；true：是; false：否; **下同**"
+                      cert:
+                        type: boolean
+                        description: 是否实名认证
+                      level:
+                        type: boolean
+                        description: "等级是否>=4；新版无该字段"
+                      rule:
+                        type: boolean
+                        description: 是否90天内无违规
+              example:
+                code: 0
+                data:
+                  blocked: false
+                  cert: true
+                  rule: true
+                message: "0"
+                ttl: 1
+  "/x/credit/v2/jury/vote":
+    post:
+      tags:
+        - blackroom
+      summary: 进行仲裁投票
+      description: |-
+        来源文档: `docs/blackroom/jury/action.md`
+
+        认证方式：Cookie
+      operationId: blackroom_post_x_credit_v2_jury_vote
+      "x-bili-doc": docs/blackroom/jury/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                case_id:
+                  type: string
+                  description: "案件id；必要性: 必要"
+                vote:
+                  type: integer
+                  description: "投票类型；必要性: 必要；见「[众裁信息](judgement_info.md)」中表"
+                insiders:
+                  type: integer
+                  description: "是否观看此类视频；必要性: 非必要；默认值为0; 见「[众裁信息](judgement_info.md)」中表"
+                content:
+                  type: string
+                  description: "理由；必要性: 非必要"
+                anonymous:
+                  type: integer
+                  description: "是否匿名；必要性: 非必要；默认值为0; 0：不匿名; 1：匿名"
+                csrf:
+                  type: string
+                  description: "cookie中bili_jct的值；必要性: 必要"
+              required:
+                - case_id
+                - vote
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：未登录; -111：csrf 错误; -400：请求错误（投票类型错误）; 25005：不是风纪委员; 25011：投票类型错误; 25018：不能进行此操作; ; *注：新版本对于一个不存在的case_id，不会报错。*"
+                  message:
+                    type: string
+                    description: 信息；默认为0
+                  ttl:
+                    type: integer
+                    description: 1；作用尚不明确
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

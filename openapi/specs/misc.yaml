@@ -1,0 +1,664 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - misc"
+  version: 1.0.0
+  description: 杂项接口（时间戳、buvid、bili_ticket、短链等）
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: misc
+    description: 杂项接口（时间戳、buvid、bili_ticket、短链等）
+paths:
+  "/bapis/bilibili.api.ticket.v1.Ticket/GenWebTicket":
+    post:
+      tags:
+        - misc
+      summary: 接口
+      description: |-
+        来源文档: `docs/misc/sign/bili_ticket.md`
+
+        鉴权方式: 请求头 `Referer` 为空或 `.bilibili.com` 子域下任意页
+
+        Referer 说明: 鉴权方式: 请求头 `Referer` 为空或 `.bilibili.com` 子域下任意页
+      operationId: misc_post_bapis_bilibili_api_ticket_v1_Ticket_GenWebTicket
+      "x-bili-doc": docs/misc/sign/bili_ticket.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: key_id
+          in: query
+          required: true
+          description: "ec02；必要性: 必要"
+          schema:
+            type: string
+        - name: hexsign
+          in: query
+          required: true
+          description: "由 hmac_sha256 算法计算的 hexsign 值；必要性: 必要"
+          schema:
+            type: string
+        - name: "context[ts]"
+          in: query
+          required: true
+          description: "UNIX 秒级时间戳；必要性: 必要"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: false
+          description: "cookie 中的 bili_jct 值；必要性: 非必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; 400: 参数错误"
+                  message:
+                    type: string
+                    description: "返回消息；OK: 成功"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      ticket:
+                        type: string
+                        description: bili_ticket
+                      created_at:
+                        type: integer
+                        description: 创建时间；UNIX 秒级时间戳
+                      ttl:
+                        type: integer
+                        description: 有效时长；259200 秒 (3 天)
+                      context:
+                        type: object
+                        description: 空
+                      nav:
+                        type: object
+                        description: "wbi_img 相关；参见 [WBI 签名](./wbi.md)"
+                        properties:
+                          img:
+                            type: string
+                            description: "img_key 值；参见 [WBI 签名](./wbi.md)"
+                          sub:
+                            type: string
+                            description: "sub_key 值；参见 [WBI 签名](./wbi.md)"
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                data:
+                  context: {}
+                  created_at: 1723433820
+                  nav:
+                    img: https://i0.hdslb.com/bfs/wbi/7cd084941338484aae1ad9425b84077c.png
+                    sub: https://i0.hdslb.com/bfs/wbi/4932caff0ff746eab6f01bf08b70ac45.png
+                  ticket: "eyJhbGciOiJIUzI1NiIsImtpZCI6InMwMyIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjM2OTMwODAsImlhdCI6MTcyMzQzMzgyMCwicGx0IjotMX0.efOwv7i4m0ykABrXEDHGAechU2AByMcP_-3EYpQrNKs"
+                  ttl: 259200
+                message: OK
+                ttl: 1
+  "/serverdate.js":
+    servers:
+      - url: https://interface.bilibili.com
+    get:
+      tags:
+        - misc
+      summary: 获取服务器端UTC时间
+      description: "来源文档: `docs/misc/time_stamp.md`"
+      operationId: misc_get_interface_serverdate_js
+      "x-bili-doc": docs/misc/time_stamp.md
+      "x-bili-status": verified
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值，0 表示成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 响应数据
+  "/x/click-interface/click/now":
+    get:
+      tags:
+        - misc
+      summary: 获取当前时间戳
+      description: "来源文档: `docs/misc/time_stamp.md`"
+      operationId: misc_get_x_click_interface_click_now
+      "x-bili-doc": docs/misc/time_stamp.md
+      "x-bili-status": verified
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      now:
+                        type: integer
+                        description: 当前的时间戳
+              example:
+                code: 0
+                data:
+                  now: 1592666471
+                message: "0"
+                ttl: 1
+  "/x/frontend/finger/spi":
+    get:
+      tags:
+        - misc
+      summary: 接口获取 buvid3 / buvid4
+      description: "来源文档: `docs/misc/buvid3_4.md`"
+      operationId: misc_get_x_frontend_finger_spi
+      "x-bili-doc": docs/misc/buvid3_4.md
+      "x-bili-status": verified
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: "信息；ok: 成功"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      b_3:
+                        type: string
+                        description: buvid3；需手动存放至 cookie 中
+                      b_4:
+                        type: string
+                        description: buvid4；同上
+              example:
+                code: 0
+                data:
+                  b_3: "D9656DA8-9BEF-F464-5B72-C4849AFD336379044infoc"
+                  b_4: "F6E0FD4B-520C-1902-4F7B-E461D8D1F5AB79044-024072309-666onEZSnlHVPjoRp4kDYg=="
+                message: ok
+  "/x/gaia-vgate/v1/register":
+    post:
+      tags:
+        - misc
+      summary: "接口列表 - 从 v_voucher 申请 captcha"
+      description: "来源文档: `docs/misc/sign/v_voucher.md`"
+      operationId: misc_post_x_gaia_vgate_v1_register
+      "x-bili-doc": docs/misc/sign/v_voucher.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                csrf:
+                  type: string
+                  description: "CSRF Token (位于 Cookie 的 bili_jct)；必要性: 非必要"
+                v_voucher:
+                  type: string
+                  description: "v_voucher；必要性: 必要"
+              required:
+                - v_voucher
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; 100000: 验证码获取失败"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      type:
+                        type: string
+                        description: 验证码类型；目前只有 geetest
+                      token:
+                        type: string
+                        description: 验证码 token；用于验证
+                      geetest:
+                        type: object
+                        description: 极验信息；若为 null 则说明该风控无法通过 captcha 解除
+                        properties:
+                          gt:
+                            type: string
+                            description: 极验id；一般为固定值
+                          challenge:
+                            type: string
+                            description: 极验KEY；由B站后端产生用于人机验证
+                      biliword:
+                        type: string
+                        nullable: true
+                      phone:
+                        type: string
+                        nullable: true
+                      sms:
+                        type: string
+                        nullable: true
+              example:
+                code: 0
+                data:
+                  biliword: null
+                  geetest:
+                    challenge: 85118f8714875ca4c6d5641bb0ce9ddf
+                    gt: ac597a4506fee079629df5d8b66dd4fe
+                  phone: null
+                  sms: null
+                  token: e7abdb050c3d4609979f1685137e3bc0
+                  type: geetest
+                message: "0"
+                ttl: 1
+  "/x/gaia-vgate/v1/validate":
+    post:
+      tags:
+        - misc
+      summary: 从验证结果获取 grisk_id
+      description: "来源文档: `docs/misc/sign/v_voucher.md`"
+      operationId: misc_post_x_gaia_vgate_v1_validate
+      "x-bili-doc": docs/misc/sign/v_voucher.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                csrf:
+                  type: string
+                  description: "CSRF Token (位于 Cookie 的 bili_jct)；必要性: 非必要；若登陆则必要"
+                challenge:
+                  type: string
+                  description: "验证码 challenge；必要性: 必要"
+                token:
+                  type: string
+                  description: "验证码 token；必要性: 必要"
+                validate:
+                  type: string
+                  description: "验证结果 validate；必要性: 必要"
+                seccode:
+                  type: string
+                  description: "验证结果 seccode；必要性: 必要"
+              required:
+                - challenge
+                - token
+                - validate
+                - seccode
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -111: csrf 校验失败; 100003: 验证码过期"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      is_valid:
+                        type: integer
+                        description: 验证结果；1：验证成功
+                      grisk_id:
+                        type: string
+                        description: gaia_vtoken；用于恢复正常访问
+              example:
+                code: 0
+                data:
+                  grisk_id: 2e91cf2b67172ca8432fe7c9ab66a5c4
+                  is_valid: 1
+                message: "0"
+                ttl: 1
+  "/x/report/click/now":
+    get:
+      tags:
+        - misc
+      summary: 获取当前时间戳
+      description: "来源文档: `docs/misc/time_stamp.md`"
+      operationId: misc_get_x_report_click_now
+      "x-bili-doc": docs/misc/time_stamp.md
+      "x-bili-status": "dry-probed-alive"
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      now:
+                        type: integer
+                        description: 当前的时间戳
+              example:
+                code: 0
+                data:
+                  now: 1592666471
+                message: "0"
+                ttl: 1
+  "/x/share/click":
+    servers:
+      - url: https://api.biliapi.net
+      - url: https://api.bilibili.com
+    post:
+      tags:
+        - misc
+      summary: "生成 - 任意短链"
+      description: |-
+        来源文档: `docs/misc/b23tv.md`
+
+        认证方式: 仅APP, 但实际上形同虚设
+      operationId: misc_post_x_share_click
+      "x-bili-doc": docs/misc/b23tv.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                buvid:
+                  type: string
+                  description: "设备 BUVID；必要性: 必要；实际任意非空字符串即可"
+                build:
+                  type: integer
+                  description: "客户端版本号；必要性: 必要；大于 5520400 的任意有效整数, 如 7710300"
+                platform:
+                  type: string
+                  description: "客户端平台；必要性: 必要；实际任意非空字符串即可"
+                share_channel:
+                  type: string
+                  description: "分享方式?；必要性: 必要；COPY"
+                share_mode:
+                  type: integer
+                  description: "分享模式?；必要性: 必要；任意有效正整数, 常见 1, 3, 4"
+                share_id:
+                  type: string
+                  description: "分享 ID；必要性: 必要；见下方对照表"
+                oid:
+                  type: integer
+                  description: "对象 ID；必要性: 必要；见下方对照表"
+                object_extra_fields:
+                  type: object
+                  description: "额外字段?；必要性: 非必要；如 {\"jumpfrom_id\":30104} {\"epid\":\"409808\",\"cid\":\"1398781253\"} {\"season_type\":\"1\",\"season_id\":\"39481\",\"epid\":\"425006\",\"dubbing_support\":false,\"background_audio\":false,\"role_audio_list\":false}"
+                panel_type:
+                  type: integer
+                  description: "面板类型?；必要性: 非必要；1"
+                share_title:
+                  type: string
+                  description: "分享标题?；必要性: 非必要；分享标题"
+                share_content:
+                  type: string
+                  description: "分享内容?；必要性: 非必要；分享内容, 当 oid 存在时无意义<s>(可是 oid 不可能不存在啊)</s>"
+                share_origin:
+                  type: string
+                  description: "分享来源?；必要性: 非必要；如 vinfo_share dynamic vertical-three-point-panel vinfo_player"
+                share_pattern:
+                  type: integer
+                  description: "分享模式?；必要性: 非必要；0"
+                share_session_id:
+                  type: string
+                  description: "分享会话 ID?；必要性: 非必要；各部分用 - 分隔的小写的一串 UUID"
+                ts:
+                  type: integer
+                  description: "UNIX 秒级时间戳；必要性: 非必要"
+              required:
+                - buvid
+                - build
+                - platform
+                - share_channel
+                - share_mode
+                - share_id
+                - oid
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 0；恒为 0
+                  message:
+                    type: string
+                    description: 0；恒为 0
+                  ttl:
+                    type: integer
+                    description: 1；恒为 1
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      content:
+                        type: string
+                        description: 短链内容；若失败则不存在
+                      count:
+                        type: integer
+                        description: 0；恒为 0
+              example:
+                code: 0
+                data:
+                  content: "【【官方 MV】Never Gonna Give You Up - Rick Astley-哔哩哔哩】 https://b23.tv/5x4wy5f"
+                  count: 0
+                message: "0"
+                ttl: 1
+  "/x/web-frontend/getbuvid":
+    get:
+      tags:
+        - misc
+      summary: 仅获取 buvid3
+      description: "来源文档: `docs/misc/buvid3_4.md`"
+      operationId: misc_get_x_web_frontend_getbuvid
+      "x-bili-doc": docs/misc/buvid3_4.md
+      "x-bili-status": verified
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      buvid:
+                        type: string
+                        description: buvid3；需手动存放至 cookie 中
+              example:
+                code: 0
+                data:
+                  buvid: "54E5EFC1-3C8F-F690-2261-439E4F6A20A979439infoc"
+  "/x/web-frontend/mathjax/tex":
+    get:
+      tags:
+        - misc
+      summary: LaTeX
+      description: "来源文档: `docs/misc/mathjax.md`"
+      operationId: misc_get_x_web_frontend_mathjax_tex
+      "x-bili-doc": docs/misc/mathjax.md
+      "x-bili-status": verified
+      parameters:
+        - name: formula
+          in: query
+          required: false
+          description: "公式；必要性: 非必要；LaTeX"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            image/svg+xml:
+              schema:
+                type: string
+                description: SVG 矢量图形响应
+  "/xlive/open-interface/v1/rtc/getTimestamp":
+    servers:
+      - url: https://api.live.bilibili.com
+    get:
+      tags:
+        - misc
+      summary: 获取适用于 RTC 的时间戳
+      description: "来源文档: `docs/misc/time_stamp.md`"
+      operationId: misc_get_api_xlive_open_interface_v1_rtc_getTimestamp
+      "x-bili-doc": docs/misc/time_stamp.md
+      "x-bili-status": "dry-probed-alive"
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0:成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      timestamp:
+                        type: integer
+                        description: 服务器端UTC时间戳
+                      microtime:
+                        type: integer
+                        description: 服务器端UTC时间戳 (毫秒)
+              example:
+                code: 0
+                data:
+                  microtime: 1723899823683
+                  timestamp: 1723899823
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

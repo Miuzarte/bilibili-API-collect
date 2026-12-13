@@ -56,7 +56,7 @@ B站 API 采用 C/S 结构，大多数接口为 REST API 和 gRPC，少部分接
 
 1. 文档二级目录尚未完成
 2. 部分文档较旧，修改与更新没有跟进
-3. 目前文档使用 Markdown 语法编写，不易生成编程语言的 SDK，详见 [#604](https://github.com/SocialSisterYi/bilibili-API-collect/issues/604)
+3. 目前文档使用 Markdown 语法编写，不易生成编程语言的 SDK，详见 [#604](https://github.com/SocialSisterYi/bilibili-API-collect/issues/604) — **现已提供完整的 [OpenAPI 3.0.3 规范集合](openapi/README.md)（[`openapi/openapi.yaml`](openapi/openapi.yaml) 与分模块规范 [`openapi/specs/`](openapi/specs)）及纯 Go 生成/校验/实测工具 [`tools/openapi/`](tools/openapi)**，实测结果见 [实测与修复报告](openapi/TEST_REPORT.md)。
 
 更多信息请浏览 [贡献指南](CONTRIBUTING.md)
 

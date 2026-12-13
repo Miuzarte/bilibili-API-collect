@@ -1,8 +1,8 @@
 # 分区最新视频
 
-## 获取分区最新视频列表
+## 获取分区最新视频列表（已失效）
 
-> https://api.bilibili.com/x/web-interface/dynamic/region
+> ~~https://api.bilibili.com/x/web-interface/dynamic/region~~（已失效，返回 `-404 啥都木有`）
 
 *请求方式：GET*
 

@@ -1,0 +1,2416 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - video_ranking"
+  version: 1.0.0
+  description: 排行榜、热门视频、最新视频与入站必刷接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: video_ranking
+    description: 排行榜、热门视频、最新视频与入站必刷接口
+paths:
+  "/x/web-interface/dynamic/region":
+    get:
+      tags:
+        - video_ranking
+      summary: 获取分区最新视频列表（已失效）
+      description: |-
+        来源文档: `docs/video_ranking/dynamic.md`
+
+        接口备注: （已失效，返回 `-404 啥都木有`）
+      operationId: video_ranking_get_x_web_interface_dynamic_region
+      deprecated: true
+      "x-bili-doc": docs/video_ranking/dynamic.md
+      "x-bili-status": deprecated
+      parameters:
+        - name: pn
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要；默认为14, 留空为5"
+          schema:
+            type: integer
+        - name: rid
+          in: query
+          required: true
+          description: "目标分区tid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      archives:
+                        type: array
+                        description: 视频列表
+                        items:
+                          type: object
+                          properties:
+                            aid:
+                              type: integer
+                            attribute:
+                              type: integer
+                            bvid:
+                              type: string
+                            cid:
+                              type: integer
+                            copyright:
+                              type: integer
+                            ctime:
+                              type: integer
+                            desc:
+                              type: string
+                            dimension:
+                              type: object
+                              properties:
+                                height:
+                                  type: integer
+                                rotate:
+                                  type: integer
+                                width:
+                                  type: integer
+                            duration:
+                              type: integer
+                            dynamic:
+                              type: string
+                            owner:
+                              type: object
+                              properties:
+                                face:
+                                  type: string
+                                mid:
+                                  type: integer
+                                name:
+                                  type: string
+                            pic:
+                              type: string
+                            pubdate:
+                              type: integer
+                            rights:
+                              type: object
+                              properties:
+                                autoplay:
+                                  type: integer
+                                bp:
+                                  type: integer
+                                download:
+                                  type: integer
+                                elec:
+                                  type: integer
+                                hd5:
+                                  type: integer
+                                is_cooperation:
+                                  type: integer
+                                movie:
+                                  type: integer
+                                no_background:
+                                  type: integer
+                                no_reprint:
+                                  type: integer
+                                pay:
+                                  type: integer
+                                ugc_pay:
+                                  type: integer
+                                ugc_pay_preview:
+                                  type: integer
+                            stat:
+                              type: object
+                              properties:
+                                aid:
+                                  type: integer
+                                coin:
+                                  type: integer
+                                danmaku:
+                                  type: integer
+                                dislike:
+                                  type: integer
+                                favorite:
+                                  type: integer
+                                his_rank:
+                                  type: integer
+                                like:
+                                  type: integer
+                                now_rank:
+                                  type: integer
+                                reply:
+                                  type: integer
+                                share:
+                                  type: integer
+                                view:
+                                  type: integer
+                            state:
+                              type: integer
+                            tid:
+                              type: integer
+                            title:
+                              type: string
+                            tname:
+                              type: string
+                            videos:
+                              type: integer
+                      page:
+                        type: object
+                        description: 页面信息
+                        properties:
+                          count:
+                            type: integer
+                            description: 总计视频数
+                          num:
+                            type: integer
+                            description: 当前页码
+                          size:
+                            type: integer
+                            description: 每页项数
+              example:
+                code: 0
+                data:
+                  archives:
+                    - aid: 56998612
+                      attribute: 536887424
+                      bvid: BV1Wx411d7jX
+                      cid: 99548502
+                      copyright: 1
+                      ctime: 1561624175
+                      desc: 拍这个视频还挺辛苦的，希望大家喜欢的话给个三连叭！
+                      dimension:
+                        height: 1080
+                        rotate: 0
+                        width: 1920
+                      duration: 1864
+                      dynamic: 你想看的这里都有！
+                      owner:
+                        face: http://i1.hdslb.com/bfs/face/86ef6895a8f88c80f2885e7eb9ba7989db437b93.jpg
+                        mid: 2206456
+                        name: 花少北丶
+                      pic: http://i2.hdslb.com/bfs/archive/76536be425ed98ba1f1b9aef1ada3a09f94c9f04.jpg
+                      pubdate: 1562568733
+                      rights:
+                        autoplay: 0
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 0
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      stat:
+                        aid: 56998612
+                        coin: 104905
+                        danmaku: 82588
+                        dislike: 0
+                        favorite: 65471
+                        his_rank: 12
+                        like: 165638
+                        now_rank: 0
+                        reply: 5502
+                        share: 5815
+                        view: 2863604
+                      state: 0
+                      tid: 21
+                      title: 操控百万UP主的一天！
+                      tname: 日常
+                      videos: 24
+                    - aid: 837503204
+                      attribute: 16512
+                      bvid: BV1cg4y1a7tB
+                      cid: 169901162
+                      copyright: 1
+                      ctime: 1585264054
+                      desc: 每一位用心生活的小人物，都是各自生活中不平凡的英雄！
+                      dimension:
+                        height: 720
+                        rotate: 0
+                        width: 1280
+                      duration: 295
+                      dynamic: "#全能打卡挑战##正能量##感人#"
+                      mission_id: 12868
+                      owner:
+                        face: http://i2.hdslb.com/bfs/face/9814b8b6defc045aa07c3bb08e8a30e63afd9f3e.jpg
+                        mid: 350928606
+                        name: 彼岸的岛
+                      pic: http://i1.hdslb.com/bfs/archive/7025827d8dbfc6139a2d066daa51a08897282534.jpg
+                      pubdate: 1585264054
+                      rights:
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 0
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      stat:
+                        aid: 837503204
+                        coin: 4712
+                        danmaku: 602
+                        dislike: 0
+                        favorite: 4728
+                        his_rank: 0
+                        like: 7700
+                        now_rank: 0
+                        reply: 702
+                        share: 917
+                        view: 142239
+                      state: 0
+                      tid: 21
+                      title: “都是小人物，就别说什么大话了，活着就行”
+                      tname: 日常
+                      videos: 1
+                  page:
+                    count: 189
+                    num: 1
+                    size: 2
+                message: "0"
+                ttl: 1
+  "/x/web-interface/dynamic/tag":
+    get:
+      tags:
+        - video_ranking
+      summary: "获取分区最新视频列表（已失效） - 获取分区标签近期互动列表"
+      description: "来源文档: `docs/video_ranking/dynamic.md`"
+      operationId: video_ranking_get_x_web_interface_dynamic_tag
+      deprecated: true
+      "x-bili-doc": docs/video_ranking/dynamic.md
+      "x-bili-status": verified
+      parameters:
+        - name: ps
+          in: query
+          required: false
+          description: "视频数；必要性: 非必要；默认为14, 留空为5"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: false
+          description: "列数；必要性: 非必要；留空为1"
+          schema:
+            type: integer
+        - name: rid
+          in: query
+          required: true
+          description: "目标分区id；必要性: 必要；参见[视频分区一览](../video/video_zone.md)"
+          schema:
+            type: integer
+        - name: tag_id
+          in: query
+          required: true
+          description: "目标标签id；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      archives:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            ai_rcmd:
+                              type: string
+                              nullable: true
+                            aid:
+                              type: integer
+                            bvid:
+                              type: string
+                            cid:
+                              type: integer
+                            copyright:
+                              type: integer
+                            cover43:
+                              type: string
+                            ctime:
+                              type: integer
+                            desc:
+                              type: string
+                            dimension:
+                              type: object
+                              properties:
+                                height:
+                                  type: integer
+                                rotate:
+                                  type: integer
+                                width:
+                                  type: integer
+                            duration:
+                              type: integer
+                            dynamic:
+                              type: string
+                            enable_vt:
+                              type: integer
+                            first_frame:
+                              type: string
+                            is_ogv:
+                              type: boolean
+                            ogv_info:
+                              type: string
+                              nullable: true
+                            owner:
+                              type: object
+                              properties:
+                                face:
+                                  type: string
+                                mid:
+                                  type: integer
+                                name:
+                                  type: string
+                            pic:
+                              type: string
+                            pub_location:
+                              type: string
+                            pubdate:
+                              type: integer
+                            rcmd_reason:
+                              type: string
+                            rights:
+                              type: object
+                              properties:
+                                arc_pay:
+                                  type: integer
+                                autoplay:
+                                  type: integer
+                                bp:
+                                  type: integer
+                                download:
+                                  type: integer
+                                elec:
+                                  type: integer
+                                hd5:
+                                  type: integer
+                                is_cooperation:
+                                  type: integer
+                                movie:
+                                  type: integer
+                                no_background:
+                                  type: integer
+                                no_reprint:
+                                  type: integer
+                                pay:
+                                  type: integer
+                                pay_free_watch:
+                                  type: integer
+                                ugc_pay:
+                                  type: integer
+                                ugc_pay_preview:
+                                  type: integer
+                            season_type:
+                              type: integer
+                            short_link_v2:
+                              type: string
+                            stat:
+                              type: object
+                              properties:
+                                aid:
+                                  type: integer
+                                coin:
+                                  type: integer
+                                danmaku:
+                                  type: integer
+                                dislike:
+                                  type: integer
+                                favorite:
+                                  type: integer
+                                his_rank:
+                                  type: integer
+                                like:
+                                  type: integer
+                                now_rank:
+                                  type: integer
+                                reply:
+                                  type: integer
+                                share:
+                                  type: integer
+                                view:
+                                  type: integer
+                                vt:
+                                  type: integer
+                                vv:
+                                  type: integer
+                            state:
+                              type: integer
+                            tid:
+                              type: integer
+                            title:
+                              type: string
+                            tname:
+                              type: string
+                            videos:
+                              type: integer
+                      page:
+                        type: object
+                        properties:
+                          count:
+                            type: integer
+                          num:
+                            type: integer
+                          size:
+                            type: integer
+                  message:
+                    type: string
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  archives:
+                    - ai_rcmd: null
+                      aid: 1452657587
+                      bvid: BV1Eq421w7T4
+                      cid: 1494650111
+                      copyright: 1
+                      cover43: ""
+                      ctime: 1712302810
+                      desc: "谱师：Mayflycmd（@命令提示符 ）"
+                      dimension:
+                        height: 1080
+                        rotate: 0
+                        width: 1920
+                      duration: 189
+                      dynamic: ""
+                      enable_vt: 0
+                      first_frame: http://i0.hdslb.com/bfs/storyff/n240405sa2zsrp9x2i3erx1ln8icirs6_firsti.jpg
+                      is_ogv: false
+                      ogv_info: null
+                      owner:
+                        face: https://i1.hdslb.com/bfs/face/0cf2722f9aaa0db94f9166a8084e347bca3580f4.jpg
+                        mid: 3493136175204754
+                        name: TempoTiger
+                      pic: http://i1.hdslb.com/bfs/archive/4cb13f97e0d4b43645728432468e44b40ad343de.jpg
+                      pub_location: 广东
+                      pubdate: 1712310000
+                      rcmd_reason: ""
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 0
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      season_type: 0
+                      short_link_v2: https://b23.tv/BV1Eq421w7T4
+                      stat:
+                        aid: 1452657587
+                        coin: 144
+                        danmaku: 141
+                        dislike: 0
+                        favorite: 306
+                        his_rank: 0
+                        like: 1050
+                        now_rank: 0
+                        reply: 113
+                        share: 95
+                        view: 27021
+                        vt: 0
+                        vv: 27021
+                      state: 0
+                      tid: 136
+                      title: "【MuseDash x Phigros/逆天愚人节谱面】Retribution ~Cycle of Redemption~ Lv.? AP"
+                      tname: 音游
+                      videos: 1
+                    - ai_rcmd: null
+                      aid: 1155789590
+                      bvid: BV1iZ421g7E8
+                      cid: 1600971084
+                      copyright: 1
+                      cover43: ""
+                      ctime: 1719687153
+                      desc: |-
+                        不是，你们怎么忍住把这键盘歌写这么简单的？
+                        不是，你们怎么忍住把这键盘歌写这么简单的？
+                        不是，你们怎么忍住把这键盘歌写这么简单的？
+
+                        应该是 Phigros 第一个写满三分钟的，虽然后面抄了很多重复配置，但无伤大雅（
+                        个人定数 16.6，其实就两段 5k 键盘难，看时间长多给了 0.1
+                        所以啊
+
+                        愤怒也好喜悦也好悲伤也好，把一切都倾注进去！
+                        怒りも喜びも哀しさも、全部ぶちこめ。
+
+                        -- 6.30 更新，修了一个特效的问题，改了一个很蹭的配置和一个很丑的排键
+                      dimension:
+                        height: 1500
+                        rotate: 0
+                        width: 2000
+                      duration: 201
+                      dynamic: 打这个比溜冰还爽
+                      enable_vt: 0
+                      first_frame: http://i1.hdslb.com/bfs/storyff/n240630sa3chl8idnpz8d31t6yaczagn_firsti.jpg
+                      is_ogv: false
+                      mission_id: 1726375
+                      ogv_info: null
+                      owner:
+                        face: https://i1.hdslb.com/bfs/face/1387108d9337c04c27ce2d8d75679e40540d4c14.jpg
+                        mid: 341532844
+                        name: 西宮缄
+                      pic: http://i1.hdslb.com/bfs/archive/c75674c8d104421d1794e69926d42ffa90e7d73d.jpg
+                      pub_location: 天津
+                      pubdate: 1719687153
+                      rcmd_reason: ""
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 0
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      season_id: 3395535
+                      season_type: 0
+                      short_link_v2: https://b23.tv/BV1iZ421g7E8
+                      stat:
+                        aid: 1155789590
+                        coin: 473
+                        danmaku: 303
+                        dislike: 0
+                        favorite: 1650
+                        his_rank: 0
+                        like: 5843
+                        now_rank: 0
+                        reply: 169
+                        share: 653
+                        view: 39479
+                        vt: 0
+                        vv: 39479
+                      state: 0
+                      tid: 136
+                      title: "[Phigros 自制谱] 把一切都倾注进去吧！/ 雑踏、僕らの街 - TOGENASHI TOGEARI"
+                      tname: 音游
+                      videos: 1
+                  page:
+                    count: 152
+                    num: 1
+                    size: 2
+                message: "0"
+                ttl: 1
+  "/x/web-interface/newlist":
+    get:
+      tags:
+        - video_ranking
+      summary: "获取分区最新视频列表（已失效） - 获取分区近期投稿列表"
+      description: "来源文档: `docs/video_ranking/dynamic.md`"
+      operationId: video_ranking_get_x_web_interface_newlist
+      deprecated: true
+      "x-bili-doc": docs/video_ranking/dynamic.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: ps
+          in: query
+          required: false
+          description: "视频数；必要性: 非必要；默认为14, 留空为5"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: rid
+          in: query
+          required: false
+          description: "目标分区id；必要性: 非必要；参见[视频分区一览](../video/video_zone.md)"
+          schema:
+            type: integer
+        - name: type
+          in: query
+          required: false
+          description: "类型?；必要性: 非必要；默认为0"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值，0 表示成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 响应数据
+  "/x/web-interface/newlist_rank":
+    get:
+      tags:
+        - video_ranking
+      summary: "获取分区最新视频列表（已失效） - 获取分区近期投稿列表 (带排序)"
+      description: "来源文档: `docs/video_ranking/dynamic.md`"
+      operationId: video_ranking_get_x_web_interface_newlist_rank
+      deprecated: true
+      "x-bili-doc": docs/video_ranking/dynamic.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: main_ver
+          in: query
+          required: false
+          description: "主页版本；必要性: 非必要；默认为 v3"
+          schema:
+            type: string
+        - name: search_type
+          in: query
+          required: true
+          description: "搜索类型；必要性: 必要；默认为 video"
+          schema:
+            type: string
+        - name: view_type
+          in: query
+          required: true
+          description: "查看类型?；必要性: 必要；默认为 hot_rank"
+          schema:
+            type: string
+        - name: copy_right
+          in: query
+          required: false
+          description: "版权?；必要性: 非必要；默认为 -1"
+          schema:
+            type: integer
+        - name: new_web_tag
+          in: query
+          required: false
+          description: "标签?；必要性: 非必要；默认为 1"
+          schema:
+            type: integer
+        - name: order
+          in: query
+          required: false
+          description: "排序方式；必要性: 非必要；click: 按播放排序(默认); scores: 按评论数排序; stow: 按收藏排序; coin: 按硬币数排序; dm: 按弹幕数排序"
+          schema:
+            type: string
+        - name: cate_id
+          in: query
+          required: true
+          description: "分区id；必要性: 必要；留空会导致响应中data中result为null, 参见[视频分区一览](../video/video_zone.md)"
+          schema:
+            type: integer
+        - name: page
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认以 1 开始"
+          schema:
+            type: integer
+        - name: pagesize
+          in: query
+          required: true
+          description: "视频数；必要性: 必要；默认为 30, 留空会导致 -500"
+          schema:
+            type: integer
+        - name: time_from
+          in: query
+          required: true
+          description: "起始时间；必要性: 必要；yyyyMMdd, 默认为 time_to - 7"
+          schema:
+            type: integer
+        - name: time_to
+          in: query
+          required: true
+          description: "结束时间；必要性: 必要；yyyyMMdd, 默认为当前时间(大于起始时间)"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -500: 未传pagesize; -10: 未传其余必要参数"
+                  message:
+                    type: string
+                    description: 错误信息；无为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体；错误为null
+                    properties:
+                      exp_list:
+                        type: string
+                        nullable: true
+                        description: 作用尚不明确
+                      show_module_list:
+                        type: array
+                        description: "显示模块列表?"
+                        items:
+                          type: string
+                      result:
+                        type: array
+                        description: 结果本体；失败时为null
+                        items:
+                          type: object
+                          properties:
+                            pubdate:
+                              type: string
+                              description: "发布时间；格式为 yyyy-MM-dd HH:mm:ss"
+                            pic:
+                              type: string
+                              description: 封面图
+                            tag:
+                              type: string
+                              description: "标签；用 , 分隔"
+                            duration:
+                              type: integer
+                              description: 时长；单位为秒
+                            id:
+                              type: integer
+                              description: aid
+                            rank_score:
+                              type: integer
+                              description: "排序分数?"
+                            badgepay:
+                              type: boolean
+                              description: "是否有角标?"
+                            senddate:
+                              type: integer
+                              description: "发送时间?；UNIX 秒级时间戳"
+                            author:
+                              type: string
+                              description: UP主名
+                            review:
+                              type: integer
+                              description: 评论数
+                            mid:
+                              type: integer
+                              description: UP主mid
+                            is_union_video:
+                              type: integer
+                              description: 是否为联合投稿
+                            rank_index:
+                              type: integer
+                              description: 排序索引号
+                            type:
+                              type: string
+                              description: "类型；video: 视频"
+                            arcrank:
+                              type: string
+                              description: 0；作用尚不明确
+                            play:
+                              type: string
+                              description: 播放数
+                            rank_offset:
+                              type: integer
+                              description: "排序偏移?；与 rank_index 相同"
+                            description:
+                              type: string
+                              description: 简介
+                            video_review:
+                              type: integer
+                              description: "弹幕数?"
+                            is_pay:
+                              type: integer
+                              description: "是否付费?；0: 免费; 1: 付费"
+                            favorites:
+                              type: integer
+                              description: 收藏数
+                            arcurl:
+                              type: string
+                              description: 视频播放页URL
+                            bvid:
+                              type: string
+                              description: bvid
+                            title:
+                              type: string
+                              description: 标题
+                            vt:
+                              type: integer
+                              description: 0；作用尚不明确
+                            enable_vt:
+                              type: integer
+                              description: 0；作用尚不明确
+                            vt_display:
+                              type: string
+                              description: 空；作用尚不明确
+                      show_column:
+                        type: integer
+                        description: 0；作用尚不明确
+                      rqt_type:
+                        type: string
+                        description: search；作用尚不明确
+                      numPages:
+                        type: integer
+                        description: 页码；失败时为0
+                      numResults:
+                        type: integer
+                        description: 视频数；失败时为0
+                      crr_query:
+                        type: string
+                        description: 空；作用尚不明确
+                      pagesize:
+                        type: integer
+                        description: 视频数
+                      suggest_keyword:
+                        type: integer
+                        description: 空；作用尚不明确
+                      egg_info:
+                        type: string
+                        nullable: true
+                        description: 作用尚不明确
+                      cache:
+                        type: integer
+                        description: 0；作用尚不明确
+                      exp_bits:
+                        type: integer
+                        description: 1；作用尚不明确
+                      exp_str:
+                        type: string
+                        description: 空；作用尚不明确
+                      seid:
+                        type: string
+                        description: 一串字符串中的数字；作用尚不明确
+                      msg:
+                        type: string
+                        description: "结果信息；成功时为success, 反之为as error."
+                      egg_hit:
+                        type: integer
+                        description: 0；作用尚不明确
+                      page:
+                        type: integer
+                        description: 页码
+              example:
+                code: 0
+                data:
+                  cache: 0
+                  crr_query: ""
+                  egg_hit: 0
+                  egg_info: null
+                  exp_bits: 1
+                  exp_list: null
+                  exp_str: ""
+                  msg: success
+                  numPages: 404
+                  numResults: 808
+                  page: 1
+                  pagesize: 2
+                  result:
+                    - arcrank: "0"
+                      arcurl: http://www.bilibili.com/video/av1406270001
+                      author: 柚子木字幕组
+                      badgepay: false
+                      bvid: BV1gr421M7rE
+                      description: X
+                      duration: 14
+                      enable_vt: 0
+                      favorites: 618
+                      id: 1406270001
+                      is_pay: 0
+                      is_union_video: 0
+                      mid: 221648
+                      pic: //i0.hdslb.com/bfs/archive/a6c2a8669e623333eee4bd8316b4e7b01716b7f2.jpg
+                      play: "237205"
+                      pubdate: "2024-07-19 15:27:23"
+                      rank_index: 1
+                      rank_offset: 1
+                      rank_score: 237205
+                      review: 928
+                      senddate: 1721410429
+                      tag: "微软,Microsoft"
+                      title: 突发：微软服务中断正在影响全球用户
+                      type: video
+                      video_review: 42
+                      vt: 0
+                      vt_display: ""
+                    - arcrank: "0"
+                      arcurl: http://www.bilibili.com/video/av1556206286
+                      author: YouTube精选字幕组
+                      badgepay: false
+                      bvid: BV1C1421b7dD
+                      description: |-
+                        New SciTech
+                        上月加州理工学院毕业典礼上，刚刚带领英伟达达成世界第一市值的CEO黄仁勋，到场分享对当下AI革命趋势的见解、带领英伟达转型成AI公司的历程、以及自己在职场这么多年的人生感悟。
+
+                        全程没有上位者那种空洞无意义的说教，都是真实的发展故事和对未来世界的看法。如果你的工作生活中有涉及到AI技术的可能，那么这期演讲将会非常有意义。
+                      duration: 1908
+                      enable_vt: 0
+                      favorites: 2152
+                      id: 1556206286
+                      is_pay: 0
+                      is_union_video: 0
+                      mid: 487511093
+                      pic: //i0.hdslb.com/bfs/archive/1b02bc3806369f8c051a84e1ffef11b22695e659.jpg
+                      play: "52648"
+                      pubdate: "2024-07-17 22:12:47"
+                      rank_index: 2
+                      rank_offset: 2
+                      rank_score: 52653
+                      review: 147
+                      senddate: 1721225567
+                      tag: "演讲,大学,编程,英伟达,人工智能,TED,AI,黄仁勋"
+                      title: “这个时代要跑，不要走”黄仁勋加州理工毕业演讲完整版
+                      type: video
+                      video_review: 16
+                      vt: 0
+                      vt_display: ""
+                  rqt_type: search
+                  seid: "6717218533109517809"
+                  show_column: 0
+                  show_module_list:
+                    - tips
+                    - brand_ad
+                    - esports
+                  suggest_keyword: ""
+                message: "0"
+                ttl: 1
+  "/x/web-interface/popular":
+    get:
+      tags:
+        - video_ranking
+      summary: 获取当前热门视频列表
+      description: "来源文档: `docs/video_ranking/popular.md`"
+      operationId: video_ranking_get_x_web_interface_popular
+      "x-bili-doc": docs/video_ranking/popular.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: pn
+          in: cookie
+          required: false
+          description: "页码；必要性: 非必要；默认为 1"
+          schema:
+            type: integer
+        - name: ps
+          in: cookie
+          required: false
+          description: "每页项数；必要性: 非必要；默认为 20"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        description: 视频列表
+                        items:
+                          type: object
+                          properties:
+                            ai_rcmd:
+                              type: string
+                              nullable: true
+                            aid:
+                              type: integer
+                            bvid:
+                              type: string
+                            cid:
+                              type: integer
+                            copyright:
+                              type: integer
+                            cover43:
+                              type: string
+                            ctime:
+                              type: integer
+                            desc:
+                              type: string
+                            dimension:
+                              type: object
+                              properties:
+                                height:
+                                  type: integer
+                                rotate:
+                                  type: integer
+                                width:
+                                  type: integer
+                            duration:
+                              type: integer
+                            dynamic:
+                              type: string
+                            enable_vt:
+                              type: integer
+                            first_frame:
+                              type: string
+                            is_ogv:
+                              type: boolean
+                            ogv_info:
+                              type: string
+                              nullable: true
+                            owner:
+                              type: object
+                              properties:
+                                face:
+                                  type: string
+                                mid:
+                                  type: integer
+                                name:
+                                  type: string
+                            pic:
+                              type: string
+                            pub_location:
+                              type: string
+                            pubdate:
+                              type: integer
+                            rcmd_reason:
+                              type: object
+                              properties:
+                                content:
+                                  type: string
+                                corner_mark:
+                                  type: integer
+                            rights:
+                              type: object
+                              properties:
+                                arc_pay:
+                                  type: integer
+                                autoplay:
+                                  type: integer
+                                bp:
+                                  type: integer
+                                download:
+                                  type: integer
+                                elec:
+                                  type: integer
+                                hd5:
+                                  type: integer
+                                is_cooperation:
+                                  type: integer
+                                movie:
+                                  type: integer
+                                no_background:
+                                  type: integer
+                                no_reprint:
+                                  type: integer
+                                pay:
+                                  type: integer
+                                pay_free_watch:
+                                  type: integer
+                                ugc_pay:
+                                  type: integer
+                                ugc_pay_preview:
+                                  type: integer
+                            season_type:
+                              type: integer
+                            short_link_v2:
+                              type: string
+                            stat:
+                              type: object
+                              properties:
+                                aid:
+                                  type: integer
+                                coin:
+                                  type: integer
+                                danmaku:
+                                  type: integer
+                                dislike:
+                                  type: integer
+                                favorite:
+                                  type: integer
+                                his_rank:
+                                  type: integer
+                                like:
+                                  type: integer
+                                now_rank:
+                                  type: integer
+                                reply:
+                                  type: integer
+                                share:
+                                  type: integer
+                                view:
+                                  type: integer
+                                vt:
+                                  type: integer
+                                vv:
+                                  type: integer
+                            state:
+                              type: integer
+                            tid:
+                              type: integer
+                            title:
+                              type: string
+                            tname:
+                              type: string
+                            videos:
+                              type: integer
+                      no_more:
+                        type: boolean
+                        description: 是否有更多数据；false：下页还有数据; true：下页没有数据
+              example:
+                code: 0
+                data:
+                  list:
+                    - ai_rcmd: null
+                      aid: 1356452135
+                      bvid: BV1tz421i7zb
+                      cid: 1628605145
+                      copyright: 1
+                      cover43: ""
+                      ctime: 1722018603
+                      desc: |-
+                        转型的第一次尝试
+                        大家觉得还可以的话多多支持
+                        有什么意见请一定要提！
+                        谢谢观众老师们！！！
+                      dimension:
+                        height: 1920
+                        rotate: 0
+                        width: 1080
+                      duration: 138
+                      dynamic: 更新了xdm 转型之作大家多多支持
+                      enable_vt: 0
+                      first_frame: http://i1.hdslb.com/bfs/storyff/n240727sa1qmofe0nqz3he18b11gotmv_firsti.jpg
+                      is_ogv: false
+                      ogv_info: null
+                      owner:
+                        face: https://i0.hdslb.com/bfs/face/6dfc87876cc8e6a0b81f113a5b3c1b473f48cb7a.jpg
+                        mid: 1339110285
+                        name: 赵峰山西四人行
+                      pic: http://i2.hdslb.com/bfs/archive/5c3a47b7189caa84965c03b08007635a3c2e0405.jpg
+                      pub_location: 山东
+                      pubdate: 1722060600
+                      rcmd_reason:
+                        content: 百万播放
+                        corner_mark: 0
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 0
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      season_type: 0
+                      short_link_v2: https://b23.tv/BV1tz421i7zb
+                      stat:
+                        aid: 1356452135
+                        coin: 168267
+                        danmaku: 8467
+                        dislike: 0
+                        favorite: 46567
+                        his_rank: 2
+                        like: 403250
+                        now_rank: 0
+                        reply: 4426
+                        share: 23180
+                        view: 2465053
+                        vt: 0
+                        vv: 2465053
+                      state: 0
+                      tid: 250
+                      title: 《抬您上泰山》
+                      tname: 出行
+                      videos: 1
+                    - ai_rcmd: null
+                      aid: 1906472398
+                      bvid: BV1MU411S7Cc
+                      cid: 1630483865
+                      copyright: 1
+                      cover43: ""
+                      ctime: 1722176718
+                      desc: "-"
+                      dimension:
+                        height: 1920
+                        rotate: 0
+                        width: 1080
+                      duration: 278
+                      dynamic: ""
+                      enable_vt: 0
+                      first_frame: http://i0.hdslb.com/bfs/storyff/n240728sa1eky6tk8i78rs1xtdt7pgyd_firsti.jpg
+                      is_ogv: false
+                      mission_id: 4016856
+                      ogv_info: null
+                      owner:
+                        face: https://i1.hdslb.com/bfs/face/53a4bed97980363ed9cf5802d811c41a608f36ee.jpg
+                        mid: 14309659
+                        name: 凛某人
+                      pic: http://i0.hdslb.com/bfs/archive/1aecafe48c53f8033bda883aad4e18f6a737e6b3.jpg
+                      pub_location: 浙江
+                      pubdate: 1722176718
+                      rcmd_reason:
+                        content: 6万点赞
+                        corner_mark: 0
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 1
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      season_type: 0
+                      short_link_v2: https://b23.tv/BV1MU411S7Cc
+                      stat:
+                        aid: 1906472398
+                        coin: 20079
+                        danmaku: 786
+                        dislike: 0
+                        favorite: 5698
+                        his_rank: 0
+                        like: 81327
+                        now_rank: 0
+                        reply: 2203
+                        share: 2052
+                        view: 406829
+                        vt: 0
+                        vv: 406829
+                      state: 0
+                      tid: 221
+                      title: 杭州居然有科普展贩卖保护动物？？？
+                      tname: 野生动物
+                      up_from_v2: 9
+                      videos: 1
+                  no_more: false
+                message: "0"
+                ttl: 1
+  "/x/web-interface/popular/precious":
+    get:
+      tags:
+        - video_ranking
+      summary: 获取入站必刷视频
+      description: "来源文档: `docs/video_ranking/precious_videos.md`"
+      operationId: video_ranking_get_x_web_interface_popular_precious
+      "x-bili-doc": docs/video_ranking/precious_videos.md
+      "x-bili-status": verified
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  title:
+                    type: string
+                    description: 标题；入站必刷
+                  media_id:
+                    type: integer
+                    description: media_id
+                  explain:
+                    type: string
+                    description: "解释（概括）；我不允许还有人没看过这??个宝藏视频！"
+                  list:
+                    type: array
+                    description: 列表
+                    items:
+                      type: object
+                  code:
+                    type: integer
+                  data:
+                    type: object
+                    properties:
+                      explain:
+                        type: string
+                      list:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            achievement:
+                              type: string
+                            ai_rcmd:
+                              type: string
+                              nullable: true
+                            aid:
+                              type: integer
+                            bvid:
+                              type: string
+                            cid:
+                              type: integer
+                            copyright:
+                              type: integer
+                            cover43:
+                              type: string
+                            ctime:
+                              type: integer
+                            desc:
+                              type: string
+                            dimension:
+                              type: object
+                              properties:
+                                height:
+                                  type: integer
+                                rotate:
+                                  type: integer
+                                width:
+                                  type: integer
+                            duration:
+                              type: integer
+                            dynamic:
+                              type: string
+                            enable_vt:
+                              type: integer
+                            is_ogv:
+                              type: boolean
+                            ogv_info:
+                              type: string
+                              nullable: true
+                            owner:
+                              type: object
+                              properties:
+                                face:
+                                  type: string
+                                mid:
+                                  type: integer
+                                name:
+                                  type: string
+                            pic:
+                              type: string
+                            pubdate:
+                              type: integer
+                            rcmd_reason:
+                              type: string
+                            rights:
+                              type: object
+                              properties:
+                                arc_pay:
+                                  type: integer
+                                autoplay:
+                                  type: integer
+                                bp:
+                                  type: integer
+                                download:
+                                  type: integer
+                                elec:
+                                  type: integer
+                                hd5:
+                                  type: integer
+                                is_cooperation:
+                                  type: integer
+                                movie:
+                                  type: integer
+                                no_background:
+                                  type: integer
+                                no_reprint:
+                                  type: integer
+                                pay:
+                                  type: integer
+                                pay_free_watch:
+                                  type: integer
+                                ugc_pay:
+                                  type: integer
+                                ugc_pay_preview:
+                                  type: integer
+                            season_id:
+                              type: integer
+                            season_type:
+                              type: integer
+                            short_link_v2:
+                              type: string
+                            stat:
+                              type: object
+                              properties:
+                                aid:
+                                  type: integer
+                                coin:
+                                  type: integer
+                                danmaku:
+                                  type: integer
+                                dislike:
+                                  type: integer
+                                favorite:
+                                  type: integer
+                                his_rank:
+                                  type: integer
+                                like:
+                                  type: integer
+                                now_rank:
+                                  type: integer
+                                reply:
+                                  type: integer
+                                share:
+                                  type: integer
+                                view:
+                                  type: integer
+                                vt:
+                                  type: integer
+                                vv:
+                                  type: integer
+                            state:
+                              type: integer
+                            tid:
+                              type: integer
+                            title:
+                              type: string
+                            tname:
+                              type: string
+                            videos:
+                              type: integer
+                      media_id:
+                        type: integer
+                      title:
+                        type: string
+                  message:
+                    type: string
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  explain: 我不允许还有人没看过这98个宝藏视频！
+                  list:
+                    - achievement: 东方project标志性视频
+                      ai_rcmd: null
+                      aid: 706
+                      bvid: BV1xx411c79H
+                      cid: 3724723
+                      copyright: 2
+                      cover43: ""
+                      ctime: 1497344829
+                      desc: sm8628149 2011/9/25追记：大家如果看到空耳字幕请果断举报，净化弹幕环境，你我有责，感谢。
+                      dimension:
+                        height: 360
+                        rotate: 0
+                        width: 480
+                      duration: 219
+                      dynamic: ""
+                      enable_vt: 0
+                      is_ogv: false
+                      ogv_info: null
+                      owner:
+                        face: http://i1.hdslb.com/bfs/face/49d19d3d9cc4b3938128cacd650859ac612156a1.gif
+                        mid: 37
+                        name: 折射
+                      pic: http://i1.hdslb.com/bfs/archive/753453a776fca838165a52c7511e8557857b61ea.jpg
+                      pubdate: 1256995125
+                      rcmd_reason: ""
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 0
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 0
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      season_id: 879555
+                      season_type: 0
+                      short_link_v2: https://b23.tv/BV1xx411c79H
+                      stat:
+                        aid: 706
+                        coin: 195079
+                        danmaku: 82247
+                        dislike: 0
+                        favorite: 502984
+                        his_rank: 88
+                        like: 480388
+                        now_rank: 0
+                        reply: 544932
+                        share: 95877
+                        view: 11329388
+                        vt: 0
+                        vv: 11329388
+                      state: 0
+                      tid: 47
+                      title: "【東方】Bad Apple!! ＰＶ【影絵】"
+                      tname: 同人·手书
+                      videos: 1
+                  media_id: 496307088
+                  title: 入站必刷
+                message: "0"
+                ttl: 1
+  "/x/web-interface/popular/series/list":
+    get:
+      tags:
+        - video_ranking
+      summary: 每周必看全部列表
+      description: "来源文档: `docs/video_ranking/popular.md`"
+      operationId: video_ranking_get_x_web_interface_popular_series_list
+      "x-bili-doc": docs/video_ranking/popular.md
+      "x-bili-status": verified
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -352: 请求被风控"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        description: 全部信息列表；套了个娃
+                        items:
+                          type: object
+                          properties:
+                            number:
+                              type: integer
+                              description: 期数
+                            subject:
+                              type: string
+                              description: 主题
+                            status:
+                              type: integer
+                              description: "状态；2: 已结束"
+                            name:
+                              type: string
+                              description: "名称；yyyy第n期 MM.dd - MM.dd"
+              example:
+                code: 0
+                data:
+                  list:
+                    - name: "2024第279期 07.19 - 07.25"
+                      number: 279
+                      status: 2
+                      subject: 身残志坚钻石大盗
+                    - name: "2024第278期 07.12 - 07.18"
+                      number: 278
+                      status: 2
+                      subject: 中国诸神最强简史
+                    - name: "2024第277期 07.05 - 07.11"
+                      number: 277
+                      status: 2
+                      subject: 不用脚的射门大赛
+                message: "0"
+                ttl: 1
+  "/x/web-interface/popular/series/one":
+    get:
+      tags:
+        - video_ranking
+      summary: 每周必看选期详细信息
+      description: "来源文档: `docs/video_ranking/popular.md`"
+      operationId: video_ranking_get_x_web_interface_popular_series_one
+      "x-bili-doc": docs/video_ranking/popular.md
+      "x-bili-status": verified
+      parameters:
+        - name: number
+          in: query
+          required: true
+          description: "期数；必要性: 必要；默认为 1"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功; -352: 请求被风控; -404: 啥都木有"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      config:
+                        type: object
+                        description: 选期信息
+                        properties:
+                          id:
+                            type: integer
+                            description: 选期ID
+                          type:
+                            type: string
+                            description: 选期类型
+                          number:
+                            type: integer
+                            description: 期数
+                          subject:
+                            type: string
+                            description: 主题
+                          stime:
+                            type: integer
+                            description: 开始时间
+                          etime:
+                            type: integer
+                            description: 结束时间
+                          status:
+                            type: integer
+                            description: "状态；2: 已结束"
+                          name:
+                            type: string
+                            description: "名称；yyyy第n期 MM.dd - MM.dd"
+                          label:
+                            type: string
+                            description: 标题
+                          hint:
+                            type: string
+                            description: 提示
+                          color:
+                            type: integer
+                            description: "颜色?"
+                          cover:
+                            type: string
+                            description: 封面
+                          share_title:
+                            type: string
+                            description: 分享标题
+                          share_subtitle:
+                            type: string
+                            description: 分享副标题
+                          media_id:
+                            type: integer
+                            description: "媒体ID?"
+                      reminder:
+                        type: string
+                        description: 提醒
+                      list:
+                        type: array
+                        description: 选期视频列表
+                        items:
+                          type: object
+                          properties:
+                            ai_rcmd:
+                              type: string
+                              nullable: true
+                            aid:
+                              type: integer
+                            bvid:
+                              type: string
+                            cid:
+                              type: integer
+                            copyright:
+                              type: integer
+                            cover43:
+                              type: string
+                            ctime:
+                              type: integer
+                            desc:
+                              type: string
+                            dimension:
+                              type: object
+                              properties:
+                                height:
+                                  type: integer
+                                rotate:
+                                  type: integer
+                                width:
+                                  type: integer
+                            duration:
+                              type: integer
+                            dynamic:
+                              type: string
+                            enable_vt:
+                              type: integer
+                            is_ogv:
+                              type: boolean
+                            ogv_info:
+                              type: string
+                              nullable: true
+                            owner:
+                              type: object
+                              properties:
+                                face:
+                                  type: string
+                                mid:
+                                  type: integer
+                                name:
+                                  type: string
+                            pic:
+                              type: string
+                            pubdate:
+                              type: integer
+                            rcmd_reason:
+                              type: string
+                            rights:
+                              type: object
+                              properties:
+                                arc_pay:
+                                  type: integer
+                                autoplay:
+                                  type: integer
+                                bp:
+                                  type: integer
+                                download:
+                                  type: integer
+                                elec:
+                                  type: integer
+                                hd5:
+                                  type: integer
+                                is_cooperation:
+                                  type: integer
+                                movie:
+                                  type: integer
+                                no_background:
+                                  type: integer
+                                no_reprint:
+                                  type: integer
+                                pay:
+                                  type: integer
+                                pay_free_watch:
+                                  type: integer
+                                ugc_pay:
+                                  type: integer
+                                ugc_pay_preview:
+                                  type: integer
+                            season_type:
+                              type: integer
+                            short_link_v2:
+                              type: string
+                            stat:
+                              type: object
+                              properties:
+                                aid:
+                                  type: integer
+                                coin:
+                                  type: integer
+                                danmaku:
+                                  type: integer
+                                dislike:
+                                  type: integer
+                                favorite:
+                                  type: integer
+                                his_rank:
+                                  type: integer
+                                like:
+                                  type: integer
+                                now_rank:
+                                  type: integer
+                                reply:
+                                  type: integer
+                                share:
+                                  type: integer
+                                view:
+                                  type: integer
+                                vt:
+                                  type: integer
+                                vv:
+                                  type: integer
+                            state:
+                              type: integer
+                            tid:
+                              type: integer
+                            title:
+                              type: string
+                            tname:
+                              type: string
+                            videos:
+                              type: integer
+              example:
+                code: 0
+                data:
+                  config:
+                    color: 2
+                    cover: http://i0.hdslb.com/bfs/archive/c10fe5913a1e503bcd68db69158605df2bf54424.jpg
+                    etime: 1554998399
+                    hint: 本周热词：
+                    id: 3
+                    label: 第3期(0412更新)
+                    media_id: 448239988
+                    name: "2019第3期 04.05 - 04.11"
+                    number: 3
+                    share_subtitle: 和B站小伙伴一起见证历史！黑洞到底长啥样？
+                    share_title: "人类首张黑洞照片  | B站每周必看2019年第3期"
+                    status: 2
+                    stime: 1554393600
+                    subject: 人类首张黑洞照片
+                    type: weekly_selected
+                  list:
+                    - ai_rcmd: null
+                      aid: 48918074
+                      bvid: BV1Nb411M7r8
+                      cid: 85668198
+                      copyright: 1
+                      cover43: ""
+                      ctime: 1554904794
+                      desc: |-
+                        联合出品：中国科学技术协会、中国科学院计算机网络信息中心
+                        制作：中国科普博览
+                        科学审核：中国科学院国家天文台 苟利军
+                        实习生沈慧慧、李哲欣对本视频亦有贡献
+                      dimension:
+                        height: 720
+                        rotate: 0
+                        width: 1280
+                      duration: 89
+                      dynamic: "#趣味科普人文##科学##中科院#"
+                      enable_vt: 0
+                      is_ogv: false
+                      ogv_info: null
+                      owner:
+                        face: https://i0.hdslb.com/bfs/face/978ea07f22e54c2e62f01def8e815b59adacc5d0.jpg
+                        mid: 407045223
+                        name: 二次元的中科院物理所
+                      pic: http://i0.hdslb.com/bfs/archive/a2cbee9c1e2e854e161f1bddc04d657baf6e95f5.jpg
+                      pubdate: 1554904794
+                      rcmd_reason: 和B站小伙伴一起见证历史！黑洞到底长啥样？错过直播的你还不快点进来。
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 0
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      season_type: 0
+                      short_link_v2: https://b23.tv/BV1Nb411M7r8
+                      stat:
+                        aid: 48918074
+                        coin: 26411
+                        danmaku: 23255
+                        dislike: 0
+                        favorite: 23084
+                        his_rank: 7
+                        like: 62712
+                        now_rank: 0
+                        reply: 16022
+                        share: 10095
+                        view: 1594796
+                        vt: 0
+                        vv: 1594796
+                      state: 0
+                      tid: 201
+                      title: 人类第一张黑洞照片，来了！
+                      tname: 科学科普
+                      videos: 1
+                    - ai_rcmd: null
+                      aid: 48678913
+                      bvid: BV1eb411u7Pz
+                      cid: 85243779
+                      copyright: 1
+                      cover43: ""
+                      ctime: 1554694435
+                      desc: "-"
+                      dimension:
+                        height: 1920
+                        rotate: 0
+                        width: 1080
+                      duration: 138
+                      dynamic: "#手工##创意##自制#"
+                      enable_vt: 0
+                      is_ogv: false
+                      ogv_info: null
+                      owner:
+                        face: http://i1.hdslb.com/bfs/face/b8a75ae7d2a0e2af1d36ca9f1084d850eebb28e3.jpg
+                        mid: 280793434
+                        name: 手工耿
+                      pic: http://i0.hdslb.com/bfs/archive/8cda8b937795081c5620b95a06670fd15ed5f768.jpg
+                      pubdate: 1554694435
+                      rcmd_reason: 脑洞发明家手工耿最新力作！如果你恨一个人，就送他这台破釜沉舟跑步机吧。
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 1
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      season_type: 0
+                      short_link_v2: https://b23.tv/BV1eb411u7Pz
+                      stat:
+                        aid: 48678913
+                        coin: 179999
+                        danmaku: 20334
+                        dislike: 0
+                        favorite: 58473
+                        his_rank: 2
+                        like: 436988
+                        now_rank: 0
+                        reply: 14432
+                        share: 146849
+                        view: 12760040
+                        vt: 0
+                        vv: 12760040
+                      state: 0
+                      tid: 161
+                      title: 破釜沉舟跑步机
+                      tname: 手工
+                      up_from_v2: 9
+                      videos: 1
+                    - ai_rcmd: null
+                      aid: 48316018
+                      bvid: BV1Yb411g7Mu
+                      cid: 84631475
+                      copyright: 1
+                      cover43: ""
+                      ctime: 1554415633
+                      desc: |-
+                        欢迎收看由各位名师带来的精彩育儿饶舌讲座，教育孩子最科学的方法就是督促孩子打游戏，你学到了吗？
+                        如果想学习更多相关课程，可以收看名师讲堂·下一讲：如何让孩子爱上♂学习？（av2274779）
+                      dimension:
+                        height: 720
+                        rotate: 0
+                        width: 1280
+                      duration: 156
+                      dynamic: 没想到吧，时隔4年的名师rap居然有续作！快点赞投币收藏，素质3连是我更新的最大动力！
+                      enable_vt: 0
+                      is_ogv: false
+                      ogv_info: null
+                      owner:
+                        face: https://i0.hdslb.com/bfs/face/6c36ec15f6d7ddd9bdb558511521bd0256779e1c.jpg
+                        mid: 375375
+                        name: 伊丽莎白鼠
+                      pic: http://i1.hdslb.com/bfs/archive/90a5f41351f7d8622f5c5e0aa163933e05830bd3.jpg
+                      pubdate: 1554431709
+                      rcmd_reason: 爷爷，你关注的鬼畜UP主终终终终于更新啦！还是熟悉的全明星阵容，还是曾经的味道。
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 0
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      season_type: 0
+                      short_link_v2: https://b23.tv/BV1Yb411g7Mu
+                      stat:
+                        aid: 48316018
+                        coin: 382539
+                        danmaku: 25131
+                        dislike: 0
+                        favorite: 206726
+                        his_rank: 2
+                        like: 476744
+                        now_rank: 0
+                        reply: 24307
+                        share: 88084
+                        view: 8560735
+                        vt: 0
+                        vv: 8560735
+                      state: 0
+                      tid: 22
+                      title: 【名师rap】游戏不打不成才
+                      tname: 鬼畜调教
+                      videos: 1
+                  reminder: 每周五晚18:00更新
+                message: "0"
+                ttl: 1
+  "/x/web-interface/ranking/v2":
+    get:
+      tags:
+        - video_ranking
+      summary: 获取分区视频排行榜列表
+      description: |-
+        来源文档: `docs/video_ranking/ranking.md`
+
+        鉴权方式: 请求头 `User-Agent` 非敏感字符串
+      operationId: video_ranking_get_x_web_interface_ranking_v2
+      "x-bili-doc": docs/video_ranking/ranking.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - WbiSign: []
+      parameters:
+        - name: rid
+          in: query
+          required: false
+          description: "目标分区 tid；必要性: 非必要；默认为 0 (全站), 详细参见 [视频分区一览](../video/video_zone.md#视频分区一览), 仅支持主分区"
+          schema:
+            type: number
+        - name: type
+          in: query
+          required: false
+          description: "排行榜类型；必要性: 非必要；全部: all; 新人: rokkie; 原创: origin"
+          schema:
+            type: string
+        - name: web_location
+          in: query
+          required: false
+          description: "333.934；必要性: 非必要"
+          schema:
+            type: string
+        - name: w_rid
+          in: query
+          required: false
+          description: "WBI 签名；必要性: 非必要；参见 [WBI 签名](../misc/sign/wbi.md)"
+          schema:
+            type: string
+        - name: wts
+          in: query
+          required: false
+          description: "Unix 时间戳；必要性: 非必要；参见 [WBI 签名](../misc/sign/wbi.md)"
+          schema:
+            type: number
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 视频列表
+                    items:
+                      type: object
+                      properties:
+                        note:
+                          type: string
+                          description: “根据稿件内容质量、近期的数据综合展示，动态更新”；目前恒为此结果
+                        list:
+                          type: array
+                          description: 视频列表；暂无
+                          items:
+                            type: object
+                            properties:
+                              "0":
+                                type: object
+                                description: 排行榜第1名
+                              "n":
+                                type: object
+                                description: 排行榜第(n+1)名
+                              "99":
+                                type: object
+                                description: 排行榜第100名
+              example:
+                code: 0
+                data:
+                  list:
+                    - aid: 517751921
+                      bvid: BV1Eg411v7a1
+                      cid: 896512490
+                      copyright: 1
+                      ctime: 1668856639
+                      desc: |-
+                        新番时光机，回顾十年前的动画！本期为2012年10月
+
+                        往期：
+                        BV1Br4y1y7ri
+                        BV1Ly4y1s7wp
+                        BV16r4y1A7w4
+                        BV1c64y1f7ff
+                        BV1sA411A7JD
+                        BV1wT4y1D729
+                        BV1mR4y1A7Ey
+                        BV1gB4y1V7sz
+                      dimension:
+                        height: 1080
+                        rotate: 0
+                        width: 1920
+                      duration: 752
+                      dynamic: 泛式队长，时光机更新！
+                      first_frame: http://i2.hdslb.com/bfs/storyff/n221119a29spw3xihz66g3aeuae34t8i_firsti.jpg
+                      owner:
+                        face: https://i0.hdslb.com/bfs/face/2608aaa45309c77ac88fbfaa40e160b8c7892985.jpg
+                        mid: 63231
+                        name: 泛式
+                      pic: http://i1.hdslb.com/bfs/archive/c70d89ce459eb4a501885f7050ee37d94a5944e4.jpg
+                      pub_location: 上海
+                      pubdate: 1668856639
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 0
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      score: 0
+                      season_id: 21183
+                      short_link: https://b23.tv/BV1Eg411v7a1
+                      short_link_v2: https://b23.tv/BV1Eg411v7a1
+                      stat:
+                        aid: 517751921
+                        coin: 58324
+                        danmaku: 14224
+                        dislike: 0
+                        favorite: 28753
+                        his_rank: 11
+                        like: 136884
+                        now_rank: 0
+                        reply: 5601
+                        share: 6548
+                        view: 1156543
+                      state: 0
+                      tid: 253
+                      title: 神作之月！十年前的奇迹！新番时光机「2012年10月篇」
+                      tname: 动漫杂谈
+                      videos: 1
+                    - aid: 987795979
+                      bvid: BV1D44y1Q7im
+                      cid: 895657562
+                      copyright: 1
+                      ctime: 1668780416
+                      desc: 这一期我把之前十多期的火影加海贼王的内容做了个合集，把做得还可以的片段浓缩成这3分钟，有部分重制了，下一次这类型的视频等着绿牛和尼卡路飞出场，在做多一期—。—感觉还可以的话就给我个三连……或者一个免费的赞，谢谢了
+                      dimension:
+                        height: 1080
+                        rotate: 0
+                        width: 1920
+                      duration: 196
+                      dynamic: ""
+                      first_frame: http://i2.hdslb.com/bfs/storyff/n221118qn157llqyqytou2d6cypvute8_firsti.jpg
+                      mission_id: 1074046
+                      owner:
+                        face: https://i0.hdslb.com/bfs/face/83b4dd8830c24ee73fbc59f0bd974ea37b0a9470.jpg
+                        mid: 601674546
+                        name: "-夏秋冬-"
+                      pic: http://i1.hdslb.com/bfs/archive/6045782867b5dd91196d93324028f3346eed663a.jpg
+                      pub_location: 广东
+                      pubdate: 1668830400
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 1
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      score: 0
+                      short_link: https://b23.tv/BV1D44y1Q7im
+                      short_link_v2: https://b23.tv/BV1D44y1Q7im
+                      stat:
+                        aid: 987795979
+                        coin: 54977
+                        danmaku: 3460
+                        dislike: 0
+                        favorite: 33358
+                        his_rank: 15
+                        like: 116834
+                        now_rank: 0
+                        reply: 2393
+                        share: 45656
+                        view: 2098359
+                      state: 0
+                      tid: 27
+                      title: 看海贼的和看火影的都沉默了......
+                      tname: 综合
+                      videos: 1
+                    - aid: 690264225
+                      bvid: BV1S24y1y7yn
+                      cid: 896556696
+                      copyright: 1
+                      ctime: 1668860302
+                      desc: 点个关注再走哦~
+                      dimension:
+                        height: 1080
+                        rotate: 0
+                        width: 1920
+                      duration: 832
+                      dynamic: |-
+                        #动漫杂谈# #新奥特曼# 
+                        新奥特曼这部电影终于也是借着在你B的推出全网首播
+                        我也终于是蹭到一回热度了
+                        这次电影其实评价十分的两极化，那么他究竟讲了什么，我又觉得他怎么样呢，答案就在视频中
+                        本期视频点赞10w投币4w后面做德凯完结吐槽
+                      first_frame: http://i0.hdslb.com/bfs/storyff/n221119a23dw30m9rx43073w439ptba1_firsti.jpg
+                      mission_id: 1028236
+                      owner:
+                        face: https://i1.hdslb.com/bfs/face/951d0a41b33e0c73a0460d20ee83c4c62b0da45f.jpg
+                        mid: 730732
+                        name: 瓶子君152
+                      pic: http://i1.hdslb.com/bfs/archive/f1ff369250c5fa72106e32e3d7862740ba6a3ab9.jpg
+                      pub_location: 上海
+                      pubdate: 1668860302
+                      rights:
+                        arc_pay: 0
+                        autoplay: 1
+                        bp: 0
+                        download: 0
+                        elec: 0
+                        hd5: 1
+                        is_cooperation: 0
+                        movie: 0
+                        no_background: 0
+                        no_reprint: 1
+                        pay: 0
+                        pay_free_watch: 0
+                        ugc_pay: 0
+                        ugc_pay_preview: 0
+                      score: 0
+                      short_link: https://b23.tv/BV1S24y1y7yn
+                      short_link_v2: https://b23.tv/BV1S24y1y7yn
+                      stat:
+                        aid: 690264225
+                        coin: 49980
+                        danmaku: 4718
+                        dislike: 0
+                        favorite: 20847
+                        his_rank: 18
+                        like: 131574
+                        now_rank: 0
+                        reply: 3816
+                        share: 4100
+                        view: 1503667
+                      state: 0
+                      tid: 86
+                      title: 评分7.0！风评不佳？诚实吐槽特摄电影《新奥特曼》
+                      tname: 特摄
+                      videos: 1
+                  note: 根据稿件内容质量、近期的数据综合展示，动态更新
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

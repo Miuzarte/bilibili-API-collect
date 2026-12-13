@@ -1,0 +1,153 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - teenager"
+  version: 1.0.0
+  description: 青少年守护模式接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: teenager
+    description: 青少年守护模式接口
+paths:
+  "/x/v2/account/teenagers/update":
+    servers:
+      - url: https://app.bilibili.com
+    post:
+      tags:
+        - teenager
+      summary: 开启/关闭
+      description: |-
+        来源文档: `docs/teenager/teenager_mode.md`
+
+        认证方式：APP（详见[设备各类标识算法](../misc/device_identity.md)）
+      operationId: teenager_post_app_x_v2_account_teenagers_update
+      "x-bili-doc": docs/teenager/teenager_mode.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                appkey:
+                  type: string
+                  description: "APP密钥；必要性: APP必要"
+                ts:
+                  type: integer
+                  description: "当前时间戳；必要性: APP必要"
+                sign:
+                  type: string
+                  description: "APP签名；必要性: APP必要"
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP必要"
+                device_model:
+                  type: string
+                  description: "设备 Model；必要性: APP必要"
+                channel:
+                  type: string
+                  description: "APP下载渠道；必要性: APP必要；比如yingyongbao"
+                mobi_app:
+                  type: string
+                  description: "APP 包类型；必要性: APP必要"
+                platform:
+                  type: string
+                  description: "平台类型；必要性: APP必要；android"
+                c_locale:
+                  type: string
+                  description: "语言；必要性: 非必要；zh_CN"
+                s_locale:
+                  type: string
+                  description: "语言；必要性: 非必要；zh_CN"
+                statistics:
+                  type: string
+                  description: "?；必要性: 必要；一般固定为{\"appId\":1,\"platform\":3,\"version\":\"7.27.0\",\"abtest\":\"\"},非key-value入参需要转URL编码"
+                pwd:
+                  type: integer
+                  description: "密码；必要性: 必要；开启时为4位，关闭时必须为空"
+                teenagers_mode:
+                  type: integer
+                  description: "开启/关闭模式；必要性: 必要；0为开启，1为关闭"
+                teenagers_status:
+                  type: integer
+                  description: "当前模式状态；必要性: 必要；0为已经开启，1为目前关闭"
+              required:
+                - appkey
+                - ts
+                - sign
+                - access_key
+                - device_model
+                - channel
+                - mobi_app
+                - platform
+                - statistics
+                - pwd
+                - teenagers_mode
+                - teenagers_status
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功 ; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

@@ -822,9 +822,9 @@ curl 'https://api.bilibili.com/x/space/notice/set' \
 
 ### 主页板块布局与权限
 
-#### 查询空间设置
+#### 查询空间设置（已失效）
 
-> http://space.bilibili.com/ajax/settings/getSettings
+> ~~http://space.bilibili.com/ajax/settings/getSettings~~（已失效，HTTP 404）
 
 *请求方式：GET*
 
@@ -1008,9 +1008,9 @@ curl -G 'http://space.bilibili.com/ajax/settings/getSettings' \
 
 </details>
 
-#### 查询可用头图列表 (Web端)
+#### 查询可用头图列表 (Web端)（已失效）
 
-> https://space.bilibili.com/ajax/topphoto/getlist
+> ~~https://space.bilibili.com/ajax/topphoto/getlist~~（已失效，HTTP 404）
 
 *请求方式: GET*
 
@@ -1280,9 +1280,9 @@ curl -G "https://space.bilibili.com/ajax/topphoto/getlist" \
 
 </details>
 
-### 设置空间头图 (Web端)
+### 设置空间头图 (Web端)（已失效）
 
-> https://space.bilibili.com/ajax/settings/setToutu
+> ~~https://space.bilibili.com/ajax/settings/setToutu~~（已失效，HTTP 404）
 
 *请求方式: POST*
 
@@ -1327,9 +1327,9 @@ curl -X POST "https://space.bilibili.com/ajax/settings/setToutu" \
 
 </details>
 
-#### 调整空间板块布局
+#### 调整空间板块布局（已失效）
 
-> http://space.bilibili.com/ajax/settings/setIndexOrder
+> ~~http://space.bilibili.com/ajax/settings/setIndexOrder~~（已失效，HTTP 404）
 
 *请求方式：POST*
 
@@ -1406,9 +1406,9 @@ curl 'https://space.bilibili.com/ajax/settings/setIndexOrder' \
 
 </details>
 
-#### 修改空间隐私权限
+#### 修改空间隐私权限（已失效）
 
-> http://space.bilibili.com/ajax/settings/setPrivacy
+> ~~http://space.bilibili.com/ajax/settings/setPrivacy~~（已失效，HTTP 404）
 
 *请求方式：POST*
 
@@ -1462,9 +1462,9 @@ curl 'https://space.bilibili.com/ajax/settings/setPrivacy' \
 
 ### 查询用户最近访问内容
 
-#### 查询用户最近玩过的游戏
+#### 查询用户最近玩过的游戏（已失效）
 
-> https://api.bilibili.com/x/space/lastplaygame
+> ~~https://api.bilibili.com/x/space/lastplaygame~~（已失效，HTTP 404，请改用下方 V2 接口）
 
 *请求方式：GET*
 
@@ -4511,9 +4511,9 @@ curl -G 'https://api.bilibili.com/pugv/app/web/season/page' \
 
 <img src="../../assets/img/sub.svg" width="100" height="100" />
 
-### 查询用户追番预览列表
+### 查询用户追番预览列表（已失效）
 
-> http://space.bilibili.com/ajax/Bangumi/getList
+> ~~http://space.bilibili.com/ajax/Bangumi/getList~~（已失效，HTTP 404）
 
 *请求方式：GET*
 
@@ -4883,9 +4883,9 @@ curl -G 'https://api.bilibili.com/x/space/bangumi/follow/list' \
 
 </details>
 
-### 查询用户关注的TAG（话题）
+### 查询用户关注的TAG（话题）（已失效）
 
-> http://space.bilibili.com/ajax/tags/getSubList
+> ~~http://space.bilibili.com/ajax/tags/getSubList~~（已失效，HTTP 404）
 
 *请求方式：GET*
 

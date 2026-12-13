@@ -1,0 +1,2245 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - danmaku"
+  version: 1.0.0
+  description: 视频弹幕（Protobuf/XML）、历史弹幕与操作接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: danmaku
+    description: 视频弹幕（Protobuf/XML）、历史弹幕与操作接口
+paths:
+  "/bfs/dm/{data}.bin":
+    servers:
+      - url: https://i0.hdslb.com
+    get:
+      tags:
+        - danmaku
+      summary: 获取实时弹幕
+      description: |-
+        来源文档: `docs/danmaku/danmaku_proto.md`
+
+        认证方式：半匿名（部分视频在无 Cookie: SESSDATA 时只返回部分弹幕）
+
+        接口备注: （BAS/代码弹幕专包）
+      operationId: danmaku_get_i0_bfs_dm_data_bin
+      "x-bili-doc": docs/danmaku/danmaku_proto.md
+      "x-bili-status": "template-only"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: data
+          in: path
+          required: true
+          description: 路径参数 data
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: true
+          description: "弹幕类；必要性: 必要；1：视频弹幕; 2：漫画弹幕"
+          schema:
+            type: integer
+        - name: oid
+          in: query
+          required: true
+          description: "视频 cid；必要性: 必要"
+          schema:
+            type: integer
+        - name: pid
+          in: query
+          required: false
+          description: "稿件 avid；必要性: 非必要"
+          schema:
+            type: integer
+        - name: segment_index
+          in: query
+          required: true
+          description: "分包；必要性: 必要；6min 一包"
+          schema:
+            type: integer
+        - name: pull_mode
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+        - name: pe
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            "application/octet-stream":
+              schema:
+                type: string
+                format: binary
+                description: Protobuf 二进制响应
+  "/x/dm/adv/buy":
+    post:
+      tags:
+        - danmaku
+      summary: 购买高级弹幕发送权限
+      description: |-
+        来源文档: `docs/danmaku/action.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: danmaku_post_x_dm_adv_buy
+      "x-bili-doc": docs/danmaku/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP方式必要"
+                mode:
+                  type: string
+                  description: "sp；必要性: 必要"
+                cid:
+                  type: integer
+                  description: "视频cid；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - access_key
+                - mode
+                - cid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -102：账号被封停; -111：csrf校验失败; -107：硬币不足; -400：请求错误; 36007：不允许购买; 36009：正在确认中; 36010：已购买"
+                  message:
+                    type: string
+                    description: 返回信息
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: 已成功购买
+  "/x/dm/adv/state":
+    get:
+      tags:
+        - danmaku
+      summary: 检测高级弹幕发送权限
+      description: |-
+        来源文档: `docs/danmaku/action.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: danmaku_get_x_dm_adv_state
+      "x-bili-doc": docs/danmaku/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: access_key
+          in: query
+          required: true
+          description: "APP登录Token；必要性: APP方式必要"
+          schema:
+            type: string
+        - name: mode
+          in: query
+          required: true
+          description: "sp；必要性: 必要"
+          schema:
+            type: string
+        - name: cid
+          in: query
+          required: true
+          description: "视频cid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; --400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    nullable: true
+                    description: 有效时：信息本体
+                    properties:
+                      coins:
+                        type: integer
+                        description: 需要支付的硬币数
+                      confirm:
+                        type: integer
+                        description: 是否同意；1：同意; 2：未同意; 未购买时无此项
+                      accept:
+                        type: boolean
+                        description: 是否允许申请；true：允许; false：不允许
+                      hasBuy:
+                        type: boolean
+                        description: 是否已购买；true：已购买; 未购买时无此项
+              example:
+                code: 0
+                data:
+                  accept: true
+                  coins: 2
+                  confirm: 1
+                  hasBuy: true
+                message: "0"
+                ttl: 1
+  "/x/dm/recall":
+    post:
+      tags:
+        - danmaku
+      summary: 撤回弹幕
+      description: |-
+        来源文档: `docs/danmaku/action.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: danmaku_post_x_dm_recall
+      "x-bili-doc": docs/danmaku/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP方式必要"
+                dmid:
+                  type: integer
+                  description: "弹幕dmid；必要性: 必要"
+                cid:
+                  type: integer
+                  description: "视频cid；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - access_key
+                - dmid
+                - cid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -102：账号被封停; -111：csrf校验失败; -400：请求错误; -404：无此项; 36301：撤回失败，弹幕发送已过2分钟; 36302：撤回失败，弹幕已经被删除或撤回; 36303：撤回失败，今天撤回的机会已经用完; 36304：撤回失败，服务器出错"
+                  message:
+                    type: string
+                    description: 错误信息；成功后显示剩余次数
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: 撤回成功，你还有3次撤回机会
+  "/x/dm/report/add":
+    post:
+      tags:
+        - danmaku
+      summary: 举报弹幕
+      description: |-
+        来源文档: `docs/danmaku/action.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: danmaku_post_x_dm_report_add
+      "x-bili-doc": docs/danmaku/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP方式必要"
+                cid:
+                  type: integer
+                  description: "视频cid；必要性: 必要"
+                dmid:
+                  type: integer
+                  description: "弹幕dmid；必要性: 必要"
+                reason:
+                  type: integer
+                  description: "举报类型；必要性: 必要；**类型代码见下表**"
+                content:
+                  type: string
+                  description: "其他举报备注；必要性: 非必要；reason=11时有效"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - access_key
+                - cid
+                - dmid
+                - reason
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf 校验失败; -400：请求错误; 36201：举报弹幕不存在; 36203：举报原因类型错误; 36204：已举报"
+                  message:
+                    type: string
+                    description: 错误信息；默认为空
+                  tll:
+                    type: integer
+                    description: 1；举报失败时
+              example:
+                code: 0
+                message: ""
+  "/x/v1/dm/list.so":
+    get:
+      tags:
+        - danmaku
+      summary: 获取实时弹幕1
+      description: "来源文档: `docs/danmaku/danmaku_xml.md`"
+      operationId: danmaku_get_x_v1_dm_list_so
+      "x-bili-doc": docs/danmaku/danmaku_xml.md
+      "x-bili-status": verified
+      parameters:
+        - name: oid
+          in: query
+          required: true
+          description: "视频cid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值，0 表示成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 响应数据
+  "/x/v2/dm/ajax":
+    get:
+      tags:
+        - danmaku
+      summary: 获取弹幕快照
+      description: "来源文档: `docs/danmaku/snapshot.md`"
+      operationId: danmaku_get_x_v2_dm_ajax
+      "x-bili-doc": docs/danmaku/snapshot.md
+      "x-bili-status": verified
+      parameters:
+        - name: aid
+          in: query
+          required: true
+          description: "稿件avid或稿件bvid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -404：无视频"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    description: 预览列表
+                    items:
+                      type: string
+              example:
+                code: 0
+                data:
+                  - 漫画比动漫好看而且血腥
+                  - "666"
+                  - 金木小天使
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/buzzword/detail":
+    get:
+      tags:
+        - danmaku
+      summary: 查询名词解释详情
+      description: "来源文档: `docs/danmaku/buzzword.md`"
+      operationId: danmaku_get_x_v2_dm_buzzword_detail
+      "x-bili-doc": docs/danmaku/buzzword.md
+      "x-bili-status": verified
+      parameters:
+        - name: id
+          in: query
+          required: true
+          description: "名词id；必要性: 必要；如：1代表“kksk”; 2代表“打脸”"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -404：不存在该名词"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    nullable: true
+                    description: 数据本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 名词id
+                      name:
+                        type: string
+                        description: 名词
+                      description:
+                        type: string
+                        description: 名词解释
+                      picture:
+                        type: string
+                        description: 名词图片 url
+                      types:
+                        type: array
+                        description: 父分类列表；该名词可能隶属多个父分类
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 类型 id
+                            name:
+                              type: string
+                              description: 类型名称
+                            name_pinyin:
+                              type: string
+                              nullable: true
+                            level:
+                              type: integer
+                              description: 权重？
+                      related_words:
+                        type: array
+                        description: 近义词/相关词
+                        items:
+                          type: string
+                      uppers:
+                        type: array
+                        nullable: true
+                        description: 相关 UP 列表；该名词(梗)出处
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: UP 主 mid
+                            recommend:
+                              type: string
+                            name:
+                              type: string
+                              description: UP 主昵称
+                            face:
+                              type: string
+                              description: UP 主头像 url
+                            official:
+                              type: object
+                              description: UP 主认证信息
+                              properties:
+                                desc:
+                                  type: string
+                                role:
+                                  type: integer
+                                title:
+                                  type: string
+                                type:
+                                  type: integer
+                            followed:
+                              type: boolean
+                              description: 是否关注；需要登录(Cookie 或 APP); true已关注; false未关注
+                            fans_count:
+                              type: integer
+                              description: 粉丝数
+                      related_ugc:
+                        type: array
+                        nullable: true
+                        description: 相关 ucg 视频列表；该名词(梗)出处
+                        items:
+                          type: object
+                          properties:
+                            aid:
+                              type: integer
+                              description: 稿件 avid
+                            cid:
+                              type: integer
+                              description: 视频 cid
+                            name:
+                              type: string
+                              description: 视频标题
+                            link:
+                              type: string
+                              description: 空
+                            play:
+                              type: integer
+                              description: 播放数
+                            danmaku:
+                              type: integer
+                              description: 弹幕数
+                            duration:
+                              type: integer
+                              description: 视频时长；单位为秒
+                            cover:
+                              type: string
+                              description: 视频封面 url
+                      related_ogv:
+                        type: array
+                        nullable: true
+                        description: 相关 pgc 视频列表；该名词(梗)出处
+                        items:
+                          type: object
+                          properties:
+                            season_id:
+                              type: integer
+                              description: 剧集 ssid
+                            name:
+                              type: string
+                              description: 剧集标题
+                            play:
+                              type: integer
+                              description: 播放数
+                            followed:
+                              type: integer
+                              description: 追剧/番数
+                            is_followed:
+                              type: boolean
+                              description: 是否追剧/番；true已追剧/番; false未追剧/番
+                            new_ep:
+                              type: string
+                              description: 最新一集信息
+                            cover:
+                              type: string
+                              description: 剧集封面 url
+                            episodes:
+                              type: string
+                              nullable: true
+                            follow_info:
+                              type: object
+                      guides:
+                        type: object
+                        description: 推荐创作信息
+                        properties:
+                          description:
+                            type: string
+                            description: 创作推介文案
+                          contribute_tags:
+                            type: array
+                            description: 创作跳转按钮信息
+                            items:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                  description: 按钮文案
+                                link:
+                                  type: string
+                                  description: 跳转 uri；跳转至必剪或客户端创作入口
+                      related_buzzwords:
+                        type: array
+                        description: 推荐名词列表
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: "名词 id；用于[查询名词解释详情](#查询名词解释详情)"
+                            name:
+                              type: string
+                              description: 名词
+                            name_pinyin:
+                              type: string
+                              nullable: true
+                            picture:
+                              type: string
+                              description: 空
+                      topic:
+                        type: object
+                        description: 关联话题信息
+                        properties:
+                          topic_id:
+                            type: integer
+                            description: 关联话题id
+                          topic_name:
+                            type: string
+                            description: 关联话题名称
+                      show_dynamic:
+                        type: boolean
+                        description: 是否展示话题动态聚合；true展示; false不展示
+              example:
+                code: 0
+                data:
+                  description: 该梗是日语“ここすき”罗马音的字母缩写，翻译为喜欢这里。一般作为赞扬认可的弹幕出现在视频画面中。由于在2017年随着以《恶魔人》为BGM和语音剪辑素材的《美洲豹人》系列作品的传播，让这个梗快速的通过弹幕流行开，并频繁出现在各类稿件经典画面中。
+                  guides:
+                    contribute_tags:
+                      - link: "bilibili://uper/appTraffic?appScheme=bcut%3A%2F%2Fstudio%2Fmaterial_editor%2F%3Ftab_id%3D1%26sub_id%3D90160%26third_id%3D150281&appName=com.bilibili.studio&appID=1299589486"
+                        title: 拍同款
+                    description: "使用同款热梗素材创作你的专属作品吧！添加热梗主题#kksk是什么梗#参与投稿，优质稿件会优先展示在哔哩哔哩热词图鉴相关推荐中哦！"
+                  id: 1
+                  name: kksk
+                  picture: https://i0.hdslb.com/bfs/archive/c269c9ca1b5eb730ee1d77aadd28e3165eaa4d6d.png
+                  related_buzzwords: null
+                  related_ogv: null
+                  related_ugc:
+                    - aid: 30056798
+                      cid: 52388183
+                      cover: http://i0.hdslb.com/bfs/archive/f0433d2dacf4b3397a9390ab982cefd138dbf8c8.jpg
+                      danmaku: 8292
+                      duration: 188
+                      link: ""
+                      name: 恶 魔 人
+                      play: 3434500
+                  related_words:
+                    - 恶魔人
+                    - 美洲豹人
+                    - 喜欢这里
+                  show_dynamic: false
+                  topic:
+                    topic_id: 7642
+                    topic_name: kksk是什么梗
+                  types:
+                    - id: 4
+                      level: 0
+                      name: 哔哩哔哩热词图鉴
+                      name_pinyin: null
+                    - id: 5
+                      level: 0
+                      name: 语言类
+                      name_pinyin: null
+                    - id: 9
+                      level: 0
+                      name: 空耳
+                      name_pinyin: null
+                  uppers:
+                    - face: http://i2.hdslb.com/bfs/face/96dd8cc4f2922bd81e5a938f6ad02b3e3041debe.jpg
+                      fans_count: 1416
+                      followed: false
+                      id: 488450
+                      name: PXN1
+                      official:
+                        desc: ""
+                        role: 0
+                        title: ""
+                        type: -1
+                      recommend: ""
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/buzzword/list":
+    get:
+      tags:
+        - danmaku
+      summary: 拉取名词解释列表
+      description: "来源文档: `docs/danmaku/buzzword.md`"
+      operationId: danmaku_get_x_v2_dm_buzzword_list
+      "x-bili-doc": docs/danmaku/buzzword.md
+      "x-bili-status": verified
+      parameters:
+        - name: type_id
+          in: query
+          required: true
+          description: "名词类型；必要性: 必要；如：4代表“哔哩哔哩热词图鉴”; 5代表“语言类”"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "每页项数；必要性: 非必要；默认为20"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      type:
+                        type: object
+                        description: 类型信息
+                        properties:
+                          id:
+                            type: integer
+                            description: 类型 id
+                          name:
+                            type: string
+                            description: 类型名称
+                          name_pinyin:
+                            type: object
+                            description: 拼音信息；见副表
+                            properties:
+                              "对应单个汉字 1":
+                                type: string
+                                description: 拼音字串
+                              "对应单个汉字 n":
+                                type: string
+                                description: 拼音字串
+                              哔:
+                                type: string
+                              哩:
+                                type: string
+                              图:
+                                type: string
+                              热:
+                                type: string
+                              词:
+                                type: string
+                              鉴:
+                                type: string
+                          level:
+                            type: integer
+                      buzzwords:
+                        type: array
+                        description: 词语列表
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: "名词 id；用于[查询名词解释详情](#查询名词解释详情)"
+                            name:
+                              type: string
+                              description: 名词
+                            name_pinyin:
+                              type: object
+                              description: 拼音信息；见副表
+                              properties:
+                                "对应单个汉字 1":
+                                  type: string
+                                  description: 拼音字串
+                                "对应单个汉字 n":
+                                  type: string
+                                  description: 拼音字串
+                                乐:
+                                  type: string
+                                侠:
+                                  type: string
+                                鸡:
+                                  type: string
+                                麦:
+                                  type: string
+                            picture:
+                              type: string
+                              description: 名词图片 url
+                      page:
+                        type: object
+                        description: 页面信息
+                        properties:
+                          num:
+                            type: integer
+                            description: 当前页码
+                          size:
+                            type: integer
+                            description: 每页项数
+                          total:
+                            type: integer
+                            description: 总计项数
+                          cnt:
+                            type: integer
+                            description: "(?)"
+              example:
+                code: 0
+                data:
+                  buzzwords:
+                    - id: 145
+                      name: 麦乐鸡侠
+                      name_pinyin:
+                        乐: lè
+                        侠: xiá
+                        鸡: jī
+                        麦: mài
+                      picture: https://i0.hdslb.com/bfs/archive/1cdec1ff86733a38c1a9ff824dde6d4121955aee.png
+                    - id: 146
+                      name: 金钱豹
+                      name_pinyin:
+                        豹: bào
+                        金: jīn
+                        钱: qián
+                      picture: https://i0.hdslb.com/bfs/archive/3d492f4c01da7d15073d3175871e14ed56f0f78a.png
+                    - id: 11
+                      name: 通辽可汗
+                      name_pinyin:
+                        可: kě
+                        汗: hàn
+                        辽: liáo
+                        通: tōng
+                      picture: https://i0.hdslb.com/bfs/archive/ca332fb5f9da48497298cf26fe07b1f061e53a0b.jpg
+                  page:
+                    cnt: 0
+                    num: 1
+                    size: 10
+                    total: 143
+                  type:
+                    id: 4
+                    level: 0
+                    name: 哔哩哔哩热词图鉴
+                    name_pinyin:
+                      哔: bì
+                      哩: lī
+                      图: tú
+                      热: rè
+                      词: cí
+                      鉴: jiàn
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/command/grade/post":
+    post:
+      tags:
+        - danmaku
+      summary: 发送打分弹幕
+      description: |-
+        来源文档: `docs/danmaku/action.md`
+
+        认证方式: Cookie (SESSDATA)
+      operationId: danmaku_post_x_v2_dm_command_grade_post
+      "x-bili-doc": docs/danmaku/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                aid:
+                  type: integer
+                  description: "稿件 aid；必要性: 必要"
+                cid:
+                  type: integer
+                  description: "分 P cid；必要性: 必要"
+                progress:
+                  type: integer
+                  description: "播放进度；必要性: 必要；单位为毫秒"
+                grade_id:
+                  type: integer
+                  description: "打分 id；必要性: 必要"
+                grade_score:
+                  type: integer
+                  description: "分数；必要性: 偶数, 最大 10"
+                polaris_app_id:
+                  type: integer
+                  description: "100；必要性: 不必要"
+                polaris_platfrom:
+                  type: integer
+                  description: "5；必要性: 不必要"
+                spmid:
+                  type: string
+                  description: "333.788.0.0；必要性: 不必要"
+                from_spmid:
+                  type: string
+                  description: "来源 spmid；必要性: 不必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token (即 Cookie 中的 bili_jct)；必要性: 必要"
+              required:
+                - aid
+                - cid
+                - progress
+                - grade_id
+                - polaris_app_id
+                - polaris_platfrom
+                - spmid
+                - from_spmid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0: 成功"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      dmid:
+                        type: integer
+                        description: 弹幕dmid
+                      dmid_str:
+                        type: string
+                        description: 弹幕dmid；字串形式
+                      visible:
+                        type: boolean
+                        description: 是否可见
+                      action:
+                        type: string
+                        description: "动作；\"grade:\" + (请求的分数 / 2)"
+                      dmidStr:
+                        type: string
+              example:
+                code: 0
+                data:
+                  action: grade:5
+                  dmid: 1651556419721443584
+                  dmidStr: "1651556419721443584"
+                  visible: true
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/command/post":
+    post:
+      tags:
+        - danmaku
+      summary: 发送互动弹幕
+      description: |-
+        来源文档: `docs/danmaku/action.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: danmaku_post_x_v2_dm_command_post
+      "x-bili-doc": docs/danmaku/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP方式必要"
+                type:
+                  type: integer
+                  description: "互动弹幕类型；必要性: 必要；1：UP主头像弹幕; 2：关联视频弹幕; 5：视频内嵌引导关注按钮"
+                aid:
+                  type: integer
+                  description: "稿件avid；必要性: 必要"
+                cid:
+                  type: integer
+                  description: "视频cid；必要性: 必要"
+                progress:
+                  type: integer
+                  description: "弹幕出现在视频内的时间；必要性: 非必要；单位为毫秒; 默认为0"
+                plat:
+                  type: integer
+                  description: "平台标识；必要性: 必要；1：web端; 2：安卓端; 8：视频管理页面"
+                data:
+                  type: string
+                  description: "json序列；必要性: 必要"
+                dmid:
+                  type: integer
+                  description: "修改互动弹幕的弹幕id；必要性: 非必要；注：修改弹幕plat必须为8"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - access_key
+                - type
+                - aid
+                - cid
+                - plat
+                - data
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -102：账号被封停; -111：csrf校验失败; -400：请求错误; -404：无此项; -500：服务器错误; 36711：该视频禁止发送弹幕; 79026：发送失败，请勿填写当前稿件bvid; 79024：发送失败，请输入正确的bvid; 79036：该指令弹幕超出限制; 79037：关注弹幕坐标溢出"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      duration:
+                        type: integer
+                        description: 持续时间；单位为毫秒
+                      posX:
+                        type: integer
+                        description: "X坐标；区间：[118-549]"
+                      posY:
+                        type: integer
+                        description: "Y坐标；区间：[82-293]"
+                      icon:
+                        type: string
+                        description: 按钮图片url；不应该是关注按钮吗，但这个是圆形的
+                      type:
+                        type: integer
+                        description: 关注按钮类型；0：仅关注; 1：仅三联; 2：关注+三联
+                      command:
+                        type: string
+                      content:
+                        type: string
+                      extra:
+                        type: string
+                      id:
+                        type: integer
+                      idStr:
+                        type: string
+                      mid:
+                        type: integer
+                      oid:
+                        type: integer
+              example:
+                code: 0
+                data:
+                  command: "#UP#"
+                  content: test
+                  extra: "{\"icon\":\"http://i0.hdslb.com/bfs/face/aebb2639a0d47f2ce1fec0631f412eaf53d4a0be.jpg\"}"
+                  id: 39053842117558280
+                  idStr: "39053842117558279"
+                  mid: 293793435
+                  oid: 230709860
+                  type: 1
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/edit/pool":
+    post:
+      tags:
+        - danmaku
+      summary: 修改字幕池
+      description: |-
+        来源文档: `docs/danmaku/action.md`
+
+        认证方式：Cookie（SESSDATA） 或APP
+      operationId: danmaku_post_x_v2_dm_edit_pool
+      "x-bili-doc": docs/danmaku/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP方式必要"
+                type:
+                  type: integer
+                  description: "弹幕类选择；必要性: 必要；1：视频弹幕"
+                oid:
+                  type: integer
+                  description: "视频cid；必要性: 必要"
+                dmids:
+                  type: integer
+                  description: "弹幕dmid；必要性: 必要；多个id之间用,分隔"
+                pool:
+                  type: integer
+                  description: "操作代码；必要性: 必要；0：移出字幕池; 1：移入字幕池"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - access_key
+                - type
+                - oid
+                - dmids
+                - pool
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf 校验失败; -400：请求错误; -403：访问权限不足"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/edit/state":
+    post:
+      tags:
+        - danmaku
+      summary: "保护&删除弹幕"
+      description: |-
+        来源文档: `docs/danmaku/action.md`
+
+        认证方式：Cookie（SESSDATA） 或APP
+      operationId: danmaku_post_x_v2_dm_edit_state
+      "x-bili-doc": docs/danmaku/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP方式必要"
+                type:
+                  type: integer
+                  description: "弹幕类选择；必要性: 必要；1：视频弹幕"
+                oid:
+                  type: integer
+                  description: "视频cid；必要性: 必要"
+                dmids:
+                  type: integer
+                  description: "弹幕dmid；必要性: 必要；多个id之间用,分隔"
+                state:
+                  type: integer
+                  description: "操作代码；必要性: 必要；1：删除弹幕; 2：弹幕保护; 3：取消保护"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - access_key
+                - type
+                - oid
+                - dmids
+                - state
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf 校验失败; -400：请求错误; -403：访问权限不足"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/history":
+    get:
+      tags:
+        - danmaku
+      summary: 获取历史弹幕xml接口
+      description: |-
+        来源文档: `docs/danmaku/history.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: danmaku_get_x_v2_dm_history
+      "x-bili-doc": docs/danmaku/history.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "1；必要性: 必要"
+          schema:
+            type: integer
+        - name: oid
+          in: query
+          required: true
+          description: "视频cid；必要性: 必要"
+          schema:
+            type: integer
+        - name: date
+          in: query
+          required: true
+          description: "弹幕日期；必要性: 必要；YYYY-MM-DD"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值，0 表示成功
+                  message:
+                    type: string
+                    description: 错误信息
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 响应数据
+  "/x/v2/dm/history/index":
+    get:
+      tags:
+        - danmaku
+      summary: 查询历史弹幕日期
+      description: |-
+        来源文档: `docs/danmaku/history.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: danmaku_get_x_v2_dm_history_index
+      "x-bili-doc": docs/danmaku/history.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "1；必要性: 必要"
+          schema:
+            type: integer
+        - name: oid
+          in: query
+          required: true
+          description: "视频cid；必要性: 必要"
+          schema:
+            type: integer
+        - name: month
+          in: query
+          required: true
+          description: "查询目标年月；必要性: 必要；YYYY-MM"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: array
+                    nullable: true
+                    description: 日期列表
+                    items:
+                      type: string
+              example:
+                code: 0
+                data:
+                  - "2020-01-21"
+                  - "2020-01-22"
+                  - "2020-01-23"
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/list/seg.so":
+    get:
+      tags:
+        - danmaku
+      summary: 获取实时弹幕
+      description: |-
+        来源文档: `docs/danmaku/danmaku_proto.md`
+
+        认证方式：半匿名（部分视频在无 Cookie: SESSDATA 时只返回部分弹幕）
+
+        接口备注: （APP端）
+      operationId: danmaku_get_x_v2_dm_list_seg_so
+      "x-bili-doc": docs/danmaku/danmaku_proto.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "弹幕类；必要性: 必要；1：视频弹幕; 2：漫画弹幕"
+          schema:
+            type: integer
+        - name: oid
+          in: query
+          required: true
+          description: "视频 cid；必要性: 必要"
+          schema:
+            type: integer
+        - name: pid
+          in: query
+          required: false
+          description: "稿件 avid；必要性: 非必要"
+          schema:
+            type: integer
+        - name: segment_index
+          in: query
+          required: true
+          description: "分包；必要性: 必要；6min 一包"
+          schema:
+            type: integer
+        - name: pull_mode
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+        - name: pe
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            "application/x-protobuf":
+              schema:
+                type: string
+                format: binary
+                description: Protobuf 二进制响应
+  "/x/v2/dm/post":
+    post:
+      tags:
+        - danmaku
+      summary: 发送视频弹幕
+      description: |-
+        来源文档: `docs/danmaku/action.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: danmaku_post_x_v2_dm_post
+      "x-bili-doc": docs/danmaku/action.md
+      "x-bili-sign": wbi
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - WbiSign: []
+        - AppAuth: []
+      parameters:
+        - name: web_location
+          in: query
+          required: true
+          description: "普通视频: 1315873；必要性: 不必要"
+          schema:
+            type: string
+        - name: csrf
+          in: query
+          required: true
+          description: "CSRF Token (即 Cookie 中 bili_jct)；必要性: Cookie 方式必要"
+          schema:
+            type: string
+        - name: w_rid
+          in: query
+          required: true
+          description: "Wbi 签名；必要性: 必要；参见 [Wbi 签名](../misc/sign/wbi.md)"
+          schema:
+            type: string
+        - name: wts
+          in: query
+          required: true
+          description: "UNIX 秒级时间戳；必要性: 必要；参见 [Wbi 签名](../misc/sign/wbi.md)"
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP 登录 Token；必要性: APP 方式必要"
+                type:
+                  type: integer
+                  description: "弹幕类选择；必要性: 必要；1：视频弹幕; 2：漫画弹幕"
+                oid:
+                  type: integer
+                  description: "视频 cid；必要性: 必要"
+                msg:
+                  type: string
+                  description: "弹幕内容；必要性: 必要；长度小于 100 字符"
+                bvid:
+                  type: string
+                  description: "稿件 bvid；必要性: 必要（可选）；avid 与 bvid 任选一个"
+                aid:
+                  type: integer
+                  description: "稿件 avid；必要性: 必要（可选）；avid 与 bvid 任选一个"
+                progress:
+                  type: integer
+                  description: "弹幕出现在视频内的时间；必要性: 非必要；单位为毫秒; 默认为0"
+                color:
+                  type: integer
+                  description: "弹幕颜色设置；必要性: 非必要；十进制 RGB888 值; 如16777215为 #FFFFFF 即白色"
+                fontsize:
+                  type: integer
+                  description: "弹幕字号设置；必要性: 非必要；默认为 25; 极小：12; 超小：16; 小：18; 标准：25; 大：36; 超大：45; 极大：64"
+                pool:
+                  type: integer
+                  description: "弹幕池选择；必要性: 非必要；0：普通池; 1：字幕池; 2：特殊池（代码/BAS弹幕）; 默认为0"
+                mode:
+                  type: integer
+                  description: "弹幕类型选择；必要性: 必要；1：普通弹幕; 4：底部弹幕; 5：顶部弹幕; 7：高级弹幕; 9：BAS弹幕（pool必须为2）"
+                rnd:
+                  type: integer
+                  description: "当前时间戳*1000000；必要性: 非必要；**若无此项，则发送弹幕冷却时间限制为90s**; 若有此项，则发送弹幕冷却时间限制为5s"
+                colorful:
+                  type: integer
+                  description: "彩色弹幕；必要性: 非必要；60001：专属渐变彩色（需要会员）"
+                checkbox_type:
+                  type: integer
+                  description: "是否带 UP 身份标识；必要性: 非必要；0：普通; 4：带有标识"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于 Cookie）；必要性: Cookie 方式必要"
+              required:
+                - access_key
+                - type
+                - oid
+                - msg
+                - mode
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -102：账号被封停; -111：csrf校验失败; -400：请求错误; -404：无此项; 36700：系统升级中; 36701：弹幕包含被禁止的内容; 36702：弹幕长度大于100; 36703：发送频率过快; 36704：禁止向未审核的视频发送弹幕; 36705：您的等级不足，不能发送弹幕; 36706：您的等级不足，不能发送顶端弹幕; 36707：您的等级不足，不能发送底端弹幕; 36708：您的等级不足，不能发送彩色弹幕; 36709：您的等级不足，不能发送高级弹幕; 36710：您的权限不足，不能发送这种样式的弹幕; 36711：该视频禁止发送弹幕; 36712：level 1用户发送弹幕的最大长度为20; 36713：稿件未付费; 36714：弹幕发送时间不合法; 36715：当日操作数量超过上限; 36718：目前您不是大会员，无法使用会员权益"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      action:
+                        type: string
+                        description: （？）
+                      animation:
+                        type: string
+                        description: 弹幕样式 Json？
+                      colorful_src:
+                        type: object
+                        description: 渐变彩色样式信息？；当请求参数colorful=60001时有效
+                        properties:
+                          type:
+                            type: integer
+                            description: "60001"
+                          src:
+                            type: string
+                            description: 渐变色样式 Json？
+                      dm_content:
+                        type: string
+                        description: （？）
+                      dmid:
+                        type: integer
+                        description: 弹幕 dmid
+                      dmid_str:
+                        type: string
+                        description: 弹幕 dmid；字串形式
+                      visible:
+                        type: boolean
+                        description: （？）
+              example:
+                code: 0
+                data:
+                  action: ""
+                  dmid: 32161968826613768
+                  dmid_str: "32161968826613767"
+                  visible: true
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/thumbup/add":
+    post:
+      tags:
+        - danmaku
+      summary: 点赞弹幕
+      description: |-
+        来源文档: `docs/danmaku/action.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: danmaku_post_x_v2_dm_thumbup_add
+      "x-bili-doc": docs/danmaku/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP 登录 Token；必要性: APP 方式必要"
+                dmid:
+                  type: integer
+                  description: "目标弹幕 dmid；必要性: 必要"
+                oid:
+                  type: integer
+                  description: "目标弹幕所在视频 cid；必要性: 必要"
+                op:
+                  type: integer
+                  description: "操作；必要性: 必要；1：点赞; 2：取消点赞"
+                platform:
+                  type: string
+                  description: "平台标识；必要性: 非必要；web_player：web 播放器; android：安卓端"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于 Cookie）；必要性: Cookie 方式必要"
+              required:
+                - access_key
+                - dmid
+                - oid
+                - op
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf 校验失败; -400：请求错误; 36106：该弹幕已被删除; 36805：该视频禁止点赞弹幕; 65004：取消赞失败 未点赞过; 65006：已赞过"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  tll:
+                    type: integer
+                    description: "1"
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/thumbup/stats":
+    get:
+      tags:
+        - danmaku
+      summary: 查询指定dmid的点赞数
+      description: "来源文档: `docs/danmaku/thumbup.md`"
+      operationId: danmaku_get_x_v2_dm_thumbup_stats
+      "x-bili-doc": docs/danmaku/thumbup.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: oid
+          in: query
+          required: true
+          description: "视频 cid；必要性: 必要"
+          schema:
+            type: integer
+        - name: ids
+          in: query
+          required: true
+          description: "欲查询的弹幕 dmid；必要性: 必要；多个 id 之间用,分隔"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为 0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 弹幕 id 与之对应数据的 Map
+                    properties:
+                      "{弹幕 dmid}":
+                        type: object
+                        description: "{弹幕 dmid} 对应的点赞信息"
+                        properties:
+                          likes:
+                            type: integer
+                            description: 对应弹幕所获得的点赞数
+                          user_like:
+                            type: integer
+                            description: 当前用户是否点赞；0：未点赞; 1：已点赞; 需要登录（Cookie 或 APP）
+                          id_str:
+                            type: string
+                            description: 弹幕 dmid 字符串形式
+                          show_threshold:
+                            type: integer
+                            description: （？）
+                          reply_count:
+                            type: integer
+                            description: （？）
+                          gray_release_control:
+                            type: object
+                            description: （？）
+                            properties:
+                              show_dm_reply:
+                                type: boolean
+                                description: （？）
+                      "1318231376180646144":
+                        type: object
+                        properties:
+                          gray_release_control:
+                            type: object
+                            properties:
+                              show_dm_reply:
+                                type: boolean
+                          id_str:
+                            type: string
+                          likes:
+                            type: integer
+                          reply_count:
+                            type: integer
+                          show_threshold:
+                            type: integer
+                          user_like:
+                            type: integer
+                      "1318231518484950784":
+                        type: object
+                        properties:
+                          gray_release_control:
+                            type: object
+                            properties:
+                              show_dm_reply:
+                                type: boolean
+                          id_str:
+                            type: string
+                          likes:
+                            type: integer
+                          reply_count:
+                            type: integer
+                          show_threshold:
+                            type: integer
+                          user_like:
+                            type: integer
+                      "1318231736680887808":
+                        type: object
+                        properties:
+                          gray_release_control:
+                            type: object
+                            properties:
+                              show_dm_reply:
+                                type: boolean
+                          id_str:
+                            type: string
+                          likes:
+                            type: integer
+                          reply_count:
+                            type: integer
+                          show_threshold:
+                            type: integer
+                          user_like:
+                            type: integer
+              example:
+                code: 0
+                data:
+                  "1318231376180646144":
+                    gray_release_control:
+                      show_dm_reply: false
+                    id_str: "1318231376180646144"
+                    likes: 0
+                    reply_count: 0
+                    show_threshold: 10
+                    user_like: 0
+                  "1318231518484950784":
+                    gray_release_control:
+                      show_dm_reply: false
+                    id_str: "1318231518484950784"
+                    likes: 0
+                    reply_count: 0
+                    show_threshold: 10
+                    user_like: 0
+                  "1318231736680887808":
+                    gray_release_control:
+                      show_dm_reply: false
+                    id_str: "1318231736680887808"
+                    likes: 0
+                    reply_count: 0
+                    show_threshold: 10
+                    user_like: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/wbi/web/seg.so":
+    get:
+      tags:
+        - danmaku
+      summary: 获取实时弹幕
+      description: |-
+        来源文档: `docs/danmaku/danmaku_proto.md`
+
+        认证方式：半匿名（部分视频在无 Cookie: SESSDATA 时只返回部分弹幕）
+
+        接口备注: （web 端新接口，需要 wbi 认证）
+      operationId: danmaku_get_x_v2_dm_wbi_web_seg_so
+      "x-bili-doc": docs/danmaku/danmaku_proto.md
+      "x-bili-sign": wbi
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - WbiSign: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "弹幕类；必要性: 必要；1：视频弹幕; 2：漫画弹幕"
+          schema:
+            type: integer
+        - name: oid
+          in: query
+          required: true
+          description: "视频 cid；必要性: 必要"
+          schema:
+            type: integer
+        - name: pid
+          in: query
+          required: false
+          description: "稿件 avid；必要性: 非必要"
+          schema:
+            type: integer
+        - name: segment_index
+          in: query
+          required: true
+          description: "分包；必要性: 必要；6min 一包"
+          schema:
+            type: integer
+        - name: pull_mode
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+        - name: pe
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            "application/x-protobuf":
+              schema:
+                type: string
+                format: binary
+                description: Protobuf 二进制响应
+  "/x/v2/dm/web/config":
+    post:
+      tags:
+        - danmaku
+      summary: 修改弹幕个人配置（web端）
+      description: |-
+        来源文档: `docs/danmaku/config.md`
+
+        认证方式：Cookie（SESSDATA）或APP
+      operationId: danmaku_post_x_v2_dm_web_config
+      "x-bili-doc": docs/danmaku/config.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                access_key:
+                  type: string
+                  description: "APP登录Token；必要性: APP方式必要"
+                dm_switch:
+                  type: boolean
+                  description: "弹幕开关；必要性: 非必要；true：开启; false：关闭"
+                blockscroll:
+                  type: boolean
+                  description: "屏蔽类型-滚动；必要性: 非必要；true：不屏蔽; false：屏蔽"
+                blocktop:
+                  type: boolean
+                  description: "屏蔽类型-顶部；必要性: 非必要；同上"
+                blockbottom:
+                  type: boolean
+                  description: "屏蔽类型-底部；必要性: 非必要；同上"
+                blockcolor:
+                  type: boolean
+                  description: "屏蔽类型-彩色；必要性: 非必要；同上"
+                blockspecial:
+                  type: boolean
+                  description: "屏蔽类型-特殊；必要性: 非必要；同上"
+                ai_switch:
+                  type: boolean
+                  description: "是否打开智能云屏蔽；必要性: 非必要；true：开启; false：关闭"
+                ai_level:
+                  type: integer
+                  description: "智能云屏蔽等级；必要性: 非必要；区间：[0-10]; 0为默认等级（3级）"
+                preventshade:
+                  type: boolean
+                  description: "防挡弹幕（底部15%）；必要性: 非必要；true：开启; false：关闭"
+                dmask:
+                  type: boolean
+                  description: "智能防挡弹幕（人像蒙版）；必要性: 非必要；同上"
+                opacity:
+                  type: integer
+                  description: "弹幕不透明度；必要性: 非必要；区间：[0-1]"
+                dmarea:
+                  type: integer
+                  description: "弹幕显示区域；必要性: 非必要；100：不重叠; 75：3/4屏; 50：半瓶; 25：1/4屏; 0：不限"
+                speedplus:
+                  type: integer
+                  description: "弹幕速度；必要性: 非必要；区间：[0.4-1.6]"
+                fontsize:
+                  type: integer
+                  description: "字体大小；必要性: 非必要；区间：[0.4-1.6]"
+                screensync:
+                  type: boolean
+                  description: "跟随屏幕缩放比例；必要性: 非必要；true：开启; false：关闭"
+                speedsync:
+                  type: boolean
+                  description: "根据播放倍速调整速度；必要性: 非必要；同上"
+                fontfamily:
+                  type: string
+                  description: "字体类型；必要性: 非必要；未启用"
+                bold:
+                  type: boolean
+                  description: "粗体；必要性: 非必要；未启用"
+                fontborder:
+                  type: integer
+                  description: "描边类型；必要性: 非必要；0：重墨; 1：描边; 2：45°投影"
+                drawType:
+                  type: string
+                  description: "渲染类型；必要性: 非必要；未启用"
+                ts:
+                  type: integer
+                  description: "当前时间戳；必要性: 非必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - access_key
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误; 23004：数据没有修改"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/v2/dm/web/history/seg.so":
+    get:
+      tags:
+        - danmaku
+      summary: 获取历史弹幕protobuf接口
+      description: |-
+        来源文档: `docs/danmaku/history.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: danmaku_get_x_v2_dm_web_history_seg_so
+      "x-bili-doc": docs/danmaku/history.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "弹幕类；必要性: 必要；1：视频弹幕"
+          schema:
+            type: integer
+        - name: oid
+          in: query
+          required: true
+          description: "视频cid；必要性: 必要"
+          schema:
+            type: integer
+        - name: date
+          in: query
+          required: true
+          description: "弹幕日期；必要性: 必要；YYYY-MM-DD"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            "application/x-protobuf":
+              schema:
+                type: string
+                format: binary
+                description: Protobuf 二进制响应
+  "/x/v2/dm/web/seg.so":
+    get:
+      tags:
+        - danmaku
+      summary: 获取实时弹幕
+      description: |-
+        来源文档: `docs/danmaku/danmaku_proto.md`
+
+        认证方式：半匿名（部分视频在无 Cookie: SESSDATA 时只返回部分弹幕）
+
+        接口备注: （web端）
+      operationId: danmaku_get_x_v2_dm_web_seg_so
+      "x-bili-doc": docs/danmaku/danmaku_proto.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "弹幕类；必要性: 必要；1：视频弹幕; 2：漫画弹幕"
+          schema:
+            type: integer
+        - name: oid
+          in: query
+          required: true
+          description: "视频 cid；必要性: 必要"
+          schema:
+            type: integer
+        - name: pid
+          in: query
+          required: false
+          description: "稿件 avid；必要性: 非必要"
+          schema:
+            type: integer
+        - name: segment_index
+          in: query
+          required: true
+          description: "分包；必要性: 必要；6min 一包"
+          schema:
+            type: integer
+        - name: pull_mode
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+        - name: pe
+          in: query
+          required: false
+          description: "（？）；必要性: 非必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            "application/x-protobuf":
+              schema:
+                type: string
+                format: binary
+                description: Protobuf 二进制响应
+  "/x/v2/dm/web/view":
+    get:
+      tags:
+        - danmaku
+      summary: 获取弹幕个人配置与互动弹幕及BAS（代码）弹幕专包（web端）
+      description: |-
+        来源文档: `docs/danmaku/danmaku_view_proto.md`
+
+        认证方式：仅可Cookie（SESSDATA）
+      operationId: danmaku_get_x_v2_dm_web_view
+      "x-bili-doc": docs/danmaku/danmaku_view_proto.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: type
+          in: query
+          required: true
+          description: "弹幕类；必要性: 必要；1：视频弹幕"
+          schema:
+            type: integer
+        - name: oid
+          in: query
+          required: true
+          description: "视频cid；必要性: 必要"
+          schema:
+            type: integer
+        - name: pid
+          in: query
+          required: false
+          description: "稿件avid；必要性: 非必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            "application/x-protobuf":
+              schema:
+                type: string
+                format: binary
+                description: Protobuf 二进制响应
+  "/{cid}.xml":
+    servers:
+      - url: https://comment.bilibili.com
+    get:
+      tags:
+        - danmaku
+      summary: 获取实时弹幕2
+      description: "来源文档: `docs/danmaku/danmaku_xml.md`"
+      operationId: danmaku_get_comment_cid_xml
+      "x-bili-doc": docs/danmaku/danmaku_xml.md
+      "x-bili-status": network_error
+      parameters:
+        - name: cid
+          in: path
+          required: true
+          description: 路径参数 cid
+          schema:
+            type: string
+        - name: cid
+          in: query
+          required: true
+          description: "视频cid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/xml:
+              schema:
+                type: string
+                description: XML 响应内容
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

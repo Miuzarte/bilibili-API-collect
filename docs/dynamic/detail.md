@@ -2068,7 +2068,7 @@ curl 'https://api.bilibili.com/x/polymer/web-dynamic/v1/detail/forward' \
 **示例:**
 
 ```shell
--curl -G 'https://api.bilibili.com/x/polymer/web-dynamic/v1/detail/pic' \
+curl -G 'https://api.bilibili.com/x/polymer/web-dynamic/v1/detail/pic' \
 --url-query 'id=1092404028147499014'
 ```
 

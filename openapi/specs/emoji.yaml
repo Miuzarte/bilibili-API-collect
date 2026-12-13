@@ -1,0 +1,434 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - emoji"
+  version: 1.0.0
+  description: 表情与表情包信息及操作接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: emoji
+    description: 表情与表情包信息及操作接口
+paths:
+  "/x/emote/package":
+    get:
+      tags:
+        - emoji
+      summary: 获取指定的表情包明细
+      description: "来源文档: `docs/emoji/list.md`"
+      operationId: emoji_get_x_emote_package
+      "x-bili-doc": docs/emoji/list.md
+      "x-bili-status": verified
+      parameters:
+        - name: business
+          in: query
+          required: true
+          description: "使用场景；必要性: 必要；reply：评论区; dynamic：动态"
+          schema:
+            type: string
+        - name: ids
+          in: query
+          required: true
+          description: "表情包id；必要性: 必要；id之间以,隔开"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      packages:
+                        type: array
+                        description: 表情包
+                        items:
+                          type: object
+                          properties:
+                            attr:
+                              type: integer
+                            emote:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  attr:
+                                    type: string
+                                    nullable: true
+                                  flags:
+                                    type: string
+                                    nullable: true
+                                  id:
+                                    type: string
+                                    nullable: true
+                                  meta:
+                                    type: string
+                                    nullable: true
+                                  mtime:
+                                    type: string
+                                    nullable: true
+                                  package_id:
+                                    type: string
+                                    nullable: true
+                                  text:
+                                    type: string
+                                    nullable: true
+                                  type:
+                                    type: string
+                                    nullable: true
+                                  url:
+                                    type: string
+                                    nullable: true
+                            flags:
+                              type: object
+                              properties:
+                                added:
+                                  type: boolean
+                            id:
+                              type: integer
+                            meta:
+                              type: object
+                              properties:
+                                item_id:
+                                  type: integer
+                                item_url:
+                                  type: string
+                                size:
+                                  type: integer
+                            mtime:
+                              type: integer
+                            text:
+                              type: string
+                            type:
+                              type: integer
+                            url:
+                              type: string
+              example:
+                code: 0
+                data:
+                  packages:
+                    - attr: 28
+                      emote:
+                        - attr: 0
+                          flags: {}
+                          id: 2086
+                          meta:
+                            alias: awsl
+                            size: 2
+                          mtime: 1589776042
+                          package_id: 93
+                          text: "[泠鸢yousa_awsl]"
+                          type: 3
+                          url: http://i0.hdslb.com/bfs/emote/7663b729161bd4556c2ec318c07791000743eb56.png
+                        - attr: 0
+                          flags: {}
+                          id: 2087
+                          meta:
+                            alias: 打call
+                            size: 2
+                          mtime: 1589776042
+                          package_id: 93
+                          text: "[泠鸢yousa_打call]"
+                          type: 3
+                          url: http://i0.hdslb.com/bfs/emote/718e9495846db4172eb87d2f7f02015a34d35ea2.png
+                        - attr: 0
+                          flags: {}
+                          id: 2088
+                          meta:
+                            alias: 沉默
+                            size: 2
+                          mtime: 1589776042
+                          package_id: 93
+                          text: "[泠鸢yousa_沉默]"
+                          type: 3
+                          url: http://i0.hdslb.com/bfs/emote/5e967cf1669743ed92e9a8ff3e5de6d90ca63d3d.png
+                      flags:
+                        added: true
+                      id: 93
+                      meta:
+                        item_id: 1907
+                        item_url: "https://www.bilibili.com/h5/mall/suit/detail?navhide=1&stahide=0&id=1911"
+                        size: 2
+                      mtime: 1592213522
+                      text: 泠鸢yousa
+                      type: 3
+                      url: http://i0.hdslb.com/bfs/emote/5fa6082e098402d16d58c68e441ae76e40befd2c.png
+                message: "0"
+                ttl: 1
+  "/x/emote/package/add":
+    post:
+      tags:
+        - emoji
+      summary: 添加表情包
+      description: |-
+        来源文档: `docs/emoji/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: emoji_post_x_emote_package_add
+      "x-bili-doc": docs/emoji/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                package_id:
+                  type: integer
+                  description: "表情包id；必要性: 必要"
+                business:
+                  type: string
+                  description: "使用场景；必要性: 必要；reply：评论区; dynamic：动态"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - package_id
+                - business
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误; -403：访问权限不足"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/emote/package/remove":
+    post:
+      tags:
+        - emoji
+      summary: 移除表情包
+      description: |-
+        来源文档: `docs/emoji/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: emoji_post_x_emote_package_remove
+      "x-bili-doc": docs/emoji/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                package_id:
+                  type: integer
+                  description: "表情包id；必要性: 必要"
+                business:
+                  type: string
+                  description: "使用场景；必要性: 必要；reply：评论区; dynamic：动态"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - package_id
+                - business
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误; -403：访问权限不足"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/emote/setting/panel":
+    get:
+      tags:
+        - emoji
+      summary: 获取所有表情包列表
+      description: |-
+        来源文档: `docs/emoji/list.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: emoji_get_x_emote_setting_panel
+      "x-bili-doc": docs/emoji/list.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: business
+          in: query
+          required: true
+          description: "使用场景；必要性: 必要；reply：评论区; dynamic：动态"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      user_panel_packages:
+                        type: array
+                        description: 用户拥有的表情包
+                        items:
+                          type: object
+                      all_packages:
+                        type: array
+                        description: 所有表情包
+                        items:
+                          type: object
+                      mall:
+                        type: object
+                        description: 商城页面
+                        properties:
+                          title:
+                            type: string
+                            description: 商城名称
+                          url:
+                            type: string
+                            description: 商城页面url
+  "/x/emote/user/panel/web":
+    get:
+      tags:
+        - emoji
+      summary: 获取我的表情列表
+      description: |-
+        来源文档: `docs/emoji/list.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: emoji_get_x_emote_user_panel_web
+      "x-bili-doc": docs/emoji/list.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: business
+          in: query
+          required: true
+          description: "使用场景；必要性: 必要；reply：评论区; dynamic：动态"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      packages:
+                        type: array
+                        description: 表情包
+                        items:
+                          type: object
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

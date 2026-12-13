@@ -1,0 +1,1088 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - note"
+  version: 1.0.0
+  description: 视频笔记列表、详情与操作接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: note
+    description: 视频笔记列表、详情与操作接口
+paths:
+  "/x/note/add":
+    post:
+      tags:
+        - note
+      summary: 保存视频笔记
+      description: |-
+        来源文档: `docs/note/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: note_post_x_note_add
+      "x-bili-doc": docs/note/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                oid:
+                  type: integer
+                  description: "目标id；必要性: 必要"
+                oid_type:
+                  type: integer
+                  description: "目标id类型；必要性: 必要；0视频(oid=avid)"
+                note_id:
+                  type: integer
+                  description: "笔记id；必要性: 非必要；创建时无需此项"
+                title:
+                  type: string
+                  description: "笔记标题；必要性: 必要"
+                summary:
+                  type: string
+                  description: "笔记预览文本；必要性: 必要"
+                content:
+                  type: string
+                  description: "笔记正文json序列；必要性: 必要；格式见[附表](readme.md#附表-笔记正文序列格式)"
+                tags:
+                  type: string
+                  description: "笔记跳转标签列表；必要性: 非必要"
+                cls:
+                  type: integer
+                  description: "1；必要性: 非必要；作用尚不明确"
+                from:
+                  type: string
+                  description: "提交类型；必要性: 非必要；auto自动提交; save手动提交; close关闭时自动提交"
+                cont_len:
+                  type: integer
+                  description: "正文字数；必要性: 非必要"
+                platform:
+                  type: string
+                  description: "平台；必要性: 非必要；可为web"
+                publish:
+                  type: integer
+                  description: "是否公开笔记；必要性: 非必要；0不公开; 1公开"
+                auto_comment:
+                  type: integer
+                  description: "是否添加到评论区；必要性: 非必要；0不添加; 1添加"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - oid
+                - oid_type
+                - title
+                - summary
+                - content
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0成功 ; -101账号未登录; -111csrf校验失败; -400请求错误; 79508该稿件已存在笔记，无法新增; 79513笔记所属视频不合法"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 数据本体
+                    properties:
+                      note_id:
+                        type: integer
+                        description: 笔记id
+              example:
+                code: 0
+                data:
+                  note_id: 3809605586518023
+                message: "0"
+                ttl: 1
+  "/x/note/del":
+    post:
+      tags:
+        - note
+      summary: 删除视频笔记
+      description: |-
+        来源文档: `docs/note/action.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: note_post_x_note_del
+      "x-bili-doc": docs/note/action.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                oid:
+                  type: integer
+                  description: "目标稿件avid；必要性: 必要"
+                note_id:
+                  type: integer
+                  description: "笔记id；必要性: 非必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: 必要"
+              required:
+                - oid
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功 ; -101：账号未登录; -111：csrf校验失败; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+              example:
+                code: 0
+                message: "0"
+                ttl: 1
+  "/x/note/info":
+    get:
+      tags:
+        - note
+      summary: 查询私有笔记内容
+      description: |-
+        来源文档: `docs/note/info.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: note_get_x_note_info
+      "x-bili-doc": docs/note/info.md
+      "x-bili-status": stale_or_param
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: oid
+          in: query
+          required: true
+          description: "目标id；必要性: 必要"
+          schema:
+            type: integer
+        - name: oid_type
+          in: query
+          required: true
+          description: "目标id类型；必要性: 必要；0视频(oid=avid)"
+          schema:
+            type: integer
+        - name: note_id
+          in: query
+          required: true
+          description: "笔记id；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0成功; -400请求错误; -101账号未登录; 79502笔记详情未找到; 79503笔记正文未找到"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      arc:
+                        type: object
+                        description: 对应视频稿件信息
+                        properties:
+                          oid:
+                            type: integer
+                            description: 目标id
+                          oid_type:
+                            type: integer
+                            description: 目标id类型；0视频(oid=avid)
+                          title:
+                            type: string
+                            description: 视频标题
+                          pic:
+                            type: string
+                            description: 视频封面
+                          status:
+                            type: integer
+                          desc:
+                            type: string
+                            description: 视频简介
+                      audit_status:
+                        type: integer
+                        description: 0；作用暂不明确
+                      cid_count:
+                        type: integer
+                        description: 视频分P数
+                      content:
+                        type: string
+                        description: "笔记正文json序列；格式见[附表](readme.md#附表-笔记正文序列格式)"
+                      forbid_note_entrance:
+                        type: boolean
+                      pub_reason:
+                        type: string
+                        description: 公开笔记相关原因
+                      pub_status:
+                        type: integer
+                        description: 公开笔记状态；1未公开; 2已公开; 4退回
+                      pub_version:
+                        type: integer
+                      summary:
+                        type: string
+                        description: 笔记预览文本
+                      tags:
+                        type: array
+                        description: 笔记跳转标签列表
+                        items:
+                          type: object
+                          properties:
+                            cid:
+                              type: integer
+                              description: 视频cid
+                            status:
+                              type: integer
+                              description: 0；作用尚不明确
+                            index:
+                              type: integer
+                              description: 在稿件中的分P索引
+                            seconds:
+                              type: integer
+                              description: 视频进度
+                            pos:
+                              type: integer
+                              description: 笔记中位置
+                      title:
+                        type: string
+                        description: 笔记标题
+  "/x/note/is_forbid":
+    get:
+      tags:
+        - note
+      summary: 查询该稿件是否禁止笔记
+      description: "来源文档: `docs/note/info.md`"
+      operationId: note_get_x_note_is_forbid
+      "x-bili-doc": docs/note/info.md
+      "x-bili-status": verified
+      parameters:
+        - name: aid
+          in: query
+          required: true
+          description: "稿件avid；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0成功; -400请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      forbid_note_entrance:
+                        type: boolean
+                        description: 是否禁止笔记；true禁止笔记; false允许笔记
+              example:
+                code: 0
+                data:
+                  forbid_note_entrance: false
+                message: "0"
+                ttl: 1
+  "/x/note/list":
+    get:
+      tags:
+        - note
+      summary: 查询用户私有笔记
+      description: |-
+        来源文档: `docs/note/list.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: note_get_x_note_list
+      "x-bili-doc": docs/note/list.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: ps
+          in: query
+          required: true
+          description: "每页项数；必要性: 必要"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: false
+          description: "CSRF Token（位于cookie）；必要性: 非必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        description: 明细列表
+                        items:
+                          type: object
+                          properties:
+                            title:
+                              type: string
+                              description: 笔记标题
+                            summary:
+                              type: string
+                              description: 笔记预览文本
+                            mtime:
+                              type: string
+                              description: "提交时间；YYYY-MM-DD hh:mm"
+                            arc:
+                              type: object
+                              description: 视频信息
+                              properties:
+                                oid:
+                                  type: integer
+                                  description: 目标id
+                                bvid:
+                                  type: string
+                                  description: 稿件bvid
+                                pic:
+                                  type: string
+                                  description: 稿件封面图片url
+                                desc:
+                                  type: string
+                                  description: 视频简介
+                                status:
+                                  type: integer
+                                  description: "0"
+                                oid_type:
+                                  type: integer
+                                  description: 目标id类型；0视频(oid=avid)
+                                aid:
+                                  type: integer
+                                  description: 稿件avid
+                            note_id:
+                              type: integer
+                              description: 笔记id
+                            audit_status:
+                              type: integer
+                              description: 0；作用尚不明确
+                            web_url:
+                              type: string
+                              description: 笔记h5页url
+                            note_id_str:
+                              type: string
+                              description: 笔记id str
+                            message:
+                              type: string
+                              description: "更新信息；\"更新于 YYYY-MM-DD hh:mm\""
+                            forbid_note_entrance:
+                              type: boolean
+                              description: "(?)"
+                            likes:
+                              type: integer
+                              description: 点赞数
+                            has_like:
+                              type: boolean
+                              description: 是否点赞
+                      page:
+                        type: object
+                        description: 页面信息
+                        properties:
+                          total:
+                            type: integer
+                            description: 笔记总数
+                          size:
+                            type: integer
+                            description: 每页项数
+                          num:
+                            type: integer
+                            description: 页码
+              example:
+                code: 0
+                data:
+                  list:
+                    - arc:
+                        aid: 338677252
+                        bvid: BV1fR4y1T7aV
+                        desc: "愿大家看的开心！新年快乐，虎年大吉，欧气十足，万事顺意！ヾ(≧▽≦*)o"
+                        oid: 338677252
+                        oid_type: 0
+                        pic: http://i2.hdslb.com/bfs/archive/1e683a5363f35aa0a65419dbf145177099e38f90.jpg
+                        status: 0
+                      audit_status: 0
+                      forbid_note_entrance: false
+                      has_like: false
+                      likes: 0
+                      message: "更新于 2022-02-16 16:46"
+                      mtime: "2022-02-16 16:46"
+                      note_id: 24508729145690112
+                      note_id_str: "24508729145690112"
+                      summary: " ..."
+                      title: 2022哔哩哔哩拜年纪
+                      web_url: "https://www.bilibili.com/h5/note-app?oid=338677252&oid_type=0&pagefrom=fullpage&navhide=1&-Bct.statusbar.mode=0"
+                  page:
+                    num: 1
+                    size: 10
+                    total: 1
+                message: "0"
+                ttl: 1
+  "/x/note/list/archive":
+    get:
+      tags:
+        - note
+      summary: 查询稿件私有笔记
+      description: |-
+        来源文档: `docs/note/list.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: note_get_x_note_list_archive
+      "x-bili-doc": docs/note/list.md
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: oid
+          in: query
+          required: true
+          description: "目标id；必要性: 必要"
+          schema:
+            type: integer
+        - name: oid_type
+          in: query
+          required: true
+          description: "目标id类型；必要性: 必要；0视频(oid=avid)"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: false
+          description: "CSRF Token（位于cookie）；必要性: 非必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      noteIds:
+                        type: array
+                        description: 笔记列表；无笔记则无此项; 可能后续会允许视频添加多个笔记
+                        items:
+                          type: string
+              example:
+                code: 0
+                data:
+                  noteIds:
+                    - "3809605586518023"
+                message: "0"
+                ttl: 1
+  "/x/note/publish/info":
+    get:
+      tags:
+        - note
+      summary: 查询公开笔记内容
+      description: "来源文档: `docs/note/info.md`"
+      operationId: note_get_x_note_publish_info
+      "x-bili-doc": docs/note/info.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: cvid
+          in: query
+          required: true
+          description: "笔记对应的专栏cvid；必要性: 必要；非笔记id"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0成功; -400请求错误; 79514公开笔记详情未找到"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      cvid:
+                        type: integer
+                        description: 公开笔记对应的专栏cvid
+                      note_id:
+                        type: integer
+                        description: 笔记id
+                      title:
+                        type: string
+                        description: 笔记标题
+                      summary:
+                        type: string
+                        description: 笔记预览
+                      content:
+                        type: string
+                        description: "笔记正文json序列；格式见[附表](readme.md#附表-笔记正文序列格式)"
+                      cid_count:
+                        type: integer
+                        description: "(?)"
+                      pub_status:
+                        type: integer
+                        description: 公开状态
+                      tags:
+                        type: array
+                        items:
+                          type: object
+                      arc:
+                        type: object
+                        description: 稿件信息
+                        properties:
+                          oid:
+                            type: integer
+                            description: 目标id
+                          oid_type:
+                            type: integer
+                            description: 目标id类型；0视频(oid=avid)
+                          title:
+                            type: string
+                            description: 标题
+                          status:
+                            type: integer
+                            description: "(?)"
+                          pic:
+                            type: string
+                            description: 封面url
+                          desc:
+                            type: string
+                            description: 简介
+                      author:
+                        type: object
+                        description: 作者信息
+                        properties:
+                          mid:
+                            type: integer
+                            description: 用户mid
+                          name:
+                            type: string
+                            description: 昵称
+                          face:
+                            type: string
+                            description: 头像url
+                          level:
+                            type: integer
+                            description: 用户等级
+                          vip_info:
+                            type: object
+                            description: 会员信息
+                          pendant:
+                            type: object
+                            description: 头像框信息
+                      forbid_note_entrance:
+                        type: boolean
+  "/x/note/publish/list/archive":
+    get:
+      tags:
+        - note
+      summary: 查询稿件公开笔记
+      description: "来源文档: `docs/note/list.md`"
+      operationId: note_get_x_note_publish_list_archive
+      "x-bili-doc": docs/note/list.md
+      "x-bili-status": "dry-probed-alive"
+      parameters:
+        - name: oid
+          in: query
+          required: true
+          description: "目标id；必要性: 必要"
+          schema:
+            type: integer
+        - name: oid_type
+          in: query
+          required: true
+          description: "目标id类型；必要性: 必要；0视频(oid=avid)"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: true
+          description: "每页项数；必要性: 必要"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        description: 公开笔记列表
+                        items:
+                          type: object
+                          properties:
+                            cvid:
+                              type: integer
+                              description: 公开笔记对应的专栏cvid
+                            title:
+                              type: string
+                              description: 笔记标题
+                            summary:
+                              type: string
+                              description: 笔记预览
+                            pubtime:
+                              type: string
+                              description: "发布时间；YYYY-MM-DD hh:mm"
+                            web_url:
+                              type: string
+                              description: 笔记h5页url
+                            message:
+                              type: string
+                              description: "更新信息；\"更新于 YYYY-MM-DD hh:mm\""
+                            author:
+                              type: object
+                              description: 作者信息
+                              properties:
+                                mid:
+                                  type: integer
+                                  description: 用户mid
+                                name:
+                                  type: string
+                                  description: 昵称
+                                face:
+                                  type: string
+                                  description: 头像url
+                                level:
+                                  type: integer
+                                  description: 用户等级
+                                vip_info:
+                                  type: object
+                                  description: 会员信息
+                                  properties:
+                                    avatar_subscript:
+                                      type: string
+                                      nullable: true
+                                    avatar_subscript_url:
+                                      type: string
+                                      nullable: true
+                                    due_date:
+                                      type: string
+                                      nullable: true
+                                    label:
+                                      type: string
+                                      nullable: true
+                                    nickname_color:
+                                      type: string
+                                      nullable: true
+                                    role:
+                                      type: string
+                                      nullable: true
+                                    status:
+                                      type: string
+                                      nullable: true
+                                    theme_type:
+                                      type: string
+                                      nullable: true
+                                    type:
+                                      type: string
+                                      nullable: true
+                                    vip_pay_type:
+                                      type: string
+                                      nullable: true
+                                pendant:
+                                  type: object
+                                  description: 头像框信息
+                                  properties:
+                                    expire:
+                                      type: string
+                                      nullable: true
+                                    image:
+                                      type: string
+                                      nullable: true
+                                    image_enhance:
+                                      type: string
+                                      nullable: true
+                                    image_enhance_frame:
+                                      type: string
+                                      nullable: true
+                                    name:
+                                      type: string
+                                      nullable: true
+                                    pid:
+                                      type: string
+                                      nullable: true
+                            likes:
+                              type: integer
+                              description: 点赞数
+                            has_like:
+                              type: boolean
+                              description: 是否点赞；需要登录(Cookie)
+                      page:
+                        type: object
+                        description: 页面信息
+                        properties:
+                          num:
+                            type: integer
+                          size:
+                            type: integer
+                          total:
+                            type: integer
+                      show_public_note:
+                        type: boolean
+                      message:
+                        type: string
+              example:
+                code: 0
+                data:
+                  list:
+                    - author:
+                        face: http://i1.hdslb.com/bfs/face/2cdfd277e63b6bb1f400ed616b5caf0a04196f28.jpg
+                        level: 3
+                        mid: 523870870
+                        name: 夜达星xxxxxxx
+                        pendant:
+                          expire: 0
+                          image: ""
+                          image_enhance: ""
+                          image_enhance_frame: ""
+                          name: ""
+                          pid: 0
+                        vip_info:
+                          avatar_subscript: 0
+                          avatar_subscript_url: ""
+                          due_date: 0
+                          label:
+                            bg_color: ""
+                            bg_style: 0
+                            border_color: ""
+                            label_theme: ""
+                            path: ""
+                            text: ""
+                            text_color: ""
+                          nickname_color: ""
+                          role: 0
+                          status: 0
+                          theme_type: 0
+                          type: 0
+                          vip_pay_type: 0
+                      cvid: 15160286
+                      has_like: false
+                      likes: 7
+                      message: "更新于 2022-02-07 23:44"
+                      pubtime: "2022-02-07 23:44"
+                      summary: 我决定再重新做一个系列，叫做影评系列 那么我们这一次是影系列的第n期 我也不知道是多少期，到时候回去统计一下 今天的影评是写，2022年哔哩哔哩拜年纪 【...
+                      title: 2022哔哩哔哩拜年纪
+                      web_url: "https://www.bilibili.com/h5/note-app/view?cvid=15160286&pagefrom=ugcvideo"
+                    - author:
+                        face: http://i1.hdslb.com/bfs/face/4cce970eb1b9fb8b322d49133a11caa630178728.jpg
+                        level: 6
+                        mid: 3810985
+                        name: Remレム22
+                        pendant:
+                          expire: 0
+                          image: ""
+                          image_enhance: ""
+                          image_enhance_frame: ""
+                          name: ""
+                          pid: 0
+                        vip_info:
+                          avatar_subscript: 1
+                          avatar_subscript_url: http://i0.hdslb.com/bfs/vip/icon_Certification_big_member_22_3x.png
+                          due_date: 1694880000000
+                          label:
+                            bg_color: "#FB7299"
+                            bg_style: 1
+                            border_color: ""
+                            label_theme: annual_vip
+                            path: ""
+                            text: 年度大会员
+                            text_color: "#FFFFFF"
+                          nickname_color: "#FB7299"
+                          role: 3
+                          status: 1
+                          theme_type: 0
+                          type: 2
+                          vip_pay_type: 1
+                      cvid: 15086217
+                      has_like: false
+                      likes: 22
+                      message: "更新于 2022-02-01 20:07"
+                      pubtime: "2022-02-01 20:07"
+                      summary: "节目表，多图预警，方便各位时间戳跳转……  01:20 New Day   [图片]   06:32  重返哔哩楼1  [图片]    11:06  嗨，..."
+                      title: 2022哔哩哔哩拜年纪
+                      web_url: "https://www.bilibili.com/h5/note-app/view?cvid=15086217&pagefrom=ugcvideo"
+                    - author:
+                        face: http://i2.hdslb.com/bfs/face/cf1ef9c2045e317dfe6dbe8659b6f7a69c7572d5.jpg
+                        level: 4
+                        mid: 482114483
+                        name: 沐曦mornal
+                        pendant:
+                          expire: 0
+                          image: ""
+                          image_enhance: ""
+                          image_enhance_frame: ""
+                          name: ""
+                          pid: 0
+                        vip_info:
+                          avatar_subscript: 1
+                          avatar_subscript_url: http://i0.hdslb.com/bfs/vip/icon_Certification_big_member_22_3x.png
+                          due_date: 1646755200000
+                          label:
+                            bg_color: "#FB7299"
+                            bg_style: 1
+                            border_color: ""
+                            label_theme: vip
+                            path: ""
+                            text: 大会员
+                            text_color: "#FFFFFF"
+                          nickname_color: ""
+                          role: 1
+                          status: 1
+                          theme_type: 0
+                          type: 1
+                          vip_pay_type: 1
+                      cvid: 15080841
+                      has_like: false
+                      likes: 7
+                      message: "更新于 2022-02-01 10:10"
+                      pubtime: "2022-02-01 10:10"
+                      summary: 2022哔哩哔哩拜年纪从厨师的角度开始了故事，而厨师象征着每个人，每一道菜都是每个厨师用汗水耕耘出来的，并且在主线故事中穿插这不同的小故事，代表了近几年生...
+                      title: 2022哔哩哔哩拜年纪
+                      web_url: "https://www.bilibili.com/h5/note-app/view?cvid=15080841&pagefrom=ugcvideo"
+                  message: ""
+                  page:
+                    num: 1
+                    size: 10
+                    total: 6
+                  show_public_note: true
+                message: "0"
+                ttl: 1
+  "/x/note/publish/list/user":
+    get:
+      tags:
+        - note
+      summary: 查询用户公开笔记
+      description: |-
+        来源文档: `docs/note/list.md`
+
+        认证方式：Cookie（SESSDATA）
+      operationId: note_get_x_note_publish_list_user
+      "x-bili-doc": docs/note/list.md
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+      parameters:
+        - name: ps
+          in: query
+          required: true
+          description: "每页项数；必要性: 必要"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要"
+          schema:
+            type: integer
+        - name: csrf
+          in: query
+          required: false
+          description: "CSRF Token（位于cookie）；必要性: 非必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -101：账号未登录"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      list:
+                        type: array
+                        description: 明细列表
+                        items:
+                          type: object
+                      page:
+                        type: object
+                        description: 页面信息
+                        properties:
+                          total:
+                            type: integer
+                            description: 笔记总数
+                          size:
+                            type: integer
+                            description: 每页项数
+                          num:
+                            type: integer
+                            description: 页码
+              example:
+                code: 0
+                data:
+                  page:
+                    num: 1
+                    size: 10
+                    total: 0
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

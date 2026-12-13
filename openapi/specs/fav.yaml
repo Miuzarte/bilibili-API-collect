@@ -1,0 +1,1802 @@
+openapi: 3.0.3
+info:
+  title: "Bilibili API - fav"
+  version: 1.0.0
+  description: 收藏夹信息、内容与操作接口
+  license:
+    name: "CC-BY-NC-4.0"
+    url: "https://github.com/SocialSisterYi/bilibili-API-collect/blob/master/LICENSE"
+servers:
+  - url: https://api.bilibili.com
+    description: Bilibili 主站默认 API 域名
+tags:
+  - name: fav
+    description: 收藏夹信息、内容与操作接口
+paths:
+  "/x/v3/fav/folder/add":
+    post:
+      tags:
+        - fav
+      summary: "管理收藏夹 - 新建收藏夹"
+      description: |-
+        来源文档: `docs/fav/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: fav_post_x_v3_fav_folder_add
+      "x-bili-doc": docs/fav/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: "收藏夹标题；必要性: 必要"
+                intro:
+                  type: string
+                  description: "收藏夹简介；必要性: 非必要；默认为空"
+                privacy:
+                  type: integer
+                  description: "是否公开；必要性: 非必要；默认为公开; 0：公开; 1：私密"
+                cover:
+                  type: string
+                  description: "封面图url；必要性: 非必要；封面会被审核"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - title
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -102：账号被封停"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      attr:
+                        type: integer
+                      cnt_info:
+                        type: object
+                        properties:
+                          collect:
+                            type: integer
+                          play:
+                            type: integer
+                          share:
+                            type: integer
+                          thumb_up:
+                            type: integer
+                      cover:
+                        type: string
+                      cover_type:
+                        type: integer
+                      ctime:
+                        type: integer
+                      fav_state:
+                        type: integer
+                      fid:
+                        type: integer
+                      id:
+                        type: integer
+                      intro:
+                        type: string
+                      like_state:
+                        type: integer
+                      media_count:
+                        type: integer
+                      mid:
+                        type: integer
+                      mtime:
+                        type: integer
+                      state:
+                        type: integer
+                      title:
+                        type: string
+                      type:
+                        type: integer
+                      upper:
+                        type: object
+                        properties:
+                          face:
+                            type: string
+                          followed:
+                            type: boolean
+                          mid:
+                            type: integer
+                          name:
+                            type: string
+                          vip_statue:
+                            type: integer
+                          vip_type:
+                            type: integer
+              example:
+                code: 0
+                data:
+                  attr: 6
+                  cnt_info:
+                    collect: 0
+                    play: 0
+                    share: 0
+                    thumb_up: 0
+                  cover: https://i0.hdslb.com/bfs/space/cb1c3ef50e22b6096fde67febe863494caefebad.png
+                  cover_type: 0
+                  ctime: 0
+                  fav_state: 0
+                  fid: 11823061
+                  id: 1182306172
+                  intro: "2333"
+                  like_state: 0
+                  media_count: 0
+                  mid: 470310172
+                  mtime: 0
+                  state: 0
+                  title: test
+                  type: 0
+                  upper:
+                    face: ""
+                    followed: false
+                    mid: 0
+                    name: ""
+                    vip_statue: 0
+                    vip_type: 0
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/folder/collected/list":
+    get:
+      tags:
+        - fav
+      summary: 查询用户收藏的视频收藏夹
+      description: "来源文档: `docs/fav/info.md`"
+      operationId: fav_get_x_v3_fav_folder_collected_list
+      "x-bili-doc": docs/fav/info.md
+      "x-bili-status": verified
+      parameters:
+        - name: ps
+          in: query
+          required: true
+          description: "每页项数；必要性: 必要；定义域 1 - 大于70"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: true
+          description: "页码；必要性: 必要"
+          schema:
+            type: integer
+        - name: up_mid
+          in: query
+          required: true
+          description: "目标用户mid；必要性: 必要"
+          schema:
+            type: integer
+        - name: platform
+          in: query
+          required: false
+          description: "平台类型；必要性: 非必要；填写web 返回值才会包含用户收藏的视频合集"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; 40022：签名过长"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      count:
+                        type: integer
+                        description: 创建的收藏夹数
+                      list:
+                        type: array
+                        nullable: true
+                        description: 收藏夹列表
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 收藏夹ml
+                            fid:
+                              type: integer
+                              description: 原始收藏夹mlid；去除两位mid尾号
+                            mid:
+                              type: integer
+                              description: 创建用户mid
+                            attr:
+                              type: integer
+                              description: "收藏夹属性；[同上 attr](#获取指定用户创建的所有收藏夹信息)"
+                            title:
+                              type: string
+                              description: 收藏夹标题
+                            cover:
+                              type: string
+                              description: 收藏夹封面图片url
+                            upper:
+                              type: object
+                              description: 收藏夹创建用户信息
+                              properties:
+                                mid:
+                                  type: integer
+                                  description: 创建人mid
+                                name:
+                                  type: string
+                                  description: 创建人昵称
+                                face:
+                                  type: string
+                                  description: 空；作用尚不明确
+                            cover_type:
+                              type: integer
+                              description: 2；作用尚不明确
+                            intro:
+                              type: string
+                              description: 空；作用尚不明确
+                            ctime:
+                              type: integer
+                              description: 创建时间；时间戳
+                            mtime:
+                              type: integer
+                              description: 审核时间；时间戳
+                            state:
+                              type: integer
+                              description: "0, 1；0: 正常；1:收藏夹已失效"
+                            fav_state:
+                              type: integer
+                              description: 0；作用尚不明确
+                            media_count:
+                              type: integer
+                              description: 收藏夹总计视频数
+              example:
+                code: 0
+                data:
+                  count: 2
+                  list:
+                    - attr: 22
+                      cover: http://i0.hdslb.com/bfs/archive/baae2b4050363c0ab45465b7cf696b8304fdaca8.jpg
+                      cover_type: 2
+                      ctime: 1563394571
+                      fav_state: 0
+                      fid: 4963070
+                      id: 496307088
+                      intro: ""
+                      media_count: 55
+                      mid: 412466388
+                      mtime: 1563394571
+                      state: 0
+                      title: 入站必刷
+                      upper:
+                        face: ""
+                        mid: 412466388
+                        name: 热门菌
+                    - attr: 22
+                      cover: http://i2.hdslb.com/bfs/archive/09a668cfdb38fb3a85f905c10f48a2947e36a695.jpg
+                      cover_type: 2
+                      ctime: 1553700224
+                      fav_state: 0
+                      fid: 3817791
+                      id: 381779121
+                      intro: ""
+                      media_count: 25
+                      mid: 7792521
+                      mtime: 1557291666
+                      state: 0
+                      title: 鬼畜小课堂
+                      upper:
+                        face: ""
+                        mid: 7792521
+                        name: 还有一天就放假了
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/folder/created/list-all":
+    get:
+      tags:
+        - fav
+      summary: 获取指定用户创建的所有收藏夹信息
+      description: |-
+        来源文档: `docs/fav/info.md`
+
+        认证方式：Cookie (SESSDATA) 或 APP
+      operationId: fav_get_x_v3_fav_folder_created_list_all
+      "x-bili-doc": docs/fav/info.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: up_mid
+          in: query
+          required: true
+          description: "目标用户mid；必要性: 必要"
+          schema:
+            type: integer
+        - name: type
+          in: query
+          required: false
+          description: "目标内容属性；必要性: 非必要；默认为全部; 0：全部; 2：视频稿件"
+          schema:
+            type: integer
+        - name: rid
+          in: query
+          required: false
+          description: "目标内容id；必要性: 非必要；视频稿件：视频稿件avid"
+          schema:
+            type: integer
+        - name: web_location
+          in: query
+          required: false
+          description: "333.1387；必要性: 非必要"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      count:
+                        type: integer
+                        description: 创建的收藏夹数
+                      list:
+                        type: array
+                        nullable: true
+                        description: 收藏夹列表
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 收藏夹mlid（完整id）；收藏夹原始id+创建者mid尾号2位
+                            fid:
+                              type: integer
+                              description: 收藏夹原始id
+                            mid:
+                              type: integer
+                              description: 创建者mid
+                            attr:
+                              type: integer
+                              description: 收藏夹属性；二进制位属性; 详细说明见下表
+                            title:
+                              type: string
+                              description: 收藏夹标题
+                            fav_state:
+                              type: integer
+                              description: 目标id是否存在于该收藏夹；存在于该收藏夹：1; 不存在于该收藏夹：0
+                            media_count:
+                              type: integer
+                              description: 收藏夹内容数量
+                      season:
+                        type: string
+                        nullable: true
+                        description: （？）
+              example:
+                code: 0
+                data:
+                  count: 5
+                  list:
+                    - attr: 0
+                      fav_state: 0
+                      fid: 442339
+                      id: 44233921
+                      media_count: 85
+                      mid: 7792521
+                      title: 默认收藏夹
+                    - attr: 22
+                      fav_state: 0
+                      fid: 9363476
+                      id: 936347621
+                      media_count: 2
+                      mid: 7792521
+                      title: 放假君的鬼畜私房歌
+                    - attr: 22
+                      fav_state: 0
+                      fid: 8452186
+                      id: 845218621
+                      media_count: 4
+                      mid: 7792521
+                      title: ♪一言不合就开唱♪
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/folder/del":
+    post:
+      tags:
+        - fav
+      summary: "管理收藏夹 - 删除收藏夹"
+      description: |-
+        来源文档: `docs/fav/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: fav_post_x_v3_fav_folder_del
+      "x-bili-doc": docs/fav/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                media_ids:
+                  type: integer
+                  description: "目标收藏夹mdid列表；必要性: 必要；每个成员间用,分隔"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - media_ids
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；成功为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: integer
+                    description: 信息本体；成功为0
+              example:
+                code: 0
+                data: 0
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/folder/edit":
+    post:
+      tags:
+        - fav
+      summary: "管理收藏夹 - 修改收藏夹"
+      description: |-
+        来源文档: `docs/fav/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: fav_post_x_v3_fav_folder_edit
+      "x-bili-doc": docs/fav/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                media_id:
+                  type: integer
+                  description: "目标收藏夹mdid；必要性: 必要"
+                title:
+                  type: string
+                  description: "修改收藏夹标题；必要性: 必要"
+                intro:
+                  type: string
+                  description: "修改收藏夹简介；必要性: 非必要"
+                privacy:
+                  type: integer
+                  description: "是否公开；必要性: 非必要；默认为公开; ; 0：公开; 1：私密"
+                cover:
+                  type: string
+                  description: "封面图url；必要性: 非必要；封面会被审核"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - media_id
+                - title
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -102：账号被封停"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体
+                    properties:
+                      attr:
+                        type: integer
+                      cnt_info:
+                        type: object
+                        properties:
+                          collect:
+                            type: integer
+                          play:
+                            type: integer
+                          share:
+                            type: integer
+                          thumb_up:
+                            type: integer
+                      cover:
+                        type: string
+                      cover_type:
+                        type: integer
+                      ctime:
+                        type: integer
+                      fav_state:
+                        type: integer
+                      fid:
+                        type: integer
+                      id:
+                        type: integer
+                      intro:
+                        type: string
+                      like_state:
+                        type: integer
+                      media_count:
+                        type: integer
+                      mid:
+                        type: integer
+                      mtime:
+                        type: integer
+                      state:
+                        type: integer
+                      title:
+                        type: string
+                      type:
+                        type: integer
+                      upper:
+                        type: object
+                        properties:
+                          face:
+                            type: string
+                          followed:
+                            type: boolean
+                          mid:
+                            type: integer
+                          name:
+                            type: string
+                          vip_statue:
+                            type: integer
+                          vip_type:
+                            type: integer
+              example:
+                code: 0
+                data:
+                  attr: 6
+                  cnt_info:
+                    collect: 0
+                    play: 0
+                    share: 0
+                    thumb_up: 0
+                  cover: https://i0.hdslb.com/bfs/space/cb1c3ef50e22b6096fde67febe863494caefebad.png
+                  cover_type: 0
+                  ctime: 0
+                  fav_state: 0
+                  fid: 11823061
+                  id: 1182306172
+                  intro: "2333"
+                  like_state: 0
+                  media_count: 0
+                  mid: 470310172
+                  mtime: 0
+                  state: 0
+                  title: test
+                  type: 0
+                  upper:
+                    face: ""
+                    followed: false
+                    mid: 0
+                    name: ""
+                    vip_statue: 0
+                    vip_type: 0
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/folder/info":
+    get:
+      tags:
+        - fav
+      summary: 获取收藏夹元数据
+      description: |-
+        来源文档: `docs/fav/info.md`
+
+        认证方式：Cookie(SESSDATA) 或 APP
+      operationId: fav_get_x_v3_fav_folder_info
+      "x-bili-doc": docs/fav/info.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: media_id
+          in: query
+          required: true
+          description: "目标收藏夹id（完整id）；必要性: 必要"
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -403：访问权限不足; 11010: 内容不存在"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      id:
+                        type: integer
+                        description: 收藏夹mlid（完整id）；收藏夹原始id+创建者mid尾号2位
+                      fid:
+                        type: integer
+                        description: 收藏夹原始id
+                      mid:
+                        type: integer
+                        description: 创建者mid
+                      attr:
+                        type: integer
+                        description: 属性位（？）
+                      title:
+                        type: string
+                        description: 收藏夹标题
+                      cover:
+                        type: string
+                        description: 收藏夹封面图片url
+                      upper:
+                        type: object
+                        description: 创建者信息
+                        properties:
+                          mid:
+                            type: integer
+                            description: 创建者mid
+                          name:
+                            type: string
+                            description: 创建者昵称
+                          face:
+                            type: string
+                            description: 创建者头像url
+                          followed:
+                            type: boolean
+                            description: 是否已关注创建者
+                          vip_type:
+                            type: integer
+                            description: 会员类别；0：无; 1：月大会员; 2：年度及以上大会员
+                          vip_statue:
+                            type: integer
+                            description: 会员开通状态；0：无; 1：有
+                      cover_type:
+                        type: integer
+                        description: 封面图类别（？）
+                      cnt_info:
+                        type: object
+                        description: 收藏夹状态数
+                        properties:
+                          collect:
+                            type: integer
+                            description: 收藏数
+                          play:
+                            type: integer
+                            description: 播放数
+                          thumb_up:
+                            type: integer
+                            description: 点赞数
+                          share:
+                            type: integer
+                            description: 分享数
+                      type:
+                        type: integer
+                        description: 类型（？）；一般是11
+                      intro:
+                        type: string
+                        description: 备注
+                      ctime:
+                        type: integer
+                        description: 创建时间；时间戳
+                      mtime:
+                        type: integer
+                        description: 收藏时间；时间戳
+                      state:
+                        type: integer
+                        description: 状态（？）；一般为0
+                      fav_state:
+                        type: integer
+                        description: 收藏夹收藏状态；已收藏收藏夹：1; 未收藏收藏夹：0; 需要登录
+                      like_state:
+                        type: integer
+                        description: 点赞状态；已点赞：1; 未点赞：0; 需要登录
+                      media_count:
+                        type: integer
+                        description: 收藏夹内容数量
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  attr: 54
+                  cnt_info:
+                    collect: 3393
+                    play: 184822
+                    share: 44
+                    thumb_up: 3918
+                  cover: http://i2.hdslb.com/bfs/archive/bb51ee8a5fc5e03996138155f0f682d30ee16484.jpg
+                  cover_type: 2
+                  ctime: 1598884758
+                  fav_state: 0
+                  fid: 10526220
+                  id: 1052622027
+                  intro: 猛 男 生 存
+                  like_state: 0
+                  media_count: 28
+                  mid: 686127
+                  mtime: 1598884758
+                  state: 0
+                  title: 猛 男 生 存
+                  type: 11
+                  upper:
+                    face: http://i0.hdslb.com/bfs/face/7efb679569b2faeff38fa08f6f992fa1ada5e948.webp
+                    followed: true
+                    mid: 686127
+                    name: 籽岷
+                    vip_statue: 1
+                    vip_type: 2
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/resource/batch-del":
+    post:
+      tags:
+        - fav
+      summary: "管理收藏内容 - 批量删除内容"
+      description: |-
+        来源文档: `docs/fav/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: fav_post_x_v3_fav_resource_batch_del
+      "x-bili-doc": docs/fav/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                resources:
+                  type: string
+                  description: "必要；必要性: 格式：{内容id}:{内容类型}; 每个成员间用,分隔; 类型：; 2：视频稿件; 12：音频; 21：视频合集; 内容id：; 视频稿件：视频稿件avid; 音频：音频auid; 视频合集：视频合集id"
+                media_id:
+                  type: integer
+                  description: "目标收藏夹id；必要性: 必要"
+                platform:
+                  type: string
+                  description: "平台标识；必要性: 非必要；可为web"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - media_id
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误; 11010：您访问的内容不存在"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体；成功为0
+              example:
+                code: 0
+                data: 0
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/resource/clean":
+    post:
+      tags:
+        - fav
+      summary: "管理收藏内容 - 清空所有失效内容"
+      description: |-
+        来源文档: `docs/fav/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: fav_post_x_v3_fav_resource_clean
+      "x-bili-doc": docs/fav/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                media_id:
+                  type: integer
+                  description: "目标收藏夹id；必要性: 必要"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - media_id
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: 返回值；0：成功
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体；成功为0
+              example:
+                code: 0
+                data: 0
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/resource/copy":
+    post:
+      tags:
+        - fav
+      summary: "管理收藏内容 - 批量复制内容"
+      description: |-
+        来源文档: `docs/fav/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: fav_post_x_v3_fav_resource_copy
+      "x-bili-doc": docs/fav/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                src_media_id:
+                  type: integer
+                  description: "源收藏夹id；必要性: 必要"
+                tar_media_id:
+                  type: integer
+                  description: "目标收藏夹id；必要性: 必要"
+                mid:
+                  type: integer
+                  description: "当前用户mid；必要性: 必要"
+                resources:
+                  type: string
+                  description: "目标内容id列表；必要性: 必要；格式：{内容id}:{内容类型}; 每个成员间用,分隔; 类型：; 2：视频稿件; 12：音频; 21：视频合集; 内容id：; 视频稿件：视频稿件avid; 音频：音频auid; 视频合集：视频合集id"
+                platform:
+                  type: string
+                  description: "平台标识；必要性: 非必要；可为web"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - src_media_id
+                - tar_media_id
+                - mid
+                - resources
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误; 11010：您访问的内容不存在"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体；成功为0
+              example:
+                code: 0
+                data: 0
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/resource/ids":
+    get:
+      tags:
+        - fav
+      summary: 获取收藏夹全部内容id
+      description: |-
+        来源文档: `docs/fav/list.md`
+
+        认证方式：Cookie或APP
+      operationId: fav_get_x_v3_fav_resource_ids
+      "x-bili-doc": docs/fav/list.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: media_id
+          in: query
+          required: true
+          description: "目标收藏夹mlid（完整id）；必要性: 必要"
+          schema:
+            type: integer
+        - name: platform
+          in: query
+          required: false
+          description: "平台标识；必要性: 非必要；可为web（影响内容列表类型）"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -403：访问权限不足"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  data:
+                    type: array
+                    nullable: true
+                    description: 内容id列表
+                    items:
+                      type: object
+                      properties:
+                        bv_id:
+                          type: string
+                        bvid:
+                          type: string
+                        id:
+                          type: integer
+                        type:
+                          type: integer
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  - bv_id: BV1CZ4y1T7gC
+                    bvid: BV1CZ4y1T7gC
+                    id: 371494037
+                    type: 2
+                  - bv_id: BV1oA411a72k
+                    bvid: BV1oA411a72k
+                    id: 328991940
+                    type: 2
+                  - bv_id: BV1fK4y1e7Yj
+                    bvid: BV1fK4y1e7Yj
+                    id: 884042215
+                    type: 2
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/resource/infos":
+    get:
+      tags:
+        - fav
+      summary: 批量获取指定收藏id的内容
+      description: "来源文档: `docs/fav/info.md`"
+      operationId: fav_get_x_v3_fav_resource_infos
+      "x-bili-doc": docs/fav/info.md
+      "x-bili-status": verified
+      parameters:
+        - name: resources
+          in: query
+          required: true
+          description: "目标内容id列表；必要性: 必要；格式：{内容id}:{内容类型}; 每个成员间用,分隔; 类型：; 2：视频稿件; 12：音频; 内容id：; 视频稿件：视频稿件avid; 音频：音频auid"
+          schema:
+            type: string
+        - name: platform
+          in: query
+          required: false
+          description: "平台标识；必要性: 非必要；可为web（影响内容列表类型）"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  data:
+                    type: array
+                    nullable: true
+                    description: 内容信息列表
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: 内容id；视频稿件：视频稿件avid; 音频：音频auid
+                        type:
+                          type: integer
+                          description: 内容类型；2：视频稿件; 12：音频
+                        title:
+                          type: string
+                          description: 标题
+                        cover:
+                          type: string
+                          description: 封面url
+                        intro:
+                          type: string
+                          description: 简介
+                        page:
+                          type: integer
+                          description: 视频分P数
+                        duration:
+                          type: integer
+                          description: 音频/视频时长
+                        upper:
+                          type: object
+                          description: UP主信息
+                          properties:
+                            mid:
+                              type: integer
+                              description: UP主mid
+                            name:
+                              type: string
+                              description: UP主昵称
+                            face:
+                              type: string
+                              description: UP主头像url
+                        attr:
+                          type: integer
+                          description: 属性；0：正常; 1：失效
+                        cnt_info:
+                          type: object
+                          description: 状态数
+                          properties:
+                            collect:
+                              type: integer
+                              description: 收藏数
+                            play:
+                              type: integer
+                              description: 播放数
+                            danmaku:
+                              type: integer
+                              description: 弹幕数
+                        link:
+                          type: string
+                          description: 跳转uri
+                        ctime:
+                          type: integer
+                          description: 投稿时间；时间戳
+                        pubtime:
+                          type: integer
+                          description: 发布时间；时间戳
+                        fav_time:
+                          type: integer
+                          description: 收藏时间；时间戳
+                        bv_id:
+                          type: string
+                          description: 视频稿件bvid
+                        bvid:
+                          type: string
+                          description: 视频稿件bvid
+                        season:
+                          type: string
+                          nullable: true
+                          description: （？）
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  - attr: 1
+                    bv_id: BV1kz4y1X7XP
+                    bvid: BV1kz4y1X7XP
+                    cnt_info:
+                      collect: 1470
+                      danmaku: 64
+                      play: 28374
+                    cover: http://i0.hdslb.com/bfs/archive/be27fd62c99036dce67efface486fb0a88ffed06.jpg
+                    ctime: 1594049831
+                    duration: 604
+                    fav_time: 0
+                    id: 583785685
+                    intro: "审核君辛苦了~\r\n使用curl命令访问B站api，实现二维码登录 查询登录信息 视频投币 发送评论的操作\r\n本视频作为api收集项目的一个硬核DEMO\r\n由于当时录音的问题，大部分是后期配的，后面声音有点小\r\n想了解更多的去github页面，也可以qq\r\n\r\nbgm：\r\n雲流れ\r\nAutumn rain（未修改版）\r\n四月，初雨微凉"
+                    link: bilibili://video/583785685
+                    page: 1
+                    pubtime: 1594049831
+                    season: null
+                    title: 已失效视频
+                    type: 2
+                    upper:
+                      face: http://i0.hdslb.com/bfs/face/aebb2639a0d47f2ce1fec0631f412eaf53d4a0be.jpg
+                      mid: 293793435
+                      name: 社会易姐QwQ
+                  - attr: 0
+                    bv_id: ""
+                    bvid: ""
+                    cnt_info:
+                      collect: 0
+                      danmaku: 480547
+                      play: 71527018
+                    cover: https://i0.hdslb.com/bfs/archive/8ccc50f7cbc671762e0536491bd2b8aeebc0837d.jpg
+                    ctime: 0
+                    duration: 0
+                    fav_time: 0
+                    id: 523
+                    intro: 感谢各位制作者们的辛勤付出！节目精彩，愿大家看的开心！
+                    link: bilibili://video/373561162
+                    page: 0
+                    pubtime: 0
+                    season: null
+                    title: 2021哔哩哔哩拜年纪
+                    type: 21
+                    upper:
+                      face: http://i0.hdslb.com/bfs/face/7f6cb94fc071aca9fbb4b1ca9cc6415e86847576.jpg
+                      mid: 1868902080
+                      name: 哔哩哔哩拜年纪
+                  - attr: 0
+                    bv_id: BV1bx411c7qt
+                    bvid: BV1bx411c7qt
+                    cnt_info:
+                      collect: 48872
+                      danmaku: 0
+                      play: 1508426
+                    cover: http://i0.hdslb.com/bfs/music/c417d30b394a8a5d4e8a150ad75837dbae3b79d4.jpg
+                    ctime: 1502347604
+                    duration: 200
+                    fav_time: 0
+                    id: 15664
+                    intro: "翻唱。在电脑里放了半个月终于！！！大家寒假快乐！！❁本家sm19233263；❁压制: 寒雨；❁mix: 三星堆；❁vocal: 茶理理。超喜欢michan的那段英文念白所以加了进来w 谢谢三月月和嘟比比你们后期辛苦了！"
+                    link: "bilibili://music/detail/15664?name=%E5%A8%81%E9%A3%8E%E5%A0%82%E5%A0%82&uperName=%E8%8C%B6%E7%90%86%E7%90%86%E7%90%86%E5%AD%90&cover_url=http%3A%2F%2Fi0.hdslb.com%2Fbfs%2Fmusic%2Fc417d30b394a8a5d4e8a150ad75837dbae3b79d4.jpg&upperId=684169&author=%E8%8C%B6%E7%90%86%E7%90%86"
+                    page: 1
+                    pubtime: 1502347604
+                    season: null
+                    title: 威风堂堂
+                    type: 12
+                    upper:
+                      face: ""
+                      mid: 684169
+                      name: 茶理理理子
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/resource/list":
+    get:
+      tags:
+        - fav
+      summary: 获取收藏夹内容明细列表
+      description: |-
+        来源文档: `docs/fav/list.md`
+
+        认证方式：Cookie或APP
+      operationId: fav_get_x_v3_fav_resource_list
+      "x-bili-doc": docs/fav/list.md
+      "x-bili-sign": app
+      "x-bili-status": verified
+      security:
+        - CookieAuth: []
+        - AppAuth: []
+      parameters:
+        - name: media_id
+          in: query
+          required: true
+          description: "目标收藏夹mlid（完整id）；必要性: 必要"
+          schema:
+            type: integer
+        - name: tid
+          in: query
+          required: false
+          description: "分区tid；必要性: 非必要；默认为全部分区; 0：全部分区; [详见说明](../video/video_zone.md)"
+          schema:
+            type: integer
+        - name: keyword
+          in: query
+          required: false
+          description: "搜索关键字；必要性: 非必要"
+          schema:
+            type: string
+        - name: order
+          in: query
+          required: false
+          description: "排序方式；必要性: 非必要；按收藏时间:mtime; 按播放量: view; 按投稿时间：pubtime"
+          schema:
+            type: string
+        - name: type
+          in: query
+          required: false
+          description: "查询范围；必要性: 非必要；0：当前收藏夹（对应media_id）;  1：全部收藏夹"
+          schema:
+            type: integer
+        - name: ps
+          in: query
+          required: true
+          description: "每页数量；必要性: 必要；定义域：1-20"
+          schema:
+            type: integer
+        - name: pn
+          in: query
+          required: false
+          description: "页码；必要性: 非必要；默认为1"
+          schema:
+            type: integer
+        - name: platform
+          in: query
+          required: false
+          description: "平台标识；必要性: 非必要；可为web（影响内容列表类型）"
+          schema:
+            type: string
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -400：请求错误; -403：访问权限不足"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  data:
+                    type: object
+                    nullable: true
+                    description: 信息本体
+                    properties:
+                      info:
+                        type: object
+                        description: 收藏夹元数据
+                        properties:
+                          id:
+                            type: integer
+                            description: 收藏夹mlid（完整id）；收藏夹原始id+创建者mid尾号2位
+                          fid:
+                            type: integer
+                            description: 收藏夹原始id
+                          mid:
+                            type: integer
+                            description: 创建者mid
+                          attr:
+                            type: integer
+                            description: 属性；0：正常; 1：失效
+                          title:
+                            type: string
+                            description: 收藏夹标题
+                          cover:
+                            type: string
+                            description: 收藏夹封面图片url
+                          upper:
+                            type: object
+                            description: 创建者信息
+                            properties:
+                              mid:
+                                type: integer
+                                description: UP主mid
+                              name:
+                                type: string
+                                description: UP主昵称
+                              face:
+                                type: string
+                                description: UP主头像url
+                              followed:
+                                type: boolean
+                              vip_statue:
+                                type: integer
+                              vip_type:
+                                type: integer
+                          cover_type:
+                            type: integer
+                            description: 封面图类别（？）
+                          cnt_info:
+                            type: object
+                            description: 收藏夹状态数
+                            properties:
+                              collect:
+                                type: integer
+                                description: 收藏数
+                              play:
+                                type: integer
+                                description: 播放数
+                              danmaku:
+                                type: integer
+                                description: 弹幕数
+                              share:
+                                type: integer
+                              thumb_up:
+                                type: integer
+                          type:
+                            type: integer
+                            description: 类型（？）；一般是11
+                          intro:
+                            type: string
+                            description: 备注
+                          ctime:
+                            type: integer
+                            description: 创建时间；时间戳
+                          mtime:
+                            type: integer
+                            description: 收藏时间；时间戳
+                          state:
+                            type: integer
+                            description: 状态（？）；一般为0
+                          fav_state:
+                            type: integer
+                            description: 收藏夹收藏状态；已收藏收藏夹：1; 未收藏收藏夹：0; 需要登录
+                          like_state:
+                            type: integer
+                            description: 点赞状态；已点赞：1; 未点赞：0; 需要登录
+                          media_count:
+                            type: integer
+                            description: 收藏夹内容数量
+                      medias:
+                        type: array
+                        description: 收藏夹内容
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              description: 内容id；视频稿件：视频稿件avid; 音频：音频auid; 视频合集：视频合集id
+                            type:
+                              type: integer
+                              description: 内容类型；2：视频稿件; 12：音频; 21：视频合集
+                            title:
+                              type: string
+                              description: 标题
+                            cover:
+                              type: string
+                              description: 封面url
+                            intro:
+                              type: string
+                              description: 简介
+                            page:
+                              type: integer
+                              description: 视频分P数
+                            duration:
+                              type: integer
+                              description: 音频/视频时长
+                            upper:
+                              type: object
+                              description: UP主信息
+                              properties:
+                                mid:
+                                  type: integer
+                                  description: UP主mid
+                                name:
+                                  type: string
+                                  description: UP主昵称
+                                face:
+                                  type: string
+                                  description: UP主头像url
+                            attr:
+                              type: integer
+                              description: "失效；0: 正常；9: up自己删除；1: 其他原因删除"
+                            cnt_info:
+                              type: object
+                              description: 状态数
+                              properties:
+                                collect:
+                                  type: integer
+                                  description: 收藏数
+                                play:
+                                  type: integer
+                                  description: 播放数
+                                danmaku:
+                                  type: integer
+                                  description: 弹幕数
+                            link:
+                              type: string
+                              description: 跳转uri
+                            ctime:
+                              type: integer
+                              description: 投稿时间；时间戳
+                            pubtime:
+                              type: integer
+                              description: 发布时间；时间戳
+                            fav_time:
+                              type: integer
+                              description: 收藏时间；时间戳
+                            bv_id:
+                              type: string
+                              description: 视频稿件bvid
+                            bvid:
+                              type: string
+                              description: 视频稿件bvid
+                            season:
+                              type: string
+                              nullable: true
+                              description: （？）
+                      has_more:
+                        type: boolean
+                        description: 收藏夹是否有下一页
+                      ttl:
+                        type: integer
+                        description: 接口返回时间；时间戳
+                  ttl:
+                    type: integer
+              example:
+                code: 0
+                data:
+                  has_more: true
+                  info:
+                    attr: 54
+                    cnt_info:
+                      collect: 3393
+                      play: 184768
+                      share: 44
+                      thumb_up: 3916
+                    cover: http://i2.hdslb.com/bfs/archive/bb51ee8a5fc5e03996138155f0f682d30ee16484.jpg
+                    cover_type: 2
+                    ctime: 1598884758
+                    fav_state: 0
+                    fid: 10526220
+                    id: 1052622027
+                    intro: 猛 男 生 存
+                    like_state: 0
+                    media_count: 28
+                    mid: 686127
+                    mtime: 1598884758
+                    state: 0
+                    title: 猛 男 生 存
+                    type: 11
+                    upper:
+                      face: http://i0.hdslb.com/bfs/face/7efb679569b2faeff38fa08f6f992fa1ada5e948.webp
+                      followed: true
+                      mid: 686127
+                      name: 籽岷
+                      vip_statue: 1
+                      vip_type: 2
+                  medias:
+                    - attr: 0
+                      bv_id: BV1CZ4y1T7gC
+                      bvid: BV1CZ4y1T7gC
+                      cnt_info:
+                        collect: 11256
+                        danmaku: 7697
+                        play: 1638040
+                      cover: http://i2.hdslb.com/bfs/archive/bb51ee8a5fc5e03996138155f0f682d30ee16484.jpg
+                      ctime: 1595690513
+                      duration: 546
+                      fav_time: 1598884777
+                      id: 371494037
+                      intro: |-
+                        如果大家喜欢我的视频，别忘了点个赞，一键三连，或者关注我的频道哦~
+                        也可以把我的视频分享给你们的朋友们~
+
+                        第一集：BV1CZ4y1T7gC
+                        第二集：BV1oA411a72k
+                        第三集：BV1fK4y1e7Yj
+                        第四集：BV1Ya4y1E7Y6
+                        第五集：BV17V411z75A
+                        第六集：BV1oi4y137sw
+                        第七集：BV1Wt4y1D7Uu
+                        第八集：BV1Bp4y1q7y9
+                        第九集：BV1Lv411v7G2
+                        第十集：BV1Xi4y137ER
+                        第十一集：BV1nC4y1879J
+                        第十二集：BV1K54y1
+                      link: bilibili://video/371494037
+                      page: 1
+                      pubtime: 1595690513
+                      season: null
+                      title: 猛 男 生 存
+                      type: 2
+                      upper:
+                        face: http://i0.hdslb.com/bfs/face/7efb679569b2faeff38fa08f6f992fa1ada5e948.webp
+                        mid: 686127
+                        name: 籽岷
+                    - attr: 0
+                      bv_id: BV1oA411a72k
+                      bvid: BV1oA411a72k
+                      cnt_info:
+                        collect: 8695
+                        danmaku: 6064
+                        play: 1334651
+                      cover: http://i1.hdslb.com/bfs/archive/aa801612ea0229a08d000a525b715af24cba0964.jpg
+                      ctime: 1595770876
+                      duration: 644
+                      fav_time: 1598884783
+                      id: 328991940
+                      intro: |-
+                        如果大家喜欢我的视频，别忘了点个赞，一键三连，或者关注我的频道哦~
+                        也可以把我的视频分享给你们的朋友们~
+
+                        第一集：BV1CZ4y1T7gC
+                        第二集：BV1oA411a72k
+                        第三集：BV1fK4y1e7Yj
+                        第四集：BV1Ya4y1E7Y6
+                        第五集：BV17V411z75A
+                        第六集：BV1oi4y137sw
+                        第七集：BV1Wt4y1D7Uu
+                        第八集：BV1Bp4y1q7y9
+                        第九集：BV1Lv411v7G2
+                        第十集：BV1Xi4y137ER
+                        第十一集：BV1nC4y1879J
+                        第十二集：BV1K54y1
+                      link: bilibili://video/328991940
+                      page: 1
+                      pubtime: 1595770876
+                      season: null
+                      title: 猛 男 生 存 2
+                      type: 2
+                      upper:
+                        face: http://i0.hdslb.com/bfs/face/7efb679569b2faeff38fa08f6f992fa1ada5e948.webp
+                        mid: 686127
+                        name: 籽岷
+                    - attr: 0
+                      bv_id: BV1fK4y1e7Yj
+                      bvid: BV1fK4y1e7Yj
+                      cnt_info:
+                        collect: 9449
+                        danmaku: 8243
+                        play: 1429408
+                      cover: http://i1.hdslb.com/bfs/archive/f99059637c110dcd1cdae765a946801fbcefe4ab.jpg
+                      ctime: 1595847079
+                      duration: 703
+                      fav_time: 1598884788
+                      id: 884042215
+                      intro: |-
+                        如果大家喜欢我的视频，别忘了点个赞，一键三连，或者关注我的频道哦~
+                        也可以把我的视频分享给你们的朋友们~
+
+                        第一集：BV1CZ4y1T7gC
+                        第二集：BV1oA411a72k
+                        第三集：BV1fK4y1e7Yj
+                        第四集：BV1Ya4y1E7Y6
+                        第五集：BV17V411z75A
+                        第六集：BV1oi4y137sw
+                        第七集：BV1Wt4y1D7Uu
+                        第八集：BV1Bp4y1q7y9
+                        第九集：BV1Lv411v7G2
+                        第十集：BV1Xi4y137ER
+                        第十一集：BV1nC4y1879J
+                        第十二集：BV1K54y1
+                      link: bilibili://video/884042215
+                      page: 1
+                      pubtime: 1595847079
+                      season: null
+                      title: 猛 男 生 存 3
+                      type: 2
+                      upper:
+                        face: http://i0.hdslb.com/bfs/face/7efb679569b2faeff38fa08f6f992fa1ada5e948.webp
+                        mid: 686127
+                        name: 籽岷
+                  ttl: 1703349018
+                message: "0"
+                ttl: 1
+  "/x/v3/fav/resource/move":
+    post:
+      tags:
+        - fav
+      summary: "管理收藏内容 - 批量移动内容"
+      description: |-
+        来源文档: `docs/fav/action.md`
+
+        认证方式：APP或Cookie（SESSDATA）
+      operationId: fav_post_x_v3_fav_resource_move
+      "x-bili-doc": docs/fav/action.md
+      "x-bili-sign": app
+      "x-bili-status": "dry-probed-alive"
+      security:
+        - CookieAuth: []
+        - BiliJctCsrf: []
+        - AppAuth: []
+      requestBody:
+        required: true
+        content:
+          "application/x-www-form-urlencoded":
+            schema:
+              type: object
+              properties:
+                src_media_id:
+                  type: integer
+                  description: "源收藏夹id；必要性: 必要"
+                tar_media_id:
+                  type: integer
+                  description: "目标收藏夹id；必要性: 必要"
+                mid:
+                  type: integer
+                  description: "当前用户mid；必要性: 必要"
+                resources:
+                  type: string
+                  description: "目标内容id列表；必要性: 必要；格式：{内容id}:{内容类型}; 每个成员间用,分隔; 类型：; 2：视频稿件; 12：音频; 21：视频合集; 内容id：; 视频稿件：视频稿件avid; 音频：音频auid; 视频合集：视频合集id"
+                platform:
+                  type: string
+                  description: "平台标识；必要性: 非必要；可为web"
+                csrf:
+                  type: string
+                  description: "CSRF Token（位于cookie）；必要性: Cookie方式必要"
+              required:
+                - src_media_id
+                - tar_media_id
+                - mid
+                - resources
+                - csrf
+      responses:
+        "200":
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: integer
+                    description: "返回值；0：成功; -101：账号未登录; -111：csrf校验失败; -400：请求错误; 11010：您访问的内容不存在"
+                  message:
+                    type: string
+                    description: 错误信息；默认为0
+                  ttl:
+                    type: integer
+                    description: "1"
+                  data:
+                    type: object
+                    description: 信息本体；成功为0
+              example:
+                code: 0
+                data: 0
+                message: "0"
+                ttl: 1
+components:
+  securitySchemes:
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: SESSDATA
+      description: Web 端登录态 Cookie（包含 SESSDATA、buvid3 等）
+    BiliJctCsrf:
+      type: apiKey
+      in: query
+      name: csrf
+      description: CSRF 校验 Token（对应 Cookie 中的 bili_jct）
+    WbiSign:
+      type: apiKey
+      in: query
+      name: w_rid
+      description: Web 端 WBI 请求签名（需配合 wts 参数，算法见 docs/misc/sign/wbi.md）
+    AppAuth:
+      type: apiKey
+      in: query
+      name: access_key
+      description: APP 端登录令牌（需配合 appkey 与 sign 参数，算法见 docs/misc/sign/APP.md）
+  schemas:
+    BiliResponseEnvelope:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: 返回值，0 表示成功
+        message:
+          type: string
+          description: 错误信息
+        ttl:
+          type: integer
+          description: TTL
+        data:
+          type: object
+          description: 响应数据体

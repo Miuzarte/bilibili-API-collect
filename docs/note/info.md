@@ -34,7 +34,7 @@
 查询视频稿件`av338677252`是否禁止笔记
 
 ```shell
-curl 'https://api.bilibili.com/x/note/info' \
+curl -G 'https://api.bilibili.com/x/note/is_forbid' \
 --data-urlencode 'aid=338677252'
 ```
 

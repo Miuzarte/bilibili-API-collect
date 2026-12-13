@@ -1,0 +1,1921 @@
+{
+  "endpoints": {
+    "APP_widget_get_app_x_v2_splash_brand_list": {
+      "status": "verified"
+    },
+    "APP_widget_get_app_x_v2_splash_list": {
+      "status": "verified"
+    },
+    "APP_widget_get_app_x_v2_version": {
+      "status": "verified"
+    },
+    "APP_widget_get_app_x_v2_version_fawkes_upgrade": {
+      "status": "verified"
+    },
+    "APP_widget_get_x_web_frontend_getappversion": {
+      "status": "verified"
+    },
+    "activity_get_x_activity_page_list": {
+      "status": "verified"
+    },
+    "activity_get_x_activity_subject_info": {
+      "status": "verified"
+    },
+    "album_get_api_link_draw_v1_doc_detail": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "album_get_api_link_draw_v1_doc_others": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "album_get_api_link_draw_v2_Doc_drawer": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "album_get_api_link_draw_v2_Doc_index": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "album_get_api_link_draw_v2_Doc_list": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "album_get_api_link_draw_v2_Photo_index": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "album_get_api_link_draw_v2_Photo_list": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "album_get_api_link_draw_v2_Photo_uper": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "album_get_api_photo_activity_v2_Activity_list": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "album_post_api_link_draw_v2_Vote_operate": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "album_post_api_user_plus_v1_Fav_add": {
+      "status": "dry-probed-alive"
+    },
+    "album_post_api_user_plus_v1_Fav_delete": {
+      "status": "dry-probed-alive"
+    },
+    "article_get_x_article_cards": {
+      "status": "verified"
+    },
+    "article_get_x_article_list_web_articles": {
+      "status": "verified"
+    },
+    "article_get_x_article_view": {
+      "status": "verified"
+    },
+    "article_get_x_article_viewinfo": {
+      "status": "verified"
+    },
+    "article_post_x_article_favorites_add": {
+      "status": "dry-probed-alive"
+    },
+    "article_post_x_article_like": {
+      "status": "dry-probed-alive"
+    },
+    "article_post_x_web_interface_coin_add": {
+      "status": "dry-probed-alive"
+    },
+    "audio_get_audio_music_service_c_url": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_coin_audio": {
+      "status": "dry-probed-alive"
+    },
+    "audio_get_www_audio_music_service_c_web_collections_info": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_collections_list": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_collections_songs_coll": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_member_song": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_menu_hit": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_menu_rank": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_song_info": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_song_lyric": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_stat_song": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_tag_song": {
+      "status": "verified"
+    },
+    "audio_get_www_audio_music_service_c_web_url": {
+      "status": "verified"
+    },
+    "audio_get_x_copyright_music_publicity_toplist_all_period": {
+      "status": "verified"
+    },
+    "audio_get_x_copyright_music_publicity_toplist_detail": {
+      "status": "verified"
+    },
+    "audio_get_x_copyright_music_publicity_toplist_music_list": {
+      "status": "verified"
+    },
+    "audio_post_www_audio_music_service_c_web_coin_add": {
+      "status": "dry-probed-alive"
+    },
+    "audio_post_x_copyright_music_publicity_toplist_subscribe_update": {
+      "status": "dry-probed-alive"
+    },
+    "bangumi_get_pgc_player_web_playurl": {
+      "status": "verified"
+    },
+    "bangumi_get_pgc_review_user": {
+      "status": "verified"
+    },
+    "bangumi_get_pgc_view_web_season": {
+      "status": "verified"
+    },
+    "bangumi_get_pgc_web_season_section": {
+      "status": "verified"
+    },
+    "bangumi_get_pgc_web_timeline": {
+      "status": "verified"
+    },
+    "bangumi_post_pgc_web_follow_add": {
+      "status": "dry-probed-alive"
+    },
+    "bangumi_post_pgc_web_follow_del": {
+      "status": "dry-probed-alive"
+    },
+    "blackroom_get_x_credit_blocked_info": {
+      "status": "dry-probed-alive"
+    },
+    "blackroom_get_x_credit_blocked_list": {
+      "status": "dry-probed-alive"
+    },
+    "blackroom_get_x_credit_jury_caseInfo": {
+      "status": "verified"
+    },
+    "blackroom_get_x_credit_jury_caseList": {
+      "status": "deprecated"
+    },
+    "blackroom_get_x_credit_jury_case_opinion": {
+      "status": "verified"
+    },
+    "blackroom_get_x_credit_jury_jury": {
+      "status": "role-gated"
+    },
+    "blackroom_get_x_credit_jury_juryCase": {
+      "status": "verified"
+    },
+    "blackroom_get_x_credit_jury_kpi": {
+      "status": "verified"
+    },
+    "blackroom_get_x_credit_jury_requirement": {
+      "status": "verified"
+    },
+    "blackroom_get_x_credit_v2_jury_case_info": {
+      "status": "role-gated"
+    },
+    "blackroom_get_x_credit_v2_jury_case_list": {
+      "status": "verified"
+    },
+    "blackroom_get_x_credit_v2_jury_case_next": {
+      "status": "role-gated"
+    },
+    "blackroom_get_x_credit_v2_jury_case_opinion": {
+      "status": "verified"
+    },
+    "blackroom_get_x_credit_v2_jury_jury": {
+      "status": "verified"
+    },
+    "blackroom_get_x_credit_v2_jury_kpi": {
+      "status": "role-gated"
+    },
+    "blackroom_get_x_credit_v2_jury_requirement": {
+      "status": "verified"
+    },
+    "blackroom_post_x_credit_jury_apply": {
+      "status": "dry-probed-alive"
+    },
+    "blackroom_post_x_credit_jury_caseObtain": {
+      "status": "dry-probed-alive"
+    },
+    "blackroom_post_x_credit_jury_vote": {
+      "status": "dry-probed-alive"
+    },
+    "blackroom_post_x_credit_v2_jury_apply": {
+      "status": "dry-probed-alive"
+    },
+    "blackroom_post_x_credit_v2_jury_vote": {
+      "status": "dry-probed-alive"
+    },
+    "broadcast_get_x_web_interface_broadcast_servers": {
+      "status": "verified"
+    },
+    "cheese_get_pugv_player_web_playurl": {
+      "status": "verified"
+    },
+    "cheese_get_pugv_view_web_ep_list": {
+      "status": "verified"
+    },
+    "cheese_get_pugv_view_web_season": {
+      "status": "verified"
+    },
+    "clientinfo_get_api_client_v1_Ip_getInfoNew": {
+      "status": "verified"
+    },
+    "clientinfo_get_api_ip_service_v1_ip_service_get_ip_addr": {
+      "status": "verified"
+    },
+    "clientinfo_get_api_xlive_web_room_v1_index_getIpInfo": {
+      "status": "verified"
+    },
+    "clientinfo_get_app_x_resource_ip": {
+      "status": "verified"
+    },
+    "clientinfo_get_x_web_interface_zone": {
+      "status": "verified"
+    },
+    "comment_get_x_v2_reply": {
+      "status": "verified"
+    },
+    "comment_get_x_v2_reply_count": {
+      "status": "verified"
+    },
+    "comment_get_x_v2_reply_dialog_cursor": {
+      "status": "verified"
+    },
+    "comment_get_x_v2_reply_hot": {
+      "status": "verified"
+    },
+    "comment_get_x_v2_reply_info": {
+      "status": "verified"
+    },
+    "comment_get_x_v2_reply_main": {
+      "status": "verified"
+    },
+    "comment_get_x_v2_reply_reply": {
+      "status": "verified"
+    },
+    "comment_get_x_v2_reply_wbi_main": {
+      "status": "verified"
+    },
+    "comment_post_x_v2_reply_action": {
+      "status": "dry-probed-alive"
+    },
+    "comment_post_x_v2_reply_add": {
+      "status": "dry-probed-alive"
+    },
+    "comment_post_x_v2_reply_del": {
+      "status": "dry-probed-alive"
+    },
+    "comment_post_x_v2_reply_hate": {
+      "status": "dry-probed-alive"
+    },
+    "comment_post_x_v2_reply_report": {
+      "status": "dry-probed-alive"
+    },
+    "comment_post_x_v2_reply_top": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_get_member_preupload": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_get_member_preupload_2": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_get_member_x2_creative_web_archives_sp": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x2_creative_web_season_aid": {
+      "status": "stale_or_param"
+    },
+    "creativecenter_get_member_x2_creative_web_season_section": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x2_creative_web_seasons": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_vupre_web_archive_desc_format": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_vupre_web_archive_human_type2_list": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_vupre_web_tag_recommend": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_vupre_web_topic_search": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_vupre_web_topic_tag_check": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_get_member_x_vupre_web_topic_type": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_vupre_web_tpls": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_get_member_x_web_archive_videos": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_web_data_archive_diagnose_compare": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_web_data_article": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_web_data_article_thirty": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_web_data_base": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_web_data_pandect": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_web_data_playsource": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_web_data_survey": {
+      "status": "verified"
+    },
+    "creativecenter_get_member_x_web_index_stat": {
+      "status": "verified"
+    },
+    "creativecenter_get_studio_up_rating_rating_history": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "creativecenter_get_studio_up_rating_rating_summary": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "creativecenter_get_studio_up_rating_v3_rating_info": {
+      "status": "verified"
+    },
+    "creativecenter_post_member_x2_creative_web_season_del": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_member_x2_creative_web_season_edit": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_member_x2_creative_web_season_section_edit": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_member_x2_creative_web_season_section_episodes_add": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_member_x2_creative_web_season_switch": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_member_x_vu_web_add_v3": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_member_x_vu_web_cover_up": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_member_x_vu_web_edit": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_member_x_vupre_web_archive_types_predict": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_member_x_vupre_web_tpl_update": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_member_x_web_article_delete": {
+      "status": "dry-probed-alive"
+    },
+    "creativecenter_post_x_dynamic_feed_operate_remove": {
+      "status": "dry-probed-alive"
+    },
+    "customerservice_get_customerservice_x_custom_session_svr_v1_heart_beat": {
+      "status": "verified"
+    },
+    "customerservice_post_customerservice_x_custom_msg_svr_v1_upload": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_get_comment_cid_xml": {
+      "status": "network_error"
+    },
+    "danmaku_get_i0_bfs_dm_data_bin": {
+      "status": "template-only"
+    },
+    "danmaku_get_x_dm_adv_state": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_get_x_v1_dm_list_so": {
+      "status": "verified"
+    },
+    "danmaku_get_x_v2_dm_ajax": {
+      "status": "verified"
+    },
+    "danmaku_get_x_v2_dm_buzzword_detail": {
+      "status": "verified"
+    },
+    "danmaku_get_x_v2_dm_buzzword_list": {
+      "status": "verified"
+    },
+    "danmaku_get_x_v2_dm_history": {
+      "status": "verified"
+    },
+    "danmaku_get_x_v2_dm_history_index": {
+      "status": "verified"
+    },
+    "danmaku_get_x_v2_dm_list_seg_so": {
+      "status": "verified"
+    },
+    "danmaku_get_x_v2_dm_thumbup_stats": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_get_x_v2_dm_wbi_web_seg_so": {
+      "status": "verified"
+    },
+    "danmaku_get_x_v2_dm_web_history_seg_so": {
+      "status": "verified"
+    },
+    "danmaku_get_x_v2_dm_web_seg_so": {
+      "status": "verified"
+    },
+    "danmaku_get_x_v2_dm_web_view": {
+      "status": "verified"
+    },
+    "danmaku_post_x_dm_adv_buy": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_post_x_dm_recall": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_post_x_dm_report_add": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_post_x_v2_dm_command_grade_post": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_post_x_v2_dm_command_post": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_post_x_v2_dm_edit_pool": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_post_x_v2_dm_edit_state": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_post_x_v2_dm_post": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_post_x_v2_dm_thumbup_add": {
+      "status": "dry-probed-alive"
+    },
+    "danmaku_post_x_v2_dm_web_config": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_get_api_banner_svr_v1_banner_svr_show": {
+      "status": "verified"
+    },
+    "dynamic_get_api_dynamic_draft_v1_dynamic_draft_get_drafts": {
+      "status": "verified"
+    },
+    "dynamic_get_api_dynamic_like_v1_dynamic_like_spec_item_likes": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "dynamic_get_api_dynamic_repost_v1_dynamic_repost_repost_detail": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "dynamic_get_api_dynamic_svr_v1_dynamic_svr_get_dynamic_detail": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "dynamic_get_api_dynamic_svr_v1_dynamic_svr_w_dyn_uplist": {
+      "status": "verified"
+    },
+    "dynamic_get_api_dynamic_svr_v1_dynamic_svr_w_live_users": {
+      "status": "verified"
+    },
+    "dynamic_get_api_lottery_svr_v1_lottery_svr_lottery_notice": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_get_api_topic_svr_v1_topic_svr_fetch_dynamics": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "dynamic_get_api_topic_svr_v1_topic_svr_topic_history": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "dynamic_get_app_x_topic_pub_rcmd_search": {
+      "status": "verified"
+    },
+    "dynamic_get_app_x_topic_pub_search": {
+      "status": "verified"
+    },
+    "dynamic_get_app_x_topic_web_details_cards": {
+      "status": "verified"
+    },
+    "dynamic_get_app_x_topic_web_details_top": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_get_app_x_topic_web_dynamic_rcmd": {
+      "status": "verified"
+    },
+    "dynamic_get_x_dynamic_feed_dyn_banner": {
+      "status": "verified"
+    },
+    "dynamic_get_x_polymer_web_dynamic_desktop_v1_detail": {
+      "status": "verified"
+    },
+    "dynamic_get_x_polymer_web_dynamic_desktop_v1_feed_space": {
+      "status": "verified"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_detail": {
+      "status": "verified"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_detail_forward": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_detail_forward_item": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_detail_pic": {
+      "status": "login_or_risk"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_detail_reaction": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_feed_all": {
+      "status": "verified"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_feed_all_update": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_feed_nav": {
+      "status": "verified"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_feed_space": {
+      "status": "verified"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_feed_topic": {
+      "status": "verified"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_mention_search": {
+      "status": "verified"
+    },
+    "dynamic_get_x_polymer_web_dynamic_v1_portal": {
+      "status": "verified"
+    },
+    "dynamic_get_x_topic_pub_is_existed": {
+      "status": "verified"
+    },
+    "dynamic_get_x_topic_pub_rcmd_search": {
+      "status": "verified"
+    },
+    "dynamic_get_x_topic_pub_search": {
+      "status": "verified"
+    },
+    "dynamic_post_api_dynamic_draft_v1_dynamic_draft_publish_now": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_post_api_dynamic_draft_v1_dynamic_draft_rm_draft": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_post_api_dynamic_like_v1_dynamic_like_thumb": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_post_api_dynamic_svr_v1_dynamic_svr_create": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_post_api_dynamic_svr_v1_dynamic_svr_rm_dynamic": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_post_api_vote_svr_v1_vote_svr_create_vote": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "dynamic_post_x_dynamic_feed_create_dyn": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_post_x_dynamic_feed_draw_upload_bfs": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_post_x_dynamic_feed_dyn_thumb": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_post_x_dynamic_feed_space_rm_top": {
+      "status": "dry-probed-alive"
+    },
+    "dynamic_post_x_dynamic_feed_space_set_top": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_api_xlive_revenue_v1_guard_getChargeRecord": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_member_x_h5_elec_rank_recent": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_member_x_web_elec_remark_detail": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_member_x_web_elec_remark_list": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_pay_bk_brokerage_listForCustomerRechargeRecord": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_x_ugcpay_rank_elec_month_up": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_x_ugcpay_trade_elec_pay_order_status": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_x_upower_charge_follow_info": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_x_upower_item_detail": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_x_upower_up_member_rank_v2": {
+      "status": "dry-probed-alive"
+    },
+    "electric_get_x_web_interface_elec_show": {
+      "status": "dry-probed-alive"
+    },
+    "electric_post_member_x_web_elec_remark_reply": {
+      "status": "dry-probed-alive"
+    },
+    "electric_post_x_ugcpay_trade_elec_message": {
+      "status": "dry-probed-alive"
+    },
+    "electric_post_x_ugcpay_trade_elec_pay_quick": {
+      "status": "dry-probed-alive"
+    },
+    "electric_post_x_ugcpay_web_v2_trade_elec_pay_qr_code_create": {
+      "status": "dry-probed-alive"
+    },
+    "electric_post_x_ugcpay_web_v2_trade_elec_pay_quick": {
+      "status": "dry-probed-alive"
+    },
+    "emoji_get_x_emote_package": {
+      "status": "verified"
+    },
+    "emoji_get_x_emote_setting_panel": {
+      "status": "verified"
+    },
+    "emoji_get_x_emote_user_panel_web": {
+      "status": "verified"
+    },
+    "emoji_post_x_emote_package_add": {
+      "status": "dry-probed-alive"
+    },
+    "emoji_post_x_emote_package_remove": {
+      "status": "dry-probed-alive"
+    },
+    "fav_get_x_v3_fav_folder_collected_list": {
+      "status": "verified"
+    },
+    "fav_get_x_v3_fav_folder_created_list_all": {
+      "status": "verified"
+    },
+    "fav_get_x_v3_fav_folder_info": {
+      "status": "verified"
+    },
+    "fav_get_x_v3_fav_resource_ids": {
+      "status": "verified"
+    },
+    "fav_get_x_v3_fav_resource_infos": {
+      "status": "verified"
+    },
+    "fav_get_x_v3_fav_resource_list": {
+      "status": "verified"
+    },
+    "fav_post_x_v3_fav_folder_add": {
+      "status": "dry-probed-alive"
+    },
+    "fav_post_x_v3_fav_folder_del": {
+      "status": "dry-probed-alive"
+    },
+    "fav_post_x_v3_fav_folder_edit": {
+      "status": "dry-probed-alive"
+    },
+    "fav_post_x_v3_fav_resource_batch_del": {
+      "status": "dry-probed-alive"
+    },
+    "fav_post_x_v3_fav_resource_clean": {
+      "status": "dry-probed-alive"
+    },
+    "fav_post_x_v3_fav_resource_copy": {
+      "status": "dry-probed-alive"
+    },
+    "fav_post_x_v3_fav_resource_move": {
+      "status": "dry-probed-alive"
+    },
+    "garb_get_app_x_resource_show_skin": {
+      "status": "verified"
+    },
+    "garb_get_club_api_query_skin_list_do": {
+      "status": "deprecated"
+    },
+    "garb_get_x_garb_skin_color_list": {
+      "status": "verified"
+    },
+    "garb_get_x_garb_v2_mall_home_search": {
+      "status": "verified"
+    },
+    "garb_get_x_garb_v2_mall_partition_item_list": {
+      "status": "verified"
+    },
+    "garb_get_x_garb_v2_mall_suit_detail": {
+      "status": "verified"
+    },
+    "garb_get_x_vas_dlc_act_act_list": {
+      "status": "verified"
+    },
+    "garb_get_x_vas_dlc_act_lottery_home_detail": {
+      "status": "dry-probed-alive"
+    },
+    "historytoview_get_x_v2_history": {
+      "status": "verified"
+    },
+    "historytoview_get_x_v2_history_shadow": {
+      "status": "verified"
+    },
+    "historytoview_get_x_v2_history_toview": {
+      "status": "verified"
+    },
+    "historytoview_get_x_web_interface_history_cursor": {
+      "status": "verified"
+    },
+    "historytoview_post_space_ajax_channel_addAllToView": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "historytoview_post_x_v2_history_clear": {
+      "status": "dry-probed-alive"
+    },
+    "historytoview_post_x_v2_history_delete": {
+      "status": "dry-probed-alive"
+    },
+    "historytoview_post_x_v2_history_shadow_set": {
+      "status": "dry-probed-alive"
+    },
+    "historytoview_post_x_v2_history_toview_add": {
+      "status": "dry-probed-alive"
+    },
+    "historytoview_post_x_v2_history_toview_clear": {
+      "status": "dry-probed-alive"
+    },
+    "historytoview_post_x_v2_history_toview_del": {
+      "status": "dry-probed-alive"
+    },
+    "live_get_api_fans_medal_v5_live_fans_medal_iApiMedal": {
+      "status": "verified"
+    },
+    "live_get_api_gift_v1_master_getGiftTypes": {
+      "status": "deprecated"
+    },
+    "live_get_api_live_user_v1_Master_info": {
+      "status": "verified"
+    },
+    "live_get_api_live_user_v1_UserInfo_get_anchor_in_room": {
+      "status": "verified"
+    },
+    "live_get_api_room_v1_Area_getList": {
+      "status": "verified"
+    },
+    "live_get_api_room_v1_Room_getRoomInfoOld": {
+      "status": "verified"
+    },
+    "live_get_api_room_v1_Room_get_info": {
+      "status": "verified"
+    },
+    "live_get_api_room_v1_Room_get_status_info_by_uids": {
+      "status": "verified"
+    },
+    "live_get_api_room_v1_Room_playUrl": {
+      "status": "verified"
+    },
+    "live_get_api_room_v1_Room_room_init": {
+      "status": "verified"
+    },
+    "live_get_api_sign_getLastMonthSignDays": {
+      "status": "dry-probed-alive"
+    },
+    "live_get_api_xlive_app_blink_v1_anchorVideo_AnchorGetReplayList": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_app_blink_v1_anchorVideo_AnchorGetVideoSliceList": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_app_blink_v1_anchorVideo_GetAnchorVideoUidRecordsSubsect": {
+      "status": "stale_or_param"
+    },
+    "live_get_api_xlive_app_blink_v1_anchorVideo_GetDraftList": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_app_blink_v1_anchorVideo_GetLiveSessionData": {
+      "status": "role-gated"
+    },
+    "live_get_api_xlive_app_blink_v1_anchorVideo_GetSliceStream": {
+      "status": "role-gated"
+    },
+    "live_get_api_xlive_app_blink_v1_liveVersionInfo_getHomePageLiveVersion": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_app_room_v2_guardTab_topListNew": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_app_ucenter_v1_user_GetMyMedals": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_app_ucenter_v2_card_user": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_general_interface_v1_blindFirstWin_getInfo": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_general_interface_v1_guard_GuardActive": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_general_interface_v1_rank_getFansMembersRank": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_general_interface_v1_rank_getOnlineGoldRank": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_lottery_interface_v1_lottery_getLotteryInfoWeb": {
+      "status": "dry-probed-alive"
+    },
+    "live_get_api_xlive_revenue_v1_giftStream_getReceivedGiftStreamNextList": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_web_interface_v1_webMain_getMoreRecList": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_web_room_v1_dM_GetDMConfigByGroup": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_web_room_v1_dM_gethistory": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_web_room_v1_giftPanel_roomGiftList": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_web_room_v1_index_getDanmuInfo": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_web_room_v1_index_getRoomBaseInfo": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_web_room_v2_index_getRoomPlayInfo": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_web_ucenter_user_following": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_web_ucenter_v1_sign_DoSign": {
+      "status": "dry-probed-alive"
+    },
+    "live_get_api_xlive_web_ucenter_v1_sign_WebGetSignInfo": {
+      "status": "dry-probed-alive"
+    },
+    "live_get_api_xlive_web_ucenter_v1_xfetter_GetWebList": {
+      "status": "verified"
+    },
+    "live_get_api_xlive_web_ucenter_v2_emoticon_GetEmoticons": {
+      "status": "verified"
+    },
+    "live_get_live_trace_xlive_rdata_interface_v1_heartbeat_webHeartBeat": {
+      "status": "dry-probed-alive"
+    },
+    "live_get_live_web_cut_index_html": {
+      "status": "verified"
+    },
+    "live_get_live_web_cut_quick_publish_html": {
+      "status": "dry-probed-alive"
+    },
+    "live_get_live_web_cut_quick_publish_mobile_html": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_banned_service_v1_Silent_del_room_block_user": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_msg_send": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_room_v1_Room_get_status_info_by_uids": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_room_v1_Room_startLive": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_room_v1_Room_stopLive": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_room_v1_Room_update": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_app_blink_v1_anchorVideo_AnchorPublishVideoSlice": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_app_blink_v1_anchorVideo_AnchorVideoDownload": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_app_blink_v1_anchorVideo_DeleteSliceDraft": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_app_blink_v1_anchorVideo_GetAnchorVideoKeyFrame": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_app_blink_v1_anchorVideo_GetAnchorVideoUidRecord": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_app_blink_v1_index_updateRoomNews": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_app_blink_v1_preLive_CreateRoom": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_app_blink_v1_preLive_UpdatePreLiveInfo": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_web_room_v1_dM_AjaxSetConfig": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_web_room_v1_fansMedal_wear": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_web_ucenter_v1_banned_AddSilentUser": {
+      "status": "dry-probed-alive"
+    },
+    "live_post_api_xlive_web_ucenter_v1_banned_GetSilentUserList": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_account_home_userInfo": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "login_get_account_site_getCoin": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_app_x_v2_account_myinfo": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_nav": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "login_get_passport_login": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_passport_qrcode_getLoginUrl": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_passport_web_captcha_combine": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_passport_web_generic_country_list": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_passport_web_site_user_info": {
+      "status": "verified"
+    },
+    "login_get_passport_x_passport_login_captcha": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_passport_x_passport_login_web_cookie_info": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_passport_x_passport_login_web_key": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_passport_x_passport_login_web_qrcode_generate": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_passport_x_passport_login_web_qrcode_poll": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_www_correspond_1_correspondPath": {
+      "status": "template-only"
+    },
+    "login_get_www_plus_account_exp_php": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "login_get_x_member_realname_apply_status": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_x_member_realname_status": {
+      "status": "verified"
+    },
+    "login_get_x_member_web_account": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_x_member_web_coin_log": {
+      "status": "verified"
+    },
+    "login_get_x_member_web_exp_log": {
+      "status": "verified"
+    },
+    "login_get_x_member_web_exp_reward": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_x_member_web_login_log": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_x_member_web_moral_log": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_x_safecenter_login_notice": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_x_vip_web_user_info": {
+      "status": "verified"
+    },
+    "login_get_x_web_interface_coin_today_exp": {
+      "status": "dry-probed-alive"
+    },
+    "login_get_x_web_interface_nav": {
+      "status": "verified"
+    },
+    "login_get_x_web_interface_nav_stat": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_api_oauth2_getKey": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_login_exit_v2": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_qrcode_getLoginInfo": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_web_login_v2": {
+      "status": "deprecated"
+    },
+    "login_post_passport_x_passport_login_login_sms": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_login_sms_send": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_login_web_confirm_refresh": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_login_web_cookie_refresh": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_login_web_exchange_cookie": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_login_web_login": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_login_web_login_sms": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_login_web_sms_send": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_tv_login_qrcode_auth_code": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_tv_login_qrcode_auth_code_2": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_tv_login_qrcode_poll": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_passport_tv_login_qrcode_poll_2": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_safecenter_captcha_pre": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_safecenter_common_sms_send": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_passport_x_safecenter_login_tel_verify": {
+      "status": "dry-probed-alive"
+    },
+    "login_post_x_member_web_sign_update": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_activity_v1_Activity_ClockIn": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_activity_v1_Activity_GetClockInInfo": {
+      "status": "verified"
+    },
+    "manga_post_manga_twirp_activity_v1_Activity_GetPrizeList": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_activity_v1_Activity_ShareComic": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_card_v1_Card_GetLightCoupon": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_card_v1_Card_GetUserLightCard": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_comic_v1_Comic_BuyEpisode": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_comic_v1_Comic_ComicDetail": {
+      "status": "app-auth-required"
+    },
+    "manga_post_manga_twirp_comic_v1_Comic_GetImageIndex": {
+      "status": "app-auth-required"
+    },
+    "manga_post_manga_twirp_comic_v1_Comic_ImageToken": {
+      "status": "app-auth-required"
+    },
+    "manga_post_manga_twirp_pointshop_v1_Pointshop_Exchange": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_pointshop_v1_Pointshop_GetExchangeRule": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_pointshop_v1_Pointshop_GetUserPoint": {
+      "status": "verified"
+    },
+    "manga_post_manga_twirp_pointshop_v1_Pointshop_ListProduct": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_user_v1_Season_GetSeasonInfo": {
+      "status": "verified"
+    },
+    "manga_post_manga_twirp_user_v1_Season_TakeSeasonGifts": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_user_v1_User_GetAutoBuyComics": {
+      "status": "dry-probed-alive"
+    },
+    "manga_post_manga_twirp_user_v1_User_GetCoupons": {
+      "status": "stale_or_param"
+    },
+    "message_get_api_link_group_v1_member_show_create_group_icon": {
+      "status": "dry-probed-alive"
+    },
+    "message_get_api_link_setting_v1_link_setting_get": {
+      "status": "dry-probed-alive"
+    },
+    "message_get_api_link_setting_v1_link_setting_get_msg_dnd": {
+      "status": "verified"
+    },
+    "message_get_api_link_setting_v1_link_setting_get_session_ss": {
+      "status": "verified"
+    },
+    "message_get_api_link_setting_v1_link_setting_get_sys_setting": {
+      "status": "verified"
+    },
+    "message_get_api_link_setting_v1_link_setting_is_limit": {
+      "status": "verified"
+    },
+    "message_get_api_session_svr_v1_session_svr_get_sessions": {
+      "status": "verified"
+    },
+    "message_get_api_session_svr_v1_session_svr_my_group_unread": {
+      "status": "verified"
+    },
+    "message_get_api_session_svr_v1_session_svr_new_sessions": {
+      "status": "verified"
+    },
+    "message_get_api_session_svr_v1_session_svr_session_detail": {
+      "status": "role-gated"
+    },
+    "message_get_api_session_svr_v1_session_svr_single_unread": {
+      "status": "verified"
+    },
+    "message_get_api_svr_sync_v1_svr_sync_fetch_session_msgs": {
+      "status": "verified"
+    },
+    "message_get_api_x_im_auto_reply_get_reply_text": {
+      "status": "verified"
+    },
+    "message_get_api_x_im_feed_infoweb": {
+      "status": "verified"
+    },
+    "message_get_api_x_im_link_setting_get_block_words": {
+      "status": "dry-probed-alive"
+    },
+    "message_get_api_x_im_web_msgfeed_unread": {
+      "status": "verified"
+    },
+    "message_get_x_msgfeed_reply": {
+      "status": "verified"
+    },
+    "message_get_x_msgfeed_unread": {
+      "status": "verified"
+    },
+    "message_post_api_link_setting_v1_link_setting_get": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_link_setting_v1_link_setting_set": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_link_setting_v1_link_setting_set_msg_dnd": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_link_setting_v1_link_setting_set_push_ss": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_session_svr_v1_session_svr_batch_rm_dustbin": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_session_svr_v1_session_svr_batch_update_dustbin_ack": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_session_svr_v1_session_svr_remove_session": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_session_svr_v1_session_svr_set_top": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_session_svr_v1_session_svr_update_ack": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_session_svr_v1_session_svr_update_intercept": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_web_im_v1_web_im_send_msg": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_x_im_auto_reply_del_reply_text": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_x_im_auto_reply_set_reply_text": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_x_im_link_setting_add_block_word": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_api_x_im_link_setting_del_block_word": {
+      "status": "dry-probed-alive"
+    },
+    "message_post_i1_bfs_face_aebb2639a0d47f2ce1fec0631f412eaf53d4a0be_jpg": {
+      "status": "dry-probed-alive"
+    },
+    "misc_get_api_xlive_open_interface_v1_rtc_getTimestamp": {
+      "status": "dry-probed-alive"
+    },
+    "misc_get_interface_serverdate_js": {
+      "status": "verified"
+    },
+    "misc_get_x_click_interface_click_now": {
+      "status": "verified"
+    },
+    "misc_get_x_frontend_finger_spi": {
+      "status": "verified"
+    },
+    "misc_get_x_report_click_now": {
+      "status": "dry-probed-alive"
+    },
+    "misc_get_x_web_frontend_getbuvid": {
+      "status": "verified"
+    },
+    "misc_get_x_web_frontend_mathjax_tex": {
+      "status": "verified"
+    },
+    "misc_post_api_x_share_click": {
+      "status": "dry-probed-alive"
+    },
+    "misc_post_bapis_bilibili_api_ticket_v1_Ticket_GenWebTicket": {
+      "status": "dry-probed-alive"
+    },
+    "misc_post_x_gaia_vgate_v1_register": {
+      "status": "dry-probed-alive"
+    },
+    "misc_post_x_gaia_vgate_v1_validate": {
+      "status": "dry-probed-alive"
+    },
+    "misc_post_x_share_click": {
+      "status": "dry-probed-alive"
+    },
+    "newbie_exam_get_x_answer_v4_base": {
+      "status": "verified"
+    },
+    "newbie_exam_get_x_answer_v4_captcha": {
+      "status": "role-gated"
+    },
+    "newbie_exam_get_x_answer_v4_extra": {
+      "status": "role-gated"
+    },
+    "newbie_exam_get_x_answer_v4_pro": {
+      "status": "role-gated"
+    },
+    "newbie_exam_get_x_answer_v4_pro_type": {
+      "status": "role-gated"
+    },
+    "newbie_exam_get_x_answer_v4_result": {
+      "status": "verified"
+    },
+    "newbie_exam_get_x_answer_v4_status": {
+      "status": "verified"
+    },
+    "newbie_exam_post_x_answer_v4_base_check": {
+      "status": "dry-probed-alive"
+    },
+    "newbie_exam_post_x_answer_v4_base_check_2": {
+      "status": "dry-probed-alive"
+    },
+    "newbie_exam_post_x_answer_v4_captcha_check": {
+      "status": "dry-probed-alive"
+    },
+    "newbie_exam_post_x_answer_v4_pro_check": {
+      "status": "dry-probed-alive"
+    },
+    "newbie_exam_post_x_answer_v4_pro_type_check": {
+      "status": "dry-probed-alive"
+    },
+    "newbie_exam_post_x_answer_v4_submit": {
+      "status": "dry-probed-alive"
+    },
+    "note_get_x_note_info": {
+      "status": "stale_or_param"
+    },
+    "note_get_x_note_is_forbid": {
+      "status": "verified"
+    },
+    "note_get_x_note_list": {
+      "status": "verified"
+    },
+    "note_get_x_note_list_archive": {
+      "status": "verified"
+    },
+    "note_get_x_note_publish_info": {
+      "status": "dry-probed-alive"
+    },
+    "note_get_x_note_publish_list_archive": {
+      "status": "dry-probed-alive"
+    },
+    "note_get_x_note_publish_list_user": {
+      "status": "dry-probed-alive"
+    },
+    "note_post_x_note_add": {
+      "status": "dry-probed-alive"
+    },
+    "note_post_x_note_del": {
+      "status": "dry-probed-alive"
+    },
+    "opus_get_x_polymer_web_dynamic_v1_opus_detail": {
+      "status": "verified"
+    },
+    "opus_get_x_polymer_web_dynamic_v1_opus_feed_space": {
+      "status": "verified"
+    },
+    "search_get_app_x_v2_search_trending_ranking": {
+      "status": "verified"
+    },
+    "search_get_bilibili_root": {
+      "status": "verified"
+    },
+    "search_get_s_main_hotword": {
+      "status": "verified"
+    },
+    "search_get_s_main_suggest": {
+      "status": "verified"
+    },
+    "search_get_x_web_interface_search_all_v2": {
+      "status": "verified"
+    },
+    "search_get_x_web_interface_search_default": {
+      "status": "verified"
+    },
+    "search_get_x_web_interface_search_square": {
+      "status": "verified"
+    },
+    "search_get_x_web_interface_search_type": {
+      "status": "verified"
+    },
+    "search_get_x_web_interface_wbi_search_all_v2": {
+      "status": "verified"
+    },
+    "search_get_x_web_interface_wbi_search_default": {
+      "status": "verified"
+    },
+    "search_get_x_web_interface_wbi_search_square": {
+      "status": "verified"
+    },
+    "search_get_x_web_interface_wbi_search_type": {
+      "status": "verified"
+    },
+    "teenager_post_app_x_v2_account_teenagers_update": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_api_account_v1_user_cards": {
+      "status": "verified"
+    },
+    "user_get_api_link_draw_v1_doc_doc_list": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_api_link_draw_v1_doc_upload_count": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_api_x_im_user_infos": {
+      "status": "verified"
+    },
+    "user_get_api_xlive_web_ucenter_user_MedalWall": {
+      "status": "verified"
+    },
+    "user_get_app_x_v2_relation_followings": {
+      "status": "verified"
+    },
+    "user_get_app_x_v2_space_archive_cursor": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_app_x_v2_space_archive_cursor_2": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_app_x_v2_space_coinarc": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_app_x_v2_space_likearc": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_audio_music_service_web_song_upper": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_line3_h5_mobile_api_game_center_h5_user_relationship_follower_list": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_line3_h5_mobile_api_game_center_h5_user_relationship_following_list": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_passport_web_generic_check_nickname": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_pugv_app_web_season_page": {
+      "status": "verified"
+    },
+    "user_get_space_ajax_Bangumi_getList": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "user_get_space_ajax_settings_getSettings": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "user_get_space_ajax_tags_getSubList": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "user_get_space_ajax_topphoto_getlist": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "user_get_x_article_up_lists": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_x_dynamic_feed_draw_doc_list": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_x_polymer_pc_electron_v1_user_cards": {
+      "status": "verified"
+    },
+    "user_get_x_polymer_web_dynamic_v1_name_to_uid": {
+      "status": "verified"
+    },
+    "user_get_x_relation": {
+      "status": "verified"
+    },
+    "user_get_x_relation_blacks": {
+      "status": "verified"
+    },
+    "user_get_x_relation_fans": {
+      "status": "verified"
+    },
+    "user_get_x_relation_followers": {
+      "status": "verified"
+    },
+    "user_get_x_relation_followers_unread_count": {
+      "status": "verified"
+    },
+    "user_get_x_relation_followings": {
+      "status": "verified"
+    },
+    "user_get_x_relation_followings_search": {
+      "status": "verified"
+    },
+    "user_get_x_relation_friends": {
+      "status": "verified"
+    },
+    "user_get_x_relation_relations": {
+      "status": "verified"
+    },
+    "user_get_x_relation_same_followings": {
+      "status": "verified"
+    },
+    "user_get_x_relation_stat": {
+      "status": "verified"
+    },
+    "user_get_x_relation_tag": {
+      "status": "verified"
+    },
+    "user_get_x_relation_tag_special": {
+      "status": "verified"
+    },
+    "user_get_x_relation_tag_user": {
+      "status": "verified"
+    },
+    "user_get_x_relation_tags": {
+      "status": "verified"
+    },
+    "user_get_x_relation_whispers": {
+      "status": "verified"
+    },
+    "user_get_x_space_acc_tags": {
+      "status": "verified"
+    },
+    "user_get_x_space_album_index": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "user_get_x_space_arc_search": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_x_space_article": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_x_space_bangumi_follow_list": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_x_space_coin_video": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_x_space_lastplaygame": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "user_get_x_space_lastplaygame_v2": {
+      "status": "verified"
+    },
+    "user_get_x_space_like_video": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_x_space_masterpiece": {
+      "status": "verified"
+    },
+    "user_get_x_space_myinfo": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_x_space_navnum": {
+      "status": "verified"
+    },
+    "user_get_x_space_notice": {
+      "status": "verified"
+    },
+    "user_get_x_space_top_arc": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_x_space_upstat": {
+      "status": "verified"
+    },
+    "user_get_x_space_wbi_acc_info": {
+      "status": "verified"
+    },
+    "user_get_x_space_wbi_acc_relation": {
+      "status": "verified"
+    },
+    "user_get_x_space_wbi_arc_search": {
+      "status": "login_or_risk"
+    },
+    "user_get_x_space_wbi_article": {
+      "status": "dry-probed-alive"
+    },
+    "user_get_x_web_interface_card": {
+      "status": "verified"
+    },
+    "user_get_x_web_interface_relation": {
+      "status": "verified"
+    },
+    "user_post_passport_web_reg_tel": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_space_ajax_settings_setIndexOrder": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "user_post_space_ajax_settings_setPrivacy": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "user_post_space_ajax_settings_setToutu": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "user_post_x_relation_batch_modify": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_relation_modify": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_relation_tag_create": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_relation_tag_del": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_relation_tag_update": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_relation_tags_addUsers": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_relation_tags_copyUsers": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_relation_tags_moveUsers": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_space_acc_tags_set": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_space_masterpiece_add": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_space_masterpiece_cancel": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_space_notice_set": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_space_top_arc_cancel": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_space_top_arc_set": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_v1_contract_add_contract": {
+      "status": "dry-probed-alive"
+    },
+    "user_post_x_v1_contract_add_message": {
+      "status": "dry-probed-alive"
+    },
+    "video_get_app_x_v2_feed_index": {
+      "status": "verified"
+    },
+    "video_get_app_x_v2_feed_index_story": {
+      "status": "verified"
+    },
+    "video_get_app_x_v2_view_video_online": {
+      "status": "verified"
+    },
+    "video_get_app_x_v2_view_video_shot": {
+      "status": "verified"
+    },
+    "video_get_archive_stat_stat": {
+      "status": "deprecated"
+    },
+    "video_get_bvc_pbp_data": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "video_get_pvideo": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "video_get_x_player_online_total": {
+      "status": "verified"
+    },
+    "video_get_x_player_pagelist": {
+      "status": "verified"
+    },
+    "video_get_x_player_playurl": {
+      "status": "deprecated"
+    },
+    "video_get_x_player_v2": {
+      "status": "verified"
+    },
+    "video_get_x_player_videoshot": {
+      "status": "verified"
+    },
+    "video_get_x_player_wbi_playurl": {
+      "status": "verified"
+    },
+    "video_get_x_player_wbi_v2": {
+      "status": "verified"
+    },
+    "video_get_x_polymer_space_seasons_archives_list": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "video_get_x_polymer_web_space_home_seasons_series": {
+      "status": "verified"
+    },
+    "video_get_x_polymer_web_space_seasons_archives_list": {
+      "status": "verified"
+    },
+    "video_get_x_polymer_web_space_seasons_series_list": {
+      "status": "verified"
+    },
+    "video_get_x_series_archives": {
+      "status": "verified"
+    },
+    "video_get_x_series_recArchivesByKeywords": {
+      "status": "verified"
+    },
+    "video_get_x_series_series": {
+      "status": "verified"
+    },
+    "video_get_x_stein_edgeinfo_v2": {
+      "status": "verified"
+    },
+    "video_get_x_tag_archive_tags": {
+      "status": "verified"
+    },
+    "video_get_x_v2_fav_video_favoured": {
+      "status": "verified"
+    },
+    "video_get_x_web_interface_archive_appeal_tags": {
+      "status": "dry-probed-alive"
+    },
+    "video_get_x_web_interface_archive_coins": {
+      "status": "dry-probed-alive"
+    },
+    "video_get_x_web_interface_archive_desc": {
+      "status": "verified"
+    },
+    "video_get_x_web_interface_archive_has_like": {
+      "status": "dry-probed-alive"
+    },
+    "video_get_x_web_interface_archive_related": {
+      "status": "verified"
+    },
+    "video_get_x_web_interface_archive_stat": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "video_get_x_web_interface_view": {
+      "status": "verified"
+    },
+    "video_get_x_web_interface_view_conclusion_get": {
+      "status": "stale_or_param"
+    },
+    "video_get_x_web_interface_view_detail": {
+      "status": "verified"
+    },
+    "video_get_x_web_interface_view_detail_tag": {
+      "status": "verified"
+    },
+    "video_get_x_web_interface_wbi_index_top_feed_rcmd": {
+      "status": "dry-probed-alive"
+    },
+    "video_get_x_web_interface_wbi_view": {
+      "status": "verified"
+    },
+    "video_get_x_web_interface_wbi_view_detail": {
+      "status": "verified"
+    },
+    "video_post_app_x_resource_laser2": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_app_x_v2_view_coin_add": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_app_x_v2_view_dislike": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_app_x_v2_view_like": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_app_x_v2_view_like_triple": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_medialist_gateway_coll_resource_deal": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_click_interface_click_web_h5": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_click_interface_web_heartbeat": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_series_series_addArchives": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_series_series_createAndAddArchives": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_series_series_delArchives": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_series_series_delete": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_series_series_update": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_tag_archive_hate2": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_tag_archive_like2": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_v2_history_report": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_v3_fav_resource_deal": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_web_interface_appeal_v2_submit": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_web_interface_archive_like": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_web_interface_archive_like_triple": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_web_interface_coin_add": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_web_interface_share_add": {
+      "status": "dry-probed-alive"
+    },
+    "video_post_x_web_interface_view_conclusion_set": {
+      "status": "deprecated",
+      "deprecated": true
+    },
+    "video_ranking_get_x_web_interface_dynamic_region": {
+      "status": "deprecated"
+    },
+    "video_ranking_get_x_web_interface_dynamic_tag": {
+      "status": "verified"
+    },
+    "video_ranking_get_x_web_interface_newlist": {
+      "status": "dry-probed-alive"
+    },
+    "video_ranking_get_x_web_interface_newlist_rank": {
+      "status": "dry-probed-alive"
+    },
+    "video_ranking_get_x_web_interface_popular": {
+      "status": "verified"
+    },
+    "video_ranking_get_x_web_interface_popular_precious": {
+      "status": "verified"
+    },
+    "video_ranking_get_x_web_interface_popular_series_list": {
+      "status": "verified"
+    },
+    "video_ranking_get_x_web_interface_popular_series_one": {
+      "status": "verified"
+    },
+    "video_ranking_get_x_web_interface_ranking_v2": {
+      "status": "verified"
+    },
+    "vip_get_api_x_vip_point_homepage_combine": {
+      "status": "verified"
+    },
+    "vip_get_x_vip_point_list": {
+      "status": "verified"
+    },
+    "vip_get_x_vip_privilege_my": {
+      "status": "verified"
+    },
+    "vip_get_x_vip_web_vip_center_combine": {
+      "status": "verified"
+    },
+    "vip_post_pgc_activity_score_task_sign": {
+      "status": "dry-probed-alive"
+    },
+    "vip_post_x_vip_experience_add": {
+      "status": "dry-probed-alive"
+    },
+    "vip_post_x_vip_privilege_receive": {
+      "status": "dry-probed-alive"
+    },
+    "wallet_post_pay_paywallet_wallet_getUserWallet": {
+      "status": "dry-probed-alive"
+    },
+    "web_widget_get_x_web_interface_online": {
+      "status": "dry-probed-alive"
+    },
+    "web_widget_get_x_web_show_page_header": {
+      "status": "verified"
+    },
+    "web_widget_get_x_web_show_region_banner": {
+      "status": "verified"
+    }
+  }
+}
